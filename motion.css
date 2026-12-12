@@ -1,0 +1,57 @@
+@media (prefers-reduced-motion: no-preference) {
+  .hero [data-slide] {
+    overflow: clip;
+    transition: opacity 720ms ease-in-out;
+  }
+
+  /* Сохраняем масштаб уходящего кадра до конца перехода. */
+  .hero [data-slide] img {
+    animation: hero-zoom 4.8s ease-out both paused;
+  }
+
+  .hero [data-slide].is-active img {
+    animation-play-state: running;
+  }
+
+  @keyframes hero-zoom {
+    from { scale: 1; }
+    to { scale: 1.022; }
+  }
+
+  .btn, .circle {
+    transition: background-color 220ms, border-color 220ms, color 220ms, scale 160ms;
+  }
+
+  .shortcut svg, .link-arrow svg {
+    transition: translate 260ms ease-out;
+  }
+
+  .service-card img {
+    transition: scale 600ms ease-out;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .btn:hover, .circle:hover { scale: 1.015; }
+    .shortcut:hover svg { translate: 0 -2px; }
+    .link-arrow:hover svg { translate: 3px 0; }
+    .service-card:hover img { scale: 1.035; }
+  }
+
+  .btn:active, .circle:active { scale: .98; }
+
+  dialog[open] {
+    animation: dialog-entry 220ms ease-out;
+  }
+
+  dialog[open]::backdrop {
+    animation: backdrop-entry 200ms ease-out;
+  }
+
+  @keyframes dialog-entry {
+    from { opacity: .8; translate: 0 6px; }
+  }
+
+  @keyframes backdrop-entry {
+    from { opacity: 0; }
+  }
+}
