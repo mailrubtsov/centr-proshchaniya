@@ -11,12 +11,12 @@
 ## Содержание и материалы
 
 - `index.html` содержит разделы главной, сведения об организации и JSON-LD LocalBusiness.
-- `base.css` отвечает за оформление, `motion.css` и `motion.js` управляют вступлением и появлением блоков с учётом системных настроек анимации.
-- `main.js` управляет меню, карточками услуг, интерактивным списком и переходом к памятке.
+- `base.css`, `header.css` и `chapters.css` отвечают за оформление. `motion.css` и `motion.js` управляют вступлением и появлением блоков. `flame.js` рисует движущийся огонь поверх фото. Анимации учитывают системную настройку уменьшения движения.
+- `main.js` управляет меню, карточками, сменой ситуаций в памятке и интерактивным натюрмортом. `city.js` предлагает Москву без определения местоположения и сохраняет подтверждённый выбор в браузере. Изменение города не меняет адрес офиса, номер и тарифы.
 - [Карточка агентства](https://yandex.ru/maps/org/tsentr_dostoynogo_proshchaniya/50511127882/) служит источником контактов, цен, логотипа, фотографий и товарных иллюстраций.
-- Натюрморт со свечой и графическая иллюстрация к памяткам созданы в ImageGen. Знак в `assets/mark.svg` повторяет контур свечи и ладоней с логотипа агентства.
+- Натюрморты со свечой и семейными вещами, а также иллюстрация с каллой созданы в ImageGen. Знак в `assets/mark.svg` повторяет контур свечи и ладоней с логотипа агентства.
 - Шрифты Manrope и Cormorant Garamond распространяются по SIL Open Font License. Лицензии находятся в `assets/fonts/`.
-- Для памяток использованы материалы [МЧС по Московской области](https://50.mchs.gov.ru/deyatelnost/press-centr/novosti/5715315) и [Социального фонда России](https://sfr.gov.ru/grazhdanam/socialnaya_podderzhka/Novyj_mekhanizm_naznacheniya_i_vyplaty_socialnogo_posobiya_na_pogrebenie/).
+- Для памяток использованы материалы [ГБУ «Ритуал»](https://ritual.mos.ru/procedure), [МЧС по Московской области](https://50.mchs.gov.ru/deyatelnost/press-centr/novosti/5715315) и [Социального фонда России](https://sfr.gov.ru/grazhdanam/socialnaya_podderzhka/Novyj_mekhanizm_naznacheniya_i_vyplaty_socialnogo_posobiya_na_pogrebenie/).
 
 ## Перед запуском на основном домене
 

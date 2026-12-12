@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 96 96" fill="none" stroke="#916539" stroke-linecap="round" stroke-linejoin="round">
+  <title>Поддержка близких</title>
+  <path stroke-width="1.8" d="M48 51C42 45 26 35 26 23 26 9 43 7 48 19 53 7 70 9 70 23 70 35 54 45 48 51Z"/>
+  <path stroke-width="1.12" d="M30 25C29 18 34 14 39 15M53 20Q58 13 64 17"/>
+  <path stroke-width=".92" d="m32 31 2 4m0-3 3 7m0-4 4 8m-1-6 4 8m-1-6 4 9m-1-7 3 7m0-6 2 4m1-5 1 3"/>
+  <g id="palm">
+    <path stroke-width="1.8" d="M48 80V66Q48 58 41 54C36 51 32 49 27 43 24 40 21 40 19 43L15 25C13 19 7 19 7 25L10 51Q10 55 14 59L30 76 31 80M28 80H48V88H28Z"/>
+    <path stroke-width="1.25" d="M19 43C18 49 25 58 32 63M15 26Q19 23 21 31L24 40M21 32Q24 29 26 35L29 45M41 60Q37 58 34 55M14 50Q14 53 17 56L31 71"/>
+    <path stroke-width=".85" d="m11 31 3-2m-3 5 4-3m-4 6 4-3m-3 6 4-3m-4 6 4-3m-4 6 5-3m-5 6 5-3m-3 5 4-2m-3 4 4-2m-2 4 4-2m-2 4 3-2m-1 4 3-2m-1 4 3-2m-1 4 3-2M32 85l2-3m2 3 2-3m2 3 2-3m2 3 2-3"/>
+    <path stroke="#c6a16e" stroke-width="1.45" d="M42 67Q44 72 43 76M22 20l-4-4M25 14l-2-6"/>
+  </g>
+  <use xlink:href="#palm" transform="translate(96) scale(-1 1)"/>
+</svg>

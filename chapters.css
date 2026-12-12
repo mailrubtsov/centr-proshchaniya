@@ -1,0 +1,88 @@
+/* Положение огня задано относительно исходного кадра. */
+.fire { position:absolute; left:47.1292%; top:18.0659%; width:5.7416%; height:17.0032% }
+#first-title { text-wrap:balance }
+.urgent { margin:26px 0 0; font-size:clamp(16px,1.22vw,22px); max-width:66ch }
+.urgent a,.timeline a { color:var(--gold); text-decoration:underline; text-underline-offset:4px }
+.choices { display:flex; gap:clamp(24px,3vw,56px); border-bottom:1px solid var(--rule); margin-top:clamp(32px,3.8vw,72px); width:fit-content }
+.choices button { font:600 clamp(16px,1.23vw,22px)/1.4 Manrope,Arial,sans-serif; padding:12px 0; position:relative }
+.choices button::after { content:""; position:absolute; inset:auto 0 -1px; height:2px; background:var(--gold); scale:0 1 }
+.choices button:is([aria-pressed=true],:hover) { color:var(--gold) }
+.choices button[aria-pressed=true]::after { scale:1 }
+.timeline { position:relative; margin:clamp(36px,4vw,82px) 0 }
+.timeline i { position:absolute; inset:48px 20% auto 5%; height:1px; background:#b68d5e75 }
+.timeline ol { padding:0; margin:0; list-style:none; display:grid; grid-template-columns:repeat(4,1fr); gap:4%; counter-reset:step }
+.timeline li { counter-increment:step; position:relative }
+.timeline img { background:var(--paper); box-shadow:0 0 0 13px var(--paper); margin-bottom:22px }
+.timeline li::before { content:counter(step,decimal-leading-zero); font:italic 450 22px/1 var(--serif); position:absolute; left:105px; top:7px; color:var(--gold) }
+.timeline h3 { font:600 clamp(26px,2.1vw,40px)/1.08 var(--serif); margin:0 0 12px; letter-spacing:-.02em; text-wrap:balance }
+.timeline p,.hints p { color:#534d45; font-size:clamp(15px,1.1vw,19px); line-height:1.65 }
+.guide-foot { border-top:1px solid var(--rule); padding-top:25px; display:flex; flex-wrap:wrap; gap:18px 3%; align-items:center; font-size:clamp(14px,1vw,17px) }
+.guide-foot a,.guide-foot button { min-height:40px; display:flex; align-items:center; gap:6px; color:var(--gold) }
+.guide-foot :is(a,button):hover { color:inherit }
+.guide-foot .link-arrow { margin:0 auto 0 0; font-size:clamp(16px,1.2vw,20px); gap:12px; border-bottom-color:currentColor }
+.guide-foot svg { width:18px }
+.guide-foot a:not(.link-arrow) svg { rotate:-45deg }
+.guide-foot a.link-arrow svg { rotate:0 }
+.on-paper { display:none }
+
+.memory { margin-bottom:clamp(76px,8.5vw,180px); background:linear-gradient(116deg,#171614,#17120c) }
+.memory .wrap { display:grid; grid-template-columns:43% 57%; align-items:center }
+.story { z-index:1; padding-block:clamp(50px,5.5vw,110px) }
+.memory .choices { gap:clamp(24px,2.4vw,48px) }
+.hints { margin-top:24px; width:90%; display:grid }
+.hints p { color:#e0d7ca; grid-area:1/1; max-width:45ch }
+.hints p[hidden] { display:block !important; visibility:hidden }
+.memory-photo { position:relative; overflow:clip; mask-image:linear-gradient(90deg,transparent,#000 17%,#000 90%,transparent); aspect-ratio:1.5 }
+.memory-photo img { width:100%; height:100% }
+.memory-photo button { position:absolute; translate:-50% -50%; border-radius:50%; width:46px; height:46px; display:grid; place-items:center; background:#16120f50; border:1px solid #fff9; backdrop-filter:blur(4px) }
+.memory-photo button::after { content:""; background:#fff; width:10px; height:10px; border-radius:50% }
+.memory-photo button:is(:hover,[aria-pressed=true]) { background:var(--gold); border-color:var(--gold); box-shadow:0 0 0 10px #f7ddab45,0 0 36px 13px #ffe0aa40 }
+.memory-photo button[aria-pressed=true]::after { background:#312215 }
+@media (prefers-reduced-motion:no-preference) {
+  .choices button::after { transition:scale .55s var(--ease-light) }
+  .choices button,.memory-photo button { transition:color .4s,background-color .55s,box-shadow .65s }
+  .hints p:not([hidden]),.timeline ol:not([hidden]) { animation:surface .6s var(--ease-light) }
+  .memory-photo img { transition:scale 1.6s ease,transform-origin 1.6s ease; transform-origin:30% 40% }
+  .memory:has(#detail-1:not([hidden])) img { transform-origin:80% 80%; scale:1.08 }
+  .memory:has(#detail-2:not([hidden])) img { transform-origin:72% 29%; scale:1.06 }
+}
+@media (max-width:980px) {
+  .timeline ol { grid-template-columns:repeat(2,1fr); gap:30px }
+  .timeline i { display:none }
+  .timeline img { margin-bottom:10px }
+  .memory .wrap { grid-template-columns:47% 53% }
+  .story h2 { font-size:44px }
+  .memory .choices { gap:18px }
+}
+@media (max-width:760px) {
+  .choices,.memory .choices { width:100%; gap:8px; justify-content:space-between; margin-top:24px }
+  .choices button { font-size:clamp(13px,3.72vw,17px) }
+  .timeline ol { display:flex; flex-direction:column; gap:29px }
+  .timeline li { display:grid; grid-template-columns:20% 1fr; gap:6%; align-items:start }
+  .timeline img { width:100%; height:auto; box-shadow:none; max-width:94px; margin:0 auto }
+  .timeline li::before { top:0; left:10%; translate:-50%; margin-top:min(21%,96px); font-size:19px }
+  .timeline h3 { margin-bottom:8px; font-size:25px }
+  .timeline p { font-size:15px; line-height:1.54 }
+  .guide-foot { gap:4px 18px }
+  .guide-foot a.link-arrow { margin:0 30% 14px 0; white-space:nowrap }
+  .memory { margin-bottom:58px }
+  .memory .wrap { display:flex; flex-direction:column-reverse }
+  .memory-photo { width:calc(100% + 2 * var(--gutter)); mask-image:linear-gradient(black 80%,transparent) }
+  .memory-photo button { width:40px; height:40px }
+  .story { padding:8px 0 48px; width:100% }
+  .hints { width:100% }
+}
+@media print {
+  body > :not(main),main > :not(#first),.choices button[aria-pressed=false],.guide-foot,.timeline i { display:none !important }
+  #first { color:black; background:white; padding:0 }
+  #first .wrap { width:100% }
+  #first h2 { font-size:32pt }
+  .choices,.timeline { margin:8pt 0 }
+  .timeline ol { display:block }
+  .timeline li { display:flex; gap:20pt; margin-top:18pt; break-inside:avoid }
+  .timeline li::before { position:static; translate:none; margin:0 }
+  .timeline img { width:46pt; height:46pt; background:white; box-shadow:none }
+  .timeline h3 { font-size:18pt; margin-bottom:6pt }
+  .timeline p,.urgent { font-size:12pt }
+  .on-paper { display:block; margin-top:20pt; border-top:1px solid; padding-top:10pt }
+}

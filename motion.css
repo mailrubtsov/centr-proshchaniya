@@ -15,77 +15,95 @@
 @media screen and (prefers-reduced-motion: no-preference) {
   :root { --ease-light: cubic-bezier(.2, .75, .24, 1); }
 
-  /* Из тонкого отблеска у фитиля проявляются свеча и ладони. */
-  .intro-mark {
-    position: fixed;
-    inset: 0;
-    z-index: 10;
-    display: grid;
-    grid-template: 100% / 100%;
-    place-items: center;
-    font-size: clamp(76px, 7vw, 108px);
-    background: #0c0d0e;
-    overflow: hidden;
-    pointer-events: none;
-    opacity: 0;
-    visibility: hidden;
-    animation: veil 1.06s ease-in-out;
-  }
-  .intro-mark img, .intro-mark::before, .intro-mark::after { grid-area: 1 / 1; }
-  .intro-mark img {
-    width: 1em;
-    height: 1em;
-    object-fit: contain;
-    animation: kindle 850ms var(--ease-light) both;
-  }
-  .intro-mark::before, .intro-mark::after {
-    content: "";
-    translate: 0 -.35em;
-  }
-  .intro-mark::before {
-    width: 4em;
-    aspect-ratio: 1;
-    background: radial-gradient(closest-side, #ffe2a994, #e79c4833 14%, #e79c480c 55%, transparent);
-    animation: bloom 960ms ease-out both;
-  }
-  .intro-mark::after {
-    width: 2px;
-    height: .33em;
-    background: #fff3d3;
-    border-radius: 100%;
-    box-shadow: 0 0 8px 1px #ffda95;
-    animation: wick 480ms ease-in-out both;
-  }
+  @media (scripting: enabled) {
+    .intro-mark {
+      --time: 2.3s;
+      --flight: glide var(--time) cubic-bezier(.44, 0, .22, 1) both;
+      --flame-height: .65em;
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      display: grid;
+      grid-template: 100% / 100%;
+      place-items: center;
+      font-size: clamp(80px, 7.5vw, 118px);
+      background: #0c0d0e;
+      overflow: hidden;
+      pointer-events: auto;
+      opacity: 0;
+      visibility: hidden;
+      animation: veil var(--time) ease-in-out;
+    }
 
-  @keyframes veil {
-    0%, 49% { opacity: 1; visibility: visible; }
-    100% { opacity: 0; visibility: hidden; }
-  }
-  @keyframes wick {
-    0% { opacity: .3; scale: 1 .04; }
-    45% { opacity: 1; scale: 1 1; }
-    100% { opacity: 0; scale: 1 .12; }
-  }
-  @keyframes bloom {
-    0% { opacity: 0; scale: .08; }
-    44% { opacity: 1; scale: 1; }
-    100% { opacity: 0; scale: 2.1; }
-  }
-  @keyframes kindle {
-    0%, 13% { opacity: 0; clip-path: circle(0 at 50% 15%); }
-    55%, 76% { opacity: 1; clip-path: circle(98% at 50% 15%); }
-    100% { opacity: 0; }
-  }
+    /* Центр огня в исходном знаке — на 14% высоты, на .36em выше центра. */
+    .intro-mark img, .intro-mark::before, .intro-mark::after { grid-area: 1 / 1; }
+    .intro-mark img {
+      width: 1em;
+      height: 1em;
+      object-fit: contain;
+      transform-origin: 50% 14%;
+      animation: var(--flight), kindle var(--time) ease-in-out both;
+    }
+    .intro-mark::before, .intro-mark::after {
+      content: "";
+      position: relative;
+      top: -.36em;
+    }
+    .intro-mark::before {
+      width: 4em;
+      aspect-ratio: 1;
+      background: radial-gradient(closest-side, #ffe2a994, #e79c4833 14%, #e79c480c 55%, transparent);
+      animation: var(--flight), bloom var(--time) ease-in-out both;
+    }
+    .intro-mark::after {
+      height: var(--flame-height);
+      width: calc(.22 * var(--flame-height));
+      border-radius: 50% 50% 48% 48% / 78% 78% 22% 22%;
+      background: linear-gradient(#ffc260, #fff5cd 55%, #ffebac);
+      box-shadow: 0 0 9px 2px #ffbd62a6, 0 0 24px #ffa54294;
+      animation: var(--flight), wick var(--time) ease-in-out both;
+    }
 
-  .intro-mark ~ .mast .brand { animation: soften .5s ease .58s backwards }
-  [data-intro] { animation: words 740ms var(--ease-light) 590ms backwards; }
-  [data-intro="2"] { animation-delay: 685ms; }
-  [data-intro="3"] { animation-delay: 775ms; }
-  @keyframes words {
-    from { opacity: .01; translate: 0 14px; filter: blur(2px); }
+    @keyframes glide {
+      0%, 40% { translate: 0 0; }
+      68%, 100% { translate: var(--flight-x, 0px) calc(var(--flight-y, 0px) + .36em); }
+    }
+    @keyframes kindle {
+      0%, 6% { opacity: 0; clip-path: ellipse(0% 0% at 50% 14%); }
+      30%, 43% { opacity: 1; clip-path: ellipse(100% 100% at 50% 14%); }
+      60% { opacity: 1; filter: none; clip-path: ellipse(10% 14% at 50% 14%); }
+      69%, 100% { opacity: 0; filter: brightness(1.35) blur(2px); clip-path: ellipse(10% 14% at 50% 14%); }
+    }
+    @keyframes wick {
+      0% { opacity: .35; scale: .13 .04; }
+      9% { opacity: 1; scale: .16 .42; }
+      21%, 55% { opacity: 0; scale: .23 .21; }
+      69%, 100% { opacity: 1; scale: 1; filter: blur(1.5px); }
+    }
+    @keyframes bloom {
+      0% { opacity: 0; scale: .08; }
+      24% { opacity: .63; scale: .83; }
+      48% { opacity: .42; scale: .73; }
+      73% { opacity: 1; scale: 1.15; }
+      100% { opacity: .3; scale: 1.5; }
+    }
+    @keyframes veil {
+      0%, 69% { opacity: 1; visibility: visible; }
+      100% { opacity: 0; visibility: hidden; }
+    }
+
+    .intro-mark ~ .mast .brand { animation: soften .68s ease 1.55s backwards; }
+    .intro-mark ~ main :is(.region, .guide, .down, .assist .btn) {
+      animation: soften .7s ease 1.7s backwards;
+    }
+    [data-intro] { animation: words .9s var(--ease-light) 1.68s backwards; }
+    [data-intro="2"] { animation-delay: 1.78s; }
+    [data-intro="3"] { animation-delay: 1.88s; }
+    @keyframes words {
+      from { opacity: .01; translate: 0 14px; filter: blur(2px); }
+    }
+    .intro-skipped [data-intro] { animation: none; }
   }
-  .intro-skipped .intro-mark { display: none; }
-  .intro-skipped [data-intro] { animation: none; }
 
   .flame-glow { animation: candlelight 4.7s ease-in-out infinite; }
   .flame-glow::before, .flame-glow::after {
@@ -123,34 +141,43 @@
 
   /* Первый кадр запускается только при входе в экран. */
   [data-reveal].entering {
-    animation: surface 620ms var(--ease-light) backwards;
-    animation-delay: calc(var(--order, 0) * 70ms);
+    animation: surface 850ms var(--ease-light) backwards;
+    animation-delay: calc(var(--order, 0) * 90ms);
   }
   [data-reveal="photo"].entering {
     animation-name: uncover;
-    animation-duration: 950ms;
+    animation-duration: 1.16s;
+  }
+  [data-reveal="line"] {
+    --start-scale: 0 1;
+    transform-origin: left center;
+  }
+  [data-reveal="line"][data-vertical] {
+    --start-scale: 1 0;
+    transform-origin: center top;
   }
   [data-reveal="line"].entering {
-    transform-origin: left center;
     animation-name: rule;
-    animation-duration: 980ms;
+    animation-duration: 1.35s;
+  }
+  @supports (animation-timeline: view()) and (animation-range: cover 35%) {
+    [data-reveal="line"], [data-reveal="line"].entering {
+      animation: rule linear both;
+      animation-duration: auto;
+      animation-timeline: view();
+      animation-range: entry 0% cover 35%;
+    }
   }
   [data-reveal].entering:focus-within { animation: none; }
-  @keyframes surface { from { opacity: .15; translate: 0 17px; } }
+  @keyframes surface { from { opacity: .24; translate: 0 16px; } }
   @keyframes uncover {
-    from { opacity: .3; clip-path: inset(0 0 22%); }
+    from { opacity: .32; clip-path: inset(0 0 16%); }
     to { opacity: 1; clip-path: inset(0); }
   }
-  @keyframes rule { from { scale: 0 1; } }
+  @keyframes rule { from { scale: var(--start-scale); } }
 
-  dialog[open] { animation: surface 300ms var(--ease-light); }
-  dialog[open]::backdrop { animation: soften 240ms ease-out; }
-  details[open] > :not(summary) { animation: soften 260ms ease-out; }
+  dialog[open] { animation: surface .36s var(--ease-light); }
+  dialog[open]::backdrop { animation: soften .32s ease-out; }
+  details[open] > :not(summary) { animation: soften .35s ease-out; }
   @keyframes soften { from { opacity: 0; } }
-}
-
-@media (scripting: none) {
-  .intro-mark { display: none; }
-  .intro-mark ~ .mast .brand { animation: soften .5s ease .58s backwards }
-  [data-intro] { animation: none; }
 }
