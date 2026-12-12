@@ -36,3 +36,5 @@
 - Для памяток использованы материалы [ГБУ «Ритуал»](https://ritual.mos.ru/procedure), [МЧС по Московской области](https://50.mchs.gov.ru/deyatelnost/press-centr/novosti/5715315) и [Социального фонда России](https://sfr.gov.ru/grazhdanam/socialnaya_podderzhka/Novyj_mekhanizm_naznacheniya_i_vyplaty_socialnogo_posobiya_na_pogrebenie/).
 
 - Для карты локально подключена библиотека Leaflet 1.9.4 по [BSD 2-Clause](assets/vendor/leaflet/LICENSE.txt). Данные карты загружаются с OpenStreetMap только на страницах с картой.
+
+Состав базы, даты и ограничения — в [отчёте о покрытии](docs/directory.md#сборка-от-12-декабря-2026-года). После `npm test` выполните `node tools/export-registry.mjs`, чтобы получить единые CSV и JSON в папке `review`.

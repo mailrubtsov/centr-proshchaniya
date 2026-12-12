@@ -5,12 +5,42 @@ const org = 'https://yandex.ru/maps/org/tsentr_dostoynogo_proshchaniya/505111278
 const atlas = 'baza-znaniy/adresa/';
 const library = 'baza-znaniy/pamyatki/';
 const goods = [
-  ['groby','Гробы','goods-13','Обсудите с агентом размеры и требования места прощания. Уточните материал, обивку и оформление.','Спросите, включены ли постель, подушка, покрывало, доставка и перенос. Попросите фотографию конкретной модели.'],
-  ['venki','Венки','goods-4','Решите, нужны ли живые цветы или композиция, которую можно оставить надолго. Уточните размеры для перевозки и размещения в зале.','Согласуйте цветовую гамму и точное написание имён на ленте. Уточните цену ленты и подставки отдельно.'],
-  ['korziny','Корзины с цветами','goods-16','Корзину удобно поставить у портрета или у входа в зал. Оставьте свободный проход для близких.','Уточните высоту с ручкой, устойчивость основания и возможную замену сезонных цветов. Согласуйте время доставки.'],
-  ['kresty','Кресты','goods-12','Выберите материал и внешний вид с учётом традиций семьи. Заранее обсудите с администрацией кладбища возможность установки.','Проверьте фамилию, имя и даты на табличке. Уточните, входят ли табличка, доставка и установка в цену.'],
-  ['prinadlezhnosti','Текстиль и одежда','memory','Выберите привычные для близкого вещи или обсудите новый комплект. До покупки проверьте список, который выдали в отделении.','Уточните размер, состав комплекта, кому и до какого времени передать вещи. Попросите отдельно указать цену покрывала и дополнительных принадлежностей.'],
-  ['urny','Урны','service-1','Перед выбором уточните в крематории порядок выдачи, а в месте захоронения допустимые размеры. Для колумбария важны внутренние размеры ниши.','Попросите сравнить материалы и варианты оформления. Проверьте стоимость надписи, передачи урны и услуг по размещению.']
+  {
+    slug:'groby', title:'Гробы', image:'goods-13', hint:'Размеры, отделка и комплектация',
+    desc:'Сначала уточните размеры и требования места прощания. Затем можно сравнить отделку и выбрать, что войдёт в комплект.',
+    questions:['Какой размер подойдёт и кто поможет его проверить?', 'Входят ли в цену постель, подушка и покрывало?', 'Сколько стоят доставка и перенос до места прощания?'],
+    guide:['v-morg','Что взять с собой в морг']
+  },
+  {
+    slug:'venki', title:'Венки', image:'goods-4', hint:'Цветы, форма и надпись на ленте',
+    desc:'Можно начать с любимых цветов близкого человека. Если венок от нескольких семей, заранее согласуйте подпись на ленте.',
+    questions:['Какие живые или искусственные цветы доступны к нужной дате?', 'Какой высоты будет венок вместе с подставкой?', 'Сколько стоит лента и как проверить надпись до печати?'],
+    guide:['cvety','Какие цветы принести на прощание']
+  },
+  {
+    slug:'korziny', title:'Корзины с цветами', image:'goods-16', hint:'Состав, высота и место в зале',
+    desc:'Подумайте, где будет стоять корзина. У портрета важна высота цветов, у входа в зал — ширина свободного прохода.',
+    questions:['Каковы ширина корзины и высота вместе с ручкой?', 'Чем можно заменить сезонные цветы и как изменится цена?', 'Кто примет корзину в зале и в какое время?'],
+    guide:['zal','Как выбрать зал прощания']
+  },
+  {
+    slug:'kresty', title:'Кресты', image:'goods-12', hint:'Материал, табличка и установка',
+    desc:'Если семья выбрала крест, уточните у администрации кладбища условия установки. Затем обсудите материал и оформление.',
+    questions:['Какие размеры и крепления подходят для участка?', 'Как проверить имя и даты на табличке до изготовления?', 'Что входит в цену креста и сколько стоит установка?'],
+    guide:['rodstvennoe-zahoronenie','Захоронение в семейную могилу']
+  },
+  {
+    slug:'prinadlezhnosti', title:'Текстиль и одежда', image:'memory', hint:'Личные вещи и состав комплекта',
+    desc:'Можно выбрать привычные для близкого вещи. Перед покупкой сверьтесь со списком отделения и посмотрите, что уже есть дома.',
+    questions:['Какие вещи можно принести из дома?', 'Что входит в комплект и как уточнить размер?', 'Где, кому и до какого времени передать одежду?'],
+    guide:['v-morg','Что взять с собой в морг']
+  },
+  {
+    slug:'urny', title:'Урны', image:'service-1', hint:'Размеры для ниши и оформление',
+    desc:'Уточните в крематории, входит ли урна в стоимость. Если семья выбрала колумбарий, узнайте внутренние размеры ниши.',
+    questions:['Какие размеры и материалы подойдут для выбранного места?', 'Входит ли надпись в стоимость урны?', 'Когда и где можно получить урну и какие документы понадобятся?'],
+    guide:['urna','Как получить урну с прахом']
+  }
 ];
 export function additionalPages({page,link,call,crumbs,intro,escape,agencyHelp,articles,pages,places,placePath,types,root}){
  const relation = pairs => `<div class="links">${pairs.map(([url,label])=>link(url,label)).join('')}</div>`;
@@ -19,13 +49,40 @@ export function additionalPages({page,link,call,crumbs,intro,escape,agencyHelp,a
  const articleLink = g=>[g.path+'/',escape(g.title)];
  const first=articles.filter(x=>x.path.startsWith('pervye-shagi/'));
  const rest=articles.filter(x=>!first.includes(x));
- page('pervye-shagi/','Если умер близкий человек','Первые действия дома, в больнице, в общественном месте или в другом городе.',()=>`
- <div class="wrap">${crumbs([null,'Первые шаги'])}<h1>Если умер <em>близкий человек</em></h1>
- <p class="lead">Если человек не реагирует, сразу наберите <a class="emergency" href="tel:112">112</a>. Следуйте указаниям диспетчера.</p></div>
- <section class="paper block"><div class="wrap"><h2>Где это <em>произошло?</em></h2>
- <div class="situations">${first.map((x,i)=>`<a href="${root()}${x.path}/"><img width="74" height="74" src="${root()}assets/step-${['call','notes','care','docs'][i]}.svg" alt=""><span>${({'doma':'Дома','v-bolnice':'В больнице','v-drugom-gorode':'В другом городе','v-obshchestvennom-meste':'В общественном месте'})[x.path.split('/')[1]]}</span><b aria-hidden="true">↗</b></a>`).join('')}</div>
- ${relation([[atlas+'morgi/','Найти телефон морга'],[library,'Памятки и документы']])}</div></section>
- ${agencyHelp('pohorony','Когда будете готовы, обсудим, что нужно организовать и что можно отложить.')}`);
+ page('pervye-shagi/','Если умер близкий человек','Первые действия дома, в больнице, в общественном месте или в другом городе.',()=>{
+   const situations={
+     'doma':['Дома','Что сказать диспетчеру и о чём спросить бригаду','call'],
+     'v-bolnice':['В больнице','Что узнать в отделении и куда позвонить','notes'],
+     'v-drugom-gorode':['В другом городе','Что можно выяснить до поездки','docs'],
+     'v-obshchestvennom-meste':['В общественном месте','Как указать место и с кем связаться','care']
+   };
+   return `<section class="kb-first">
+    <img class="kb-flower" src="${root()}assets/calla.webp" alt="" fetchpriority="high">
+    <div class="wrap">${crumbs([null,'Первые шаги'])}
+      <h1>Если умер <em>близкий человек</em></h1>
+      <div class="kb-urgent">
+        <p>Если человек не реагирует, сразу наберите <strong>112</strong>. Следуйте указаниям диспетчера.</p>
+        <a href="tel:112" class="btn" aria-label="Позвонить в экстренные службы по номеру 112"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h3l2 5-2 2c1 3 3 5 6 6l2-2 5 2v3q0 2-2 2C11 20 4 13 3 5q0-2 2-2Z"/></svg>Экстренная помощь · 112</a>
+      </div>
+    </div>
+   </section>
+   <section class="paper block kb-options"><div class="wrap">
+    <h2>Где это <em>произошло?</em></h2>
+    <div class="situations">${first.map(x=>{
+      const [name,hint,icon]=situations[x.path.split('/')[1]];
+      return link(x.path+'/',`<img width="74" height="74" src="${root()}assets/step-${icon}.svg" alt=""><span>${name}<small>${hint}</small></span>`);
+    }).join('')}</div>
+    <div class="kb-next">${link(atlas+'morgi/','Найти телефон морга','under')}${link(library,'Памятки и документы','under')}</div>
+   </div></section>
+   <section class="wrap block kb-guides">
+     <div class="kb-visual"><img src="${root()}assets/service-consult.webp" loading="lazy" width="960" height="780" alt=""></div>
+     <div><p class="kicker">После разговора со службами</p><h2>Что <em>записать</em></h2>
+       <ol class="kb-notes"><li>Название учреждения, адрес и корпус, куда нужно приехать.</li><li>Имя и телефон сотрудника, с которым вы говорили.</li><li>Какие документы взять и в какое время вас примут.</li></ol>
+       ${link(library+'v-morg/','Что взять с собой в морг','under')}
+     </div>
+   </section>
+   <div class="kb-support">${agencyHelp('pohorony','Когда будете готовы, обсудим, что нужно организовать и что можно отложить.')}</div>`;
+ });
  page(library,'Памятки для семьи','Короткие инструкции о документах, расходах и организации прощания со ссылками на источники.',()=>`
  ${titleBlock('Памятки для семьи','Выберите вопрос. Любую памятку можно распечатать для близких.',[['baza-znaniy/','База знаний']])}
  <section class="paper block"><div class="wrap shelf">${[...new Set(articles.map(g=>g.topic))].map(topic=>`<article><h2>${escape(topic)}</h2>${relation(articles.filter(g=>g.topic===topic).map(articleLink))}</article>`).join('')}</div></section>
@@ -47,27 +104,67 @@ export function additionalPages({page,link,call,crumbs,intro,escape,agencyHelp,a
     </div></div></article>
     <section class="wrap block"><h2>Может <em>пригодиться</em></h2>${relation([...related.map(articleLink),category?[atlas+category[0]+'/',category[1]+' на карте']:[atlas,'Найти учреждение'],['uslugi/','Узнать, с чем поможет агент']])}</section>`)
  }
- page('katalog/','Ритуальные товары','Как выбрать принадлежности для похорон и кремации. Вопросы о комплектации, размерах и доставке.',()=>`${titleBlock('Ритуальные товары','Начните с того, что нужно семье. Фотографии показывают виды изделий. Модель, наличие и стоимость уточняйте у агента.')}
- <div class="wrap goods-list">${goods.map(([slug,t,img])=>`<a href="${root()}katalog/${slug}/"><img width="560" height="420" loading="lazy" src="${root()}assets/${img}.webp" alt=""><h3>${t} ↗</h3></a>`).join('')}</div>
- <div class="wrap links">${link('katalog/zakaz/','Как согласовать заказ')+link('katalog/dostavka/','Вопросы о доставке')}</div>
- ${agencyHelp('pohorony','Расскажите о пожеланиях и бюджете. Можно обсудить выбор одного изделия.')}`)
- for(const [slug,t,img,desc,more] of goods){
-  page('katalog/'+slug+'/',t+' для прощания',desc,a=>`<div class="wrap">${crumbs(['katalog/','Товары'],[null,t])}</div>
-  <div class="wrap halves product-hero"><div><p class="kicker">Помощь с выбором</p><h1>${t}</h1><p class="lead">${desc}</p>${call('Уточнить наличие и цену')}</div>
-  <img src="${a}${img}.webp" alt="${['urny','prinadlezhnosti'].includes(slug)?'':'Пример оформления'}"></div>
-  ${productList(slug,a)}
-  <div class="paper block"><div class="wrap halves"><h2>Что уточнить <em>при заказе</em></h2><article>${priceList(slug)}<p>${more}</p><p>Уточните, что входит в итоговую сумму. Попросите указать изделие, все дополнения и стоимость доставки отдельными строками.</p>${link('smeta/','Добавить расходы в смету','under')}</article></div></div><div class="wrap bottom-note">${link('katalog/','Все категории','under')}</div>`)
+ const catalogHero = (a,title,desc,image,action,category=false)=>`
+  <link rel="stylesheet" href="${a}products.css?v=10">
+  <section class="catalog-cover catalog-${image}">
+    <img class="catalog-photo" src="${a}${image}.webp" alt="" fetchpriority="high">
+    <div class="wrap">
+      ${category?crumbs(['katalog/','Товары'],[null,title]):crumbs([null,'Ритуальные товары'])}
+      <div class="catalog-intro">
+        <p class="kicker">${category?'Помощь с выбором':'Москва и Московская область'}</p>
+        <h1>${category?title:'Ритуальные <em>товары</em>'}</h1>
+        <p class="lead">${desc}</p>
+        <div class="actions">${action}</div>
+      </div>
+    </div>
+  </section>`;
+ const orderLinks=()=>`<nav class="catalog-links" aria-label="Перед заказом">${link('katalog/zakaz/','Как согласовать заказ')}${link('katalog/dostavka/','Вопросы о доставке')}${link('smeta/','Составить смету')}</nav>`;
+ page('katalog/','Ритуальные товары','Как выбрать принадлежности для похорон и кремации. Вопросы о комплектации, размерах и доставке.',a=>`
+  ${catalogHero(a,'Ритуальные товары','Выберите, что сейчас нужно семье. В каждом разделе собраны подсказки для выбора и вопросы, которые можно задать агенту.','ceremony-flowers','<a class="btn" href="#categories">Выбрать категорию <span aria-hidden="true">↓</span></a>'+call('Обсудить выбор'))}
+  <section class="wrap block catalog-shelf" id="categories">
+    <h2>Что нужно <em>подобрать?</em></h2>
+    <p class="lead">Фотографии служат примером. Конкретную модель, наличие и стоимость уточните у агента.</p>
+    <div class="catalog-grid">${goods.map(({slug,title,image,hint})=>
+      link('katalog/'+slug+'/',`<span class="catalog-thumb"><img width="560" height="420" loading="lazy" src="${a}${image}.webp" alt=""></span><span class="catalog-title">${title}<small>${hint}</small></span>`,'catalog-item')
+    ).join('')}</div>
+  </section>
+  <section class="paper block"><div class="wrap catalog-pair">
+    <div><h2>Перед <em>заказом</em></h2><p>Попросите фотографию выбранного изделия и расчёт с доставкой. Проверьте, какие принадлежности уже входят в смету на похороны.</p></div>
+    ${orderLinks()}
+  </div></section>
+  ${agencyHelp('pohorony','Можно начать с одного изделия. Назовите город, дату прощания и сумму, в которую хотите уложиться.')}`);
+ for(const {slug,title,image,desc,questions,guide} of goods){
+  page('katalog/'+slug+'/',title+' для прощания',desc,a=>{
+    const prices=priceList(slug);
+    const models=productList(slug,a);
+    const jump=prices?'Ориентиры цен':'Вопросы к агенту';
+    return `
+    ${catalogHero(a,title,desc,image,call('Уточнить наличие и цену')+`<a class="under" href="#choice">${jump} <span aria-hidden="true">↓</span></a>`,true)}
+    ${models}
+    <section class="paper block" id="choice"><div class="wrap catalog-pair">
+      <div class="catalog-questions">
+        <h2>Что уточнить <em>при заказе</em></h2>
+        <p>Отмечайте вопросы по ходу разговора. Список можно распечатать для близких.</p>
+        ${questions.map(q=>`<label><input type="checkbox"> ${q}</label>`).join('')}
+        <div class="actions">${actions}<button class="under" type="button" data-copy>Скопировать ссылку</button></div>
+        <p role="status" data-feedback></p>
+      </div>
+      <div class="catalog-cost">
+        ${prices||`<h3>Стоимость урны</h3><p>Попросите указать отдельно стоимость урны, надписи и размещения в нише. Сверьте эти расходы с тем, что уже оплачено в крематории.</p>`}
+        ${prices?'<p>Попросите записать дополнения и доставку отдельными строками. Сверьте итог с вашим бюджетом.</p>':''}
+        ${link('smeta/','Добавить расходы в смету','under')}
+      </div>
+    </div></section>
+    <section class="wrap block catalog-pair catalog-next">
+      <div><p class="kicker">Памятка для семьи</p><h2>${guide[1]}</h2>${link(library+guide[0]+'/','Открыть памятку','under')}</div>
+      <div>${orderLinks()}${link('katalog/','Все категории','under')}</div>
+    </section>`;
+  });
  }
  const spreads=[
- ['o-centre/','Центр Достойного Прощания','agency','Помогаем семьям в Москве и Московской области подготовить похороны, кремацию и перевозку. Офис находится в Мытищах.',
- 'Разговор с агентом','Можно начать с одного вопроса. Расскажите, где находится близкий и что уже удалось узнать. Вместе определим, какие звонки и встречи предстоят.',
- 'Решение за семьёй','Вы выбираете место, формат и детали прощания. Обсудите с агентом, что хотите организовать сами и по каким пунктам нужна помощь.',[['kontakty/','Контакты офиса'],['uslugi/agent/','Встреча с агентом'],['geografiya/','Территория работы']]],
  ['geografiya/','Москва и Подмосковье','hall','Работаем по всей Москве и Московской области. Для обсуждения маршрута достаточно назвать населённый пункт и то, что вы уже знаете.',
  'Если адресов несколько','Сообщите, где состоится выдача, планируете ли прощание в зале или храме и куда поедут близкие после церемонии.',
  'Если вы далеко','Уточните у агента, что можно согласовать по телефону, когда нужно приехать и кто встретит родственников.',[[atlas+'moskva/','Учреждения Москвы'],[atlas+'oblast/','Учреждения области'],['uslugi/perevozka/','Перевозка']]],
- ['kontakty/','Связаться с агентством','agency','+7 (495) 157-76-29 · Круглосуточно. Помощь в Москве и всей Московской области.',
- 'Офис в Мытищах','Московская область, Мытищи, ул. Матросова, 13. Перед поездкой позвоните и согласуйте время встречи.',
- 'О чём спросить','Опишите ситуацию своими словами. Агент подскажет следующий шаг, уточнит адреса и поможет обсудить расходы.',[['uslugi/agent/','Выезд агента'],['kontakty/ispravlenie/','Сообщить об ошибке в справочнике']]],
  ['kontakty/ispravlenie/','Уточнить сведения','memory','Если вы заметили ошибку в адресе, номере или графике учреждения, сообщите об этом агенту по телефону.',
  'Что сообщить','Достаточно названия учреждения, города и того, что изменилось. Называть имена близких и сведения из документов не нужно.',
  'Если вы уже в пути','Откройте первоисточник в карточке и свяжитесь с учреждением напрямую. Уточните адрес корпуса и вход.',[[atlas,'Найти учреждение']]],
@@ -79,7 +176,7 @@ export function additionalPages({page,link,call,crumbs,intro,escape,agencyHelp,a
   page(path,t,desc,()=>intro('Центр Достойного Прощания',t,desc,img,path==='privacy/'?'':call('Позвонить агенту'))+`<section class="paper block"><div class="wrap halves"><article><h2>${a}</h2><p>${b}</p>${['o-centre/','kontakty/'].includes(path)?`<a class="under" href="${org}" target="_blank" rel="noopener">${path==='kontakty/'?'Открыть на Яндекс Картах':'Фото и отзывы на Яндексе'} ↗</a>`:''}</article><article><h2>${c}</h2><p>${d}</p>${relation(items)}</article></div></section>`)
  }
  routes({page,intro,call,link,placePath,places,types});
- const entries=[['','Главная','Центр Достойного Прощания'],...[...pages].map(([path,html])=>{
+ const entries=[['','Главная','Центр Достойного Прощания'],...[...pages].filter(([key])=>!key.includes("/spisok-")).map(([path,html])=>{
   const label=html.match(/<title>(.*?) \|/)[1];
   const desc=html.match(/name="description" content="([^"]*)"/)[1];
   const p=places.find(x=>placePath(x)===path);
@@ -89,7 +186,7 @@ export function additionalPages({page,link,call,crumbs,intro,escape,agencyHelp,a
  page('poisk/','Поиск по сайту','Найдите памятку, услугу или контакты учреждения по названию и адресу.',()=>`${titleBlock('Поиск по сайту','Начните вводить название места, адрес или тему.')}
  <section class="paper block"><div class="wrap">
  <label class="site-query">Что вы ищете?<input type="search" autocomplete="off" placeholder="Например, кремация или Мытищи"></label>
- <p role="status" id="matches"></p><div class="site-results">${index()}</div></div></section>`);
+ <p role="status" id="matches"></p><a id="search-atlas" class="under" href="../baza-znaniy/adresa/">Поиск по всем учреждениям</a><div class="site-results">${index()}</div></div></section>`);
  page('karta-sayta/','Все разделы сайта','Оглавление с услугами, контактами, адресами и памятками.',()=>`
  ${titleBlock('Все разделы','Здесь собраны все доступные страницы для семьи.')}
  <section class="block paper"><div class="wrap shelf">

@@ -53,8 +53,8 @@ export function foot(root){
 export function homepage(types,places,articles){
  const styles = ['home-offer','home-atlas','home-family','home-care'];
  const assets = [
-   ...styles.map(file=>`<link rel="stylesheet" href="assets/${file}.css?v=9">`),
-   ...['matching', ...styles].map(file=>`<script defer src="assets/${file}.js?v=9"></script>`)
+   ...styles.map(file=>`<link rel="stylesheet" href="assets/${file}.css?v=10">`),
+   ...['matching', ...styles].map(file=>`<script defer src="assets/${file}.js?v=10"></script>`)
  ].join('\n  ');
  const blocks={
    navigation:navigation(''), 'footer-links':foot(''), 'chapter-assets':assets,

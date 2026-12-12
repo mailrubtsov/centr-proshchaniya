@@ -13,6 +13,11 @@
     const items = [...document.querySelectorAll('[data-result]')];
     const search = () => {
       const term = input.value.trim();
+      const directory=document.getElementById('search-atlas');
+      if(directory){
+        directory.hash=term?'find='+encodeURIComponent(term):'';
+        directory.textContent=term?'Искать «'+term+'» в справочнике учреждений':'Поиск по всем учреждениям';
+      }
       let total = 0;
       for (const item of items) {
         const words = item.querySelector('span').textContent + ' ' + item.dataset.result;

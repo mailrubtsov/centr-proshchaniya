@@ -21,10 +21,10 @@ export function routes({page,intro,call,link,placePath,places,types}){
  for (const [region,slug,name] of [['msk','moskva','Москвы'],['mo','oblast','Подмосковья']]){
    const local=places.filter(p=>p.region===region);
    const desc=region==='msk'?'Проверьте корпус и ближайший к нему въезд. В больничном комплексе адрес справочной и место выдачи могут различаться.':'Сверьте населённый пункт и округ. Если вы едете из Москвы, уточните время дороги до конкретного корпуса.';
-   page('baza-znaniy/adresa/'+slug+'/','Учреждения '+name,desc,()=>`<div class="wrap"><p class="kicker">Справочник</p><h1>Учреждения <em>${name}</em></h1><p class="lead">${desc}</p>${link('baza-znaniy/adresa/?area='+region,'Смотреть на карте','btn')}</div>
+   page('baza-znaniy/adresa/'+slug+'/','Учреждения '+name,desc,()=>`<div class="wrap"><p class="kicker">Справочник</p><h1>Учреждения <em>${name}</em></h1><p class="lead">${desc}</p>${link('baza-znaniy/adresa/?area='+region+'&amp;view=map','Смотреть на карте','btn')}</div>
    <section class="paper block"><div class="wrap shelf">${Object.entries(types).map(([type,[,label]])=>{
      const entries=local.filter(p=>p.type===type).sort((a,b)=>a.city.localeCompare(b.city,'ru')||a.name.localeCompare(b.name,'ru'));
-     return entries.length?`<article><h2>${label}</h2><div class="links">${entries.map(p=>link(placePath(p),p.name)).join('')}</div></article>`:'';
+     return entries.length?`<article><h2>${label}</h2><div class="links">${entries.map(p=>link(placePath(p),p.name.replaceAll("&","&amp;").replaceAll("<","&lt;"))).join('')}</div></article>`:'';
    }).join('')}</div></section>`);
  }
 }

@@ -50,7 +50,7 @@ function collect(file, html) {
 
 for (const name of fs.readdirSync('assets', {recursive:true})) {
   if (name.split(path.sep).some(part => part.startsWith('.'))) continue;
-  if (/\.(?:woff2|webp|svg|jpe?g|png|css|js)$|LICENSE\.txt$/i.test(name)) {
+  if (/\.(?:woff2|json|webp|svg|jpe?g|png|css|js)$|LICENSE\.txt$/i.test(name)) {
     assets.add('assets/' + name.split(path.sep).join('/'));
   }
 }
@@ -58,7 +58,7 @@ for (const name of fs.readdirSync('assets', {recursive:true})) {
 for (const file of pages) {
   const route = file.replace(/index\.html$/, '');
   const url = new URL(route, base).href;
-  const indexed = route !== '404.html' && !route.startsWith('poisk/');
+  const indexed = route !== '404.html' && !route.startsWith('poisk/') && !route.includes('/spisok-');
   const raw = read(source(file));
   if (!raw.includes('</head>') || !/<meta name="robots" content="noindex/i.test(raw)) {
     throw Error('Ожидалась страница стенда с noindex — ' + file);

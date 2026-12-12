@@ -66,7 +66,7 @@
     }
     if (!terms.length) return true;
     if (!cache.has(text)) {
-      if (cache.size >= 512) cache.clear();
+      if (cache.size >= 12000) cache.clear();
       cache.set(text, parse(text));
     }
     const words = cache.get(text);

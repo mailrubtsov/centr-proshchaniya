@@ -1,6 +1,4 @@
-// Локальная очередь повторных проверок. Независима от публичного сайта.
-import {readFileSync} from 'node:fs';
-const places=JSON.parse(readFileSync(new URL('./places.json',import.meta.url)));
+import {places} from './registry.mjs';
 const defaultDate=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Moscow'}).format(new Date());
 const asOf=process.argv[2]||defaultDate;
 const today=Date.parse(asOf);

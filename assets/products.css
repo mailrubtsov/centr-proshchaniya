@@ -1,3 +1,89 @@
+/* Каталог и памятки по выбору. Модели публикуются отдельно. */
+.catalog-cover { position:relative; isolation:isolate; overflow:hidden; background:#101114 }
+.catalog-photo { position:absolute; inset:0 0 0 auto; z-index:-2; width:60%; height:100%; object-position:50% 50% }
+.catalog-goods-12 .catalog-photo { object-position:50% 32% }
+.catalog-cover::before { content:""; position:absolute; inset:0; z-index:-1;
+  background:linear-gradient(90deg,#101114 40%,#101114cf 47%,transparent 73%),linear-gradient(0deg,#10111455,transparent 30%,transparent 70%,#10111433) }
+.catalog-cover .crumbs { padding:26px 0 0 }
+.catalog-cover .crumbs a { color:var(--gold) }
+.catalog-intro { width:52%; padding-block:clamp(38px,4vw,82px) clamp(58px,6vw,114px) }
+.catalog-intro h1 { font-size:clamp(56px,6.6vw,118px); letter-spacing:-.043em; line-height:.97; margin-top:18px }
+.catalog-intro h1 em { display:block }
+.catalog-intro .lead { max-width:min(47ch,93%); color:#e7e2db; margin:24px 0 30px; text-wrap:pretty }
+.catalog-intro .btn+.btn { background:none; color:var(--gold); padding-inline:0 }
+.catalog-intro .btn+.btn:hover { color:var(--white); box-shadow:none }
+.catalog-shelf .lead { margin:16px 0 36px }
+.catalog-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(28px,3vw,60px) 3.2% }
+.catalog-item { display:grid; align-content:start; grid-template-columns:1fr 24px; gap:20px 10px; padding-bottom:26px; border-bottom:1px solid var(--rule) }
+.catalog-thumb { display:block; grid-column:1/-1; overflow:hidden; border-radius:3px; background:var(--graphite) }
+.catalog-thumb img { width:100%; height:auto; aspect-ratio:1.55 }
+.catalog-title { font:530 clamp(28px,2.52vw,46px)/1.07 var(--serif); letter-spacing:-.028em; text-wrap:balance }
+.catalog-title small { display:block; margin-top:10px; color:var(--soft); font:450 clamp(15px,1.04vw,18px)/1.5 Manrope,Arial,sans-serif; letter-spacing:0 }
+.catalog-item svg,.catalog-links svg { color:var(--gold); rotate:-45deg; margin-top:5px }
+.catalog-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:48px 9%; align-items:start }
+.catalog-pair p:not(.kicker):not([data-feedback]) { margin:20px 0 24px; color:#544e46; font-size:clamp(16px,1.17vw,21px); line-height:1.66 }
+.catalog-pair .under,.catalog-cover .under { min-height:44px }
+.catalog-links a { display:flex; align-items:center; justify-content:space-between; gap:14px; padding-block:20px; font-size:clamp(17px,1.32vw,23px); font-weight:550; border-block-start:1px solid var(--rule) }
+.catalog-links a:last-child { border-block-end:1px solid var(--rule) }
+.catalog-next .under,.catalog-questions .actions { margin-top:22px }
+.catalog-questions label { padding:17px 0; border-top:1px solid var(--rule); display:flex; gap:15px; cursor:pointer; font-size:clamp(16px,1.14vw,20px) }
+.catalog-questions label:last-of-type { border-bottom:1px solid var(--rule) }
+.catalog-questions input { width:21px; height:21px; margin:2px 0 0; flex:none; accent-color:#78522e; cursor:pointer }
+.catalog-questions [data-feedback]:not(:empty) { margin-top:1em }
+.catalog-cost { background:#faf6ee; border-radius:4px; padding:clamp(24px,3vw,54px); box-shadow:0 18px 42px #37230b0c }
+.catalog-cost .price-ref { padding-top:0; border-top:0; margin-bottom:22px }
+.catalog-cost .price-ref dl>div { padding-block:12px; flex-wrap:wrap; gap:4px 16px; border-bottom:1px solid #342f211f }
+.catalog-cost .price-ref dt { margin:0 }
+.catalog-cost .price-ref dd { font-variant-numeric:tabular-nums }
+.catalog-cost .price-ref p:last-child:not(.kicker) { font-size:15px; margin-bottom:0 }
+@media (max-width:980px) {
+  .catalog-grid { grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:5% }
+  .catalog-pair { column-gap:6% }
+  .catalog-intro { width:58% }
+  .catalog-intro .actions { gap:8px 18px }
+}
+@media (max-width:740px) {
+  .catalog-pair { grid-template-columns:minmax(0,1fr); gap:28px }
+  .catalog-cover .crumbs { padding:19px 0 }
+  .catalog-cover { --photo:clamp(154px,46vw,230px) }
+  .catalog-photo { width:100%; height:var(--photo); top:62px }
+  .catalog-cover::before { inset:61px 0 auto; height:calc(var(--photo) + 2px); background:linear-gradient(#101114,transparent 24%,transparent 58%,#101114) }
+  .catalog-intro { width:100%; padding:calc(var(--photo) - 6px) 0 42px }
+  .catalog-intro h1 { font-size:clamp(43px,11.5vw,68px); margin-top:10px }
+  .catalog-intro h1 em { display:inline }
+  .catalog-intro .lead { margin:17px 0 22px; max-width:48ch }
+  .catalog-intro .kicker { letter-spacing:.12em }
+  .catalog-questions .actions { gap:6px 20px }
+  .catalog-shelf .lead { margin-bottom:22px }
+}
+@media (max-width:580px) {
+  .catalog-grid { grid-template-columns:minmax(0,1fr); gap:0 }
+  .catalog-item { align-items:center; grid-template-columns:29% 1fr 18px; gap:4%; padding:18px 0 }
+  .catalog-item svg { width:18px; margin-top:0 }
+  .catalog-thumb { grid-column:auto }
+  .catalog-thumb img { aspect-ratio:1 }
+  .catalog-title { font-size:clamp(23px,6.5vw,30px) }
+  .catalog-title small { font-size:14px; margin-top:6px }
+  .catalog-cost { padding:20px }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .catalog-photo { animation:catalog-arrive 1.65s ease-out }
+  .catalog-item img,.catalog-item svg,.catalog-links svg { transition:transform .75s cubic-bezier(.22,.6,.35,1) }
+  .catalog-item:is(:hover,:focus-visible) img { transform:scale(1.045) }
+  :is(.catalog-item,.catalog-links a):is(:hover,:focus-visible) svg { transform:translateX(4px) }
+  @keyframes catalog-arrive { from { opacity:.68; transform:scale(1.025) } }
+}
+@media print {
+  .catalog-cover,.catalog-cost { background:white; box-shadow:none }
+  .catalog-cover::before,.catalog-photo,.catalog-thumb,.catalog-next,.catalog-questions [data-feedback],.catalog-links { display:none }
+  .catalog-intro,.catalog-cost { width:100%; padding:0 }
+  .catalog-pair { display:block }
+  .catalog-cost,.catalog-questions,.catalog-item { break-inside:avoid }
+  .catalog-cost { margin-top:20pt }
+  .catalog-cover em,.catalog-pair em,.catalog-title small { color:black }
+  .catalog-grid { display:block }
+  .catalog-item { display:block; padding:6pt 0 }
+}
 .products {overflow-wrap:anywhere}
 .product-filters,.product-grid {display:grid;gap:1.25rem;margin-top:2rem}
 .product-filters {grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));align-items:end}

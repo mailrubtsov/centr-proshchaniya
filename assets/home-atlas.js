@@ -1,4 +1,4 @@
-(() => {
+(async () => {
   const block = document.getElementById('directory-home');
   if (!block) return;
   const find = s => block.querySelector(s);
@@ -9,8 +9,21 @@
   const points = block.querySelectorAll('.ha-dots circle');
   const list = find('.ha-actions .link-arrow');
   const map = find('.ha-actions .btn');
-  const items = JSON.parse(find('#ha-data').textContent).map(([kind,slug,name,address,city,region,tags], i) =>
-    ({kind,slug,name,address,city,region,dot:points[i],query:[name,address,city,tags,slug].join(' ')}));
+  if ('IntersectionObserver' in window) await new Promise(resolve=>{
+    const obs=new IntersectionObserver(entries=>{
+      if(entries.some(entry=>entry.isIntersecting)){ obs.disconnect(); resolve(); }
+    },{rootMargin:'700px'});
+    obs.observe(block);
+  });
+  let rows;
+  try {
+    const response = await fetch('assets/atlas.json?v=10');
+    if (!response.ok) return;
+    rows = await response.json();
+  } catch { return; }
+  let dotIndex = 0;
+  const items = rows.map(p => ({...p,dot:p.lat?points[dotIndex++]:null,
+    query:[p.name,p.address,p.city,p.tags,p.slug].join(' ')}));
   let city = '', area = '', custom = false;
   function show() {
     const term = input.value.trim().toLowerCase();
@@ -19,7 +32,7 @@
     const matches = items.filter(p => {
       const match = (!area || area === p.region) && (!term || (window.cdpMatch ?
         window.cdpMatch(p.query,term) : p.query.toLowerCase().includes(term)));
-      p.dot.classList.toggle('ha-faint', !match);
+      p.dot?.classList.toggle('ha-faint', !match);
       return match;
     });
     if (priority) matches.sort((a,b) => Number(local(b))-Number(local(a)));
@@ -27,7 +40,9 @@
     const filter = custom ? 'area=' + (area || 'all') : '';
     list.search = filter;
     map.search = 'view=map' + (filter ? '&' + filter : '');
-    map.querySelector('span').textContent = term ? 'Все адреса на карте' : 'Открыть карту';
+    list.hash = map.hash = term ? 'find='+encodeURIComponent(input.value.trim()) : '';
+    list.firstChild.textContent = term ? 'Все результаты ' : 'Весь список ';
+    map.querySelector('span').textContent = term ? 'Результаты на карте' : 'Открыть карту';
     find('.ha-cats').hidden = !!term;
     if (!term) for (const link of cats) {
       link.search = filter;
@@ -41,9 +56,9 @@
     results.hidden = !term || !matches.length;
     results.replaceChildren();
     if (results.hidden) return;
-    for (const p of matches) {
+    for (const p of matches.slice(0,20)) {
       const link = document.createElement('a');
-      link.href = list.pathname + p.kind + '/' + p.slug + '/';
+      link.href = list.pathname + p.path;
       link.textContent = p.name;
       const address = document.createElement('small');
       address.textContent = p.address;

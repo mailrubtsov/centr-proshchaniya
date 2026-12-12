@@ -1,3 +1,4 @@
+import {places as directorySource, mapped} from './registry.mjs';
 // Проверяет готовую статическую сборку без браузера, сети и сторонних пакетов.
 import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -104,28 +105,34 @@ function checkReference(file, ref) {
   }
   if (!path || path.endsWith('/')) path += 'index.html';
   if (!files.has(path)) return fail(file, 'Не найден файл ' + ref);
+  if (hash.startsWith('place=')) {
+    if(!directorySource.some(p=>mapped(p)&&p.slug===hash.slice(6)))fail(file,'Нет точки '+hash);
+    return;
+  }
   if (hash && pages.has(path) && !pages.get(path).has(hash)) fail(file, 'Не найден якорь ' + ref);
 }
 
 function checkDirectory() {
-  const places = JSON.parse(read('tools/places.json'));
+  const places = directorySource;
   const keys = new Set();
   for (const [index, place] of places.entries()) {
     const key = place.slug;
     if (place.related?.some(id=>id===key || !places.some(p=>p.slug===id))) fail(key,'Некорректная связь мест');
-    const label = 'tools/places.json [' + index + '] ' + key;
+    const label = 'Реестр [' + index + '] ' + key;
     if (keys.has(key)) fail(label, 'Повторный идентификатор учреждения');
     keys.add(key);
-    for (const field of ['name', 'address', 'city', 'phone', 'phoneLabel', 'type', 'info']) {
+    for (const field of ['name', 'address', 'city', 'type', 'info']) {
       if (typeof place[field] !== 'string' || !place[field].trim()) fail(label, 'Отсутствует ' + field);
     }
     if (typeof place.slug !== 'string' || !/^[a-z0-9-]+$/.test(place.slug)) fail(label, 'Некорректный slug');
     if (!['msk', 'mo'].includes(place.region)) fail(label, 'Неизвестный регион');
     const phone = String(place.phone).replace(/\D/g, '');
-    if (!/^7\d{10}$/.test(phone) || 'tel:+' + phone === agent) fail(label, 'Проверьте телефон учреждения');
-    if (!Number.isFinite(place.lat) || !Number.isFinite(place.lng) ||
-        place.lat < 54 || place.lat > 57 || place.lng < 35 || place.lng > 41) fail(label, 'Проверьте координаты');
-    for (const field of ['source', 'geoSource']) {
+    if (place.phone!==null && (!place.phoneLabel || !/^7\d{10}$/.test(phone) || 'tel:+' + phone === agent)) fail(label, 'Проверьте телефон учреждения');
+    if (place.phone===null && place.phoneLabel!==null) fail(label,'Указано назначение без телефона');
+    if (!(place.lat===null && place.lng===null && place.geoSource===null) && (!Number.isFinite(place.lat) || !Number.isFinite(place.lng) ||
+        place.lat < 54 || place.lat > 57 || place.lng < 35 || place.lng > 41)) fail(label, 'Проверьте координаты');
+    if(/(?:^|[ ,])(?:кв\.|квартира|домашний адрес)/i.test(place.address))fail(label,'Проверить адрес до публикации');
+    for (const field of ['source',...(mapped(place)?['geoSource']:[]),...['referenceUrl','addressSource','hallSource'].filter(key=>place[key])]) {
       try {
         if (!['http:', 'https:'].includes(new URL(place[field]).protocol)) fail(label, 'Проверьте ' + field);
       } catch { fail(label, 'Отсутствует корректный ' + field); }
@@ -156,10 +163,16 @@ const places = checkDirectory();
 
 // Проверяем переходы, которые создаются только после выбора на главной.
 const home = read('index.html');
-const directory = JSON.parse(home.match(/id="ha-data">([^<]+)<\/script>/)?.[1] || '[]');
-const targets = new Set(directory.map(([type, slug]) => 'baza-znaniy/adresa/' + type + '/' + slug + '/'));
-if (targets.size !== places || directory.length !== places) fail('index.html', 'Неполный список учреждений');
+const directory = JSON.parse(read('assets/atlas.json'));
+const targets = new Set(directory.map(p=>'baza-znaniy/adresa/'+p.path));
+if (targets.size !== places || directory.length !== places) fail('assets/atlas.json', 'Неполный список учреждений');
 for (const path of targets) checkReference('index.html', path);
+for(const [i,p] of directory.entries()){
+  const original=directorySource[i];
+  for(const key of ['slug','address','name','lat','lng','region','city','phone','phoneLabel'])
+    if(original?.[key]!==p[key])fail(p.slug,'Не совпадает '+key);
+  if(!p.path.endsWith('/'+p.slug+'/')&&!p.path.endsWith('#'+p.slug))fail(p.slug,'Неверный путь карточки');
+}
 const estimate = read('smeta/index.html');
 for (const type of ['pohorony', 'kremaciya', 'perevozka']) {
   if (!home.includes('href="smeta/?type=' + type + '"') || !estimate.includes('data-type="' + type + '"')) {

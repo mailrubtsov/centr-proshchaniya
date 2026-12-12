@@ -1,0 +1,801 @@
+[
+  {
+    "slug": "sme-35",
+    "type": "morgue",
+    "name": "Железнодорожное судебно-медицинское отделение",
+    "city": "Балашиха",
+    "region": "mo",
+    "address": "Балашиха, мкр. Керамик, Носовихинское ш., д. 12",
+    "phone": "+7 (495) 522-18-95",
+    "phoneLabel": "Отделение Бюро СМЭ Московской области",
+    "lat": 55.7490561,
+    "lng": 37.9759317,
+    "source": "https://sudmedmo.ru/contacts.html",
+    "geoSource": "https://sudmedmo.ru/contacts.html",
+    "info": "В Балашихе два судебно-медицинских отделения. Если вам назвали микрорайон Керамик, уточните у регистратора проезд к дому 12. В перечне Бюро шоссе указано как «Новосовихинское».",
+    "hours": "Отделение пн–сб 09:00–17:00, перерыв 12:30–13:00",
+    "checked": "2026-12-12",
+    "related": [
+      "sme-25"
+    ],
+    "aliases": [
+      "Железнодорожный",
+      "Новосовихинское шоссе"
+    ]
+  },
+  {
+    "slug": "sme-63",
+    "type": "morgue",
+    "name": "Солнечногорское судебно-медицинское отделение",
+    "city": "Солнечногорск",
+    "region": "mo",
+    "address": "Солнечногорск, мкр. Рекинцо",
+    "phone": "+7 (496) 264-23-68",
+    "phoneLabel": "Отделение Бюро СМЭ Московской области",
+    "lat": 56.1788502,
+    "lng": 36.9970177,
+    "source": "https://sudmedmo.ru/contacts.html",
+    "geoSource": "https://sudmedmo.ru/contacts.html",
+    "info": "В перечне Бюро указан микрорайон Рекинцо без номера дома. Попросите назвать ориентир и объяснить, с какой стороны подъехать.",
+    "hours": "Отделение пн–сб 09:00–17:00, перерыв 12:30–13:00",
+    "checked": "2026-12-12"
+  },
+  {
+    "slug": "sme-68",
+    "type": "morgue",
+    "name": "Шатурское судебно-медицинское отделение",
+    "city": "Шатура",
+    "region": "mo",
+    "address": "Шатура, Больничный проезд, д. 2",
+    "phone": "+7 (496) 452-45-20",
+    "phoneLabel": "Отделение Бюро СМЭ Московской области",
+    "lat": 55.582378,
+    "lng": 39.5423362,
+    "source": "https://sudmedmo.ru/contacts.html",
+    "geoSource": "https://sudmedmo.ru/contacts.html",
+    "info": "В Больничном проезде уточните корпус судебно-медицинского отделения и часы выдачи документов.",
+    "hours": "Отделение пн–сб 09:00–17:00, перерыв 12:30–13:00",
+    "checked": "2026-12-12"
+  },
+  {
+    "slug": "bsme-msk-1",
+    "type": "morgue",
+    "name": "Судебно-медицинское отделение № 1 Бюро СМЭ Москвы",
+    "aliases": [
+      "БСМЭ № 1",
+      "судебный морг № 1",
+      "танатологическое отделение № 1"
+    ],
+    "city": "Москва",
+    "region": "msk",
+    "address": "Москва, Тарный проезд, д. 3, стр. 2",
+    "phone": "+7 (495) 779-81-25",
+    "phoneLabel": "Регистратура отделения",
+    "lat": 55.638661,
+    "lng": 37.627834,
+    "source": "http://bsme-mos.ru/structure/index.php",
+    "geoSource": "https://ritual.mos.ru/morgues/gbuz_bsme_dzm_1",
+    "info": "Уточните, к какому входу строения 2 подойти. В справочнике Бюро этот номер также указан для отделения детской патоморфологии и танатологии.",
+    "hours": "Отделение пн–пт 09:00–15:00, сб 09:00–13:00, вс выходной",
+    "checked": "2026-12-12"
+  },
+  {
+    "slug": "bsme-msk-2",
+    "type": "morgue",
+    "name": "Судебно-медицинское отделение № 2 Бюро СМЭ Москвы",
+    "aliases": [
+      "БСМЭ № 2",
+      "судебный морг № 2",
+      "танатологическое отделение № 2"
+    ],
+    "city": "Москва",
+    "region": "msk",
+    "address": "Москва, ул. Рябиновая, д. 24, стр. 1",
+    "phone": "+7 (495) 448-66-27",
+    "phoneLabel": "Регистратура отделения",
+    "lat": 55.699578,
+    "lng": 37.408813,
+    "source": "http://bsme-mos.ru/structure/index.php",
+    "geoSource": "https://ritual.ru/poleznaya-informacia/morg/morg-sme-2-v-moskve/",
+    "info": "Уточните в регистратуре, как пройти к строению 1 на Рябиновой. На территории есть и другие учреждения.",
+    "hours": "Отделение пн–пт 09:00–15:00, сб 09:00–13:00, вс выходной",
+    "checked": "2026-12-12"
+  },
+  {
+    "slug": "bsme-msk-3",
+    "type": "morgue",
+    "name": "Судебно-медицинское отделение № 3 Бюро СМЭ Москвы",
+    "aliases": [
+      "БСМЭ № 3",
+      "судебный морг № 3",
+      "танатологическое отделение № 3"
+    ],
+    "city": "Москва",
+    "region": "msk",
+    "address": "Москва, 1-й Коптельский пер., д. 5",
+    "phone": "+7 (495) 321-57-42",
+    "phoneLabel": "Справочная Бюро СМЭ Москвы",
+    "lat": 55.774117,
+    "lng": 37.637695,
+    "source": "http://bsme-mos.ru/structure/index.php",
+    "geoSource": "https://ritual.mos.ru/morgues/gbuz_bsme_dzm_3",
+    "info": "Попросите соединить с отделением № 3. По этому адресу также находится морг НИИ Склифосовского, у него другая справочная.",
+    "hours": "Отделение пн–пт 09:00–15:00, сб 09:00–13:00, вс выходной",
+    "checked": "2026-12-12",
+    "related": [
+      "sklifosovskogo"
+    ]
+  },
+  {
+    "slug": "bsme-msk-4",
+    "type": "morgue",
+    "name": "Судебно-медицинское отделение № 4 Бюро СМЭ Москвы",
+    "aliases": [
+      "БСМЭ № 4",
+      "судебный морг № 4",
+      "танатологическое отделение № 4"
+    ],
+    "city": "Москва",
+    "region": "msk",
+    "address": "Москва, Волховский пер., д. 25, стр. 1",
+    "phone": "+7 (499) 261-21-18",
+    "phoneLabel": "Регистратура отделения",
+    "lat": 55.769666,
+    "lng": 37.685305,
+    "source": "http://bsme-mos.ru/structure/index.php",
+    "geoSource": "https://ritual.ru/poleznaya-informacia/morg/morg-sme-4-v-moskve/",
+    "info": "Перед выездом уточните в регистратуре, принимает ли отделение на Волховском переулке и когда можно получить документы.",
+    "hours": "Отделение пн–пт 09:00–15:00, сб 09:00–13:00, вс выходной",
+    "checked": "2026-12-12"
+  },
+  {
+    "slug": "bsme-msk-5",
+    "type": "morgue",
+    "name": "Судебно-медицинское отделение № 5 Бюро СМЭ Москвы",
+    "aliases": [
+      "БСМЭ № 5",
+      "судебный морг № 5",
+      "танатологическое отделение № 5"
+    ],
+    "city": "Москва",
+    "region": "msk",
+    "address": "Москва, ул. Саляма Адиля, д. 2/44, стр. 7",
+    "phone": "+7 (495) 211-95-81",
+    "phoneLabel": "Регистратура отделения",
+    "lat": 55.772948,
+    "lng": 37.469676,
+    "source": "http://bsme-mos.ru/structure/index.php",
+    "geoSource": "https://ritual.mos.ru/morgues/gbuz_bsme_dzm_5",
+    "info": "Для отделения № 5 укажите строение 7. У морга больницы № 67 другой адрес на территории комплекса.",
+    "hours": "Отделение пн–пт 09:00–15:00, сб 09:00–13:00, вс выходной",
+    "checked": "2026-12-12",
+    "related": [
+      "gkb-67"
+    ]
+  },
+  {
+    "slug": "bsme-msk-6",
+    "type": "morgue",
+    "name": "Судебно-медицинское отделение № 6 Бюро СМЭ Москвы",
+    "aliases": [
+      "БСМЭ № 6",
+      "судебный морг № 6",
+      "танатологическое отделение № 6"
+    ],
+    "city": "Москва",
+    "region": "msk",
+    "address": "Москва, Госпитальная пл., д. 2, корп. 27",
+    "phone": "+7 (499) 263-15-37",
+    "phoneLabel": "Регистратура отделения",
+    "lat": 55.769102,
+    "lng": 37.702695,
+    "source": "http://bsme-mos.ru/structure/index.php",
+    "geoSource": "https://ritual.mos.ru/morgues/gbuz_bsme_dzm_6",
+    "info": "При звонке уточните, что вам нужно отделение Бюро № 6. В корпусе 27 также находится морг больницы № 29.",
+    "hours": "Отделение пн–пт 09:00–15:00, сб 09:00–13:00, вс выходной",
+    "checked": "2026-12-12",
+    "related": [
+      "gkb-29"
+    ]
+  },
+  {
+    "slug": "bsme-msk-7",
+    "type": "morgue",
+    "name": "Судебно-медицинское отделение № 7 Бюро СМЭ Москвы",
+    "aliases": [
+      "БСМЭ № 7",
+      "судебный морг № 7",
+      "танатологическое отделение № 7"
+    ],
+    "city": "Москва",
+    "region": "msk",
+    "address": "Москва, Коммунарка, ул. Сосенский Стан, д. 8, стр. 8",
+    "phone": "+7 (495) 744-07-01",
+    "phoneLabel": "Регистратура отделения",
+    "lat": 55.56624,
+    "lng": 37.464971,
+    "source": "http://bsme-mos.ru/structure/index.php",
+    "geoSource": "https://ritual.mos.ru/morgues/gbuz_bsme_dzm_7",
+    "info": "Уточните, что вам нужно отделение Бюро № 7. У патологоанатомического отделения «Коммунарки» отдельный телефон.",
+    "hours": "Отделение пн–пт 09:00–15:00, сб 09:00–13:00, вс выходной",
+    "checked": "2026-12-12",
+    "related": [
+      "kommunarka"
+    ]
+  },
+  {
+    "slug": "bsme-msk-8",
+    "type": "morgue",
+    "name": "Судебно-медицинское отделение № 8 Бюро СМЭ Москвы",
+    "aliases": [
+      "БСМЭ № 8",
+      "судебный морг № 8",
+      "танатологическое отделение № 8"
+    ],
+    "city": "Зеленоград",
+    "region": "msk",
+    "address": "Москва, Зеленоград, Каштановая аллея, д. 2, стр. 12",
+    "phone": "+7 (499) 735-83-73",
+    "phoneLabel": "Регистратура отделения",
+    "lat": 55.983385,
+    "lng": 37.236674,
+    "source": "http://bsme-mos.ru/structure/index.php",
+    "geoSource": "https://ritual.mos.ru/morgues/gbuz_bsme_dzm_8",
+    "info": "На Каштановой аллее отделение Бюро № 8 находится в строении 12. Морг больницы расположен в соседнем строении 13.",
+    "hours": "Отделение пн–пт 09:00–15:00, сб 09:00–13:00, вс выходной",
+    "checked": "2026-12-12",
+    "related": [
+      "konchalovskogo"
+    ]
+  },
+  {
+    "slug": "zhadkevicha",
+    "type": "morgue",
+    "name": "Морг ГКБ им. М. Е. Жадкевича",
+    "city": "Москва",
+    "region": "msk",
+    "address": "Москва, Можайское шоссе, д. 14, стр. 8",
+    "phone": "+7 (495) 440-54-62",
+    "phoneLabel": "Приёмное отделение больницы",
+    "lat": 55.722762,
+    "lng": 37.434043,
+    "source": "https://gb71.ru/kontakty/",
+    "geoSource": "https://ritual.mos.ru/morgues/gbuz_gorodskaya_klinicheskaya_bolnitsa_im_m_e_zhadkevicha_dzm",
+    "info": "Попросите подсказать, как пройти к строению 8 со стороны Можайского шоссе. Уточните, где находится регистратура морга.",
+    "checked": "2026-12-12",
+    "aliases": [
+      "ГКБ 71",
+      "патологоанатомическое отделение"
+    ]
+  },
+  {
+    "slug": "gkb-1",
+    "type": "morgue",
+    "name": "Морг ГКБ № 1 им. Н. И. Пирогова",
+    "city": "Москва",
+    "region": "msk",
+    "address": "Москва, Ленинский проспект, д. 8, корп. 17",
+    "phone": "+7 (499) 764-50-02",
+    "phoneLabel": "Контакт-центр больницы",
+    "lat": 55.723473,
+    "lng": 37.598163,
+    "source": "https://www.gkb1.ru/pmu/departments/patologoanatomicheskoe-otdelenie/",
+    "geoSource": "https://ritual.mos.ru/morgues/gbuz_gorodskaya_klinicheskaya_bolnitsa_1_im_n_i_pirogova_dzm",
+    "info": "На территории Первой Градской больницы нужен корпус 17. До поездки уточните, через какой вход пройти с документами.",
+    "checked": "2026-12-12",
+    "aliases": [
+      "Первая Градская",
+      "патологоанатомическое отделение"
+    ]
+  },
+  {
+    "slug": "gkb-15",
+    "type": "morgue",
+    "name": "Морг ГКБ № 15 им. О. М. Филатова",
+    "city": "Москва",
+    "region": "msk",
+    "address": "Москва, ул. Вешняковская, д. 23, стр. 3",
+    "phone": "+7 (495) 375-15-55",
+    "phoneLabel": "Контакт-центр больницы",
+    "lat": 55.731176,
+    "lng": 37.8365,
+    "source": "https://gkb15.moscow/contacts/",
+    "geoSource": "https://ritual.mos.ru/morgues/gbuz_gorodskaya_klinicheskaya_bolnitsa_15_im_o_m_filatova_dzm",
+    "info": "Для поездки на Вешняковскую назовите строение 3 и уточните время приёма в регистратуре морга.",
+    "checked": "2026-12-12",
+    "aliases": [
+      "ГКБ 15",
+      "патологоанатомическое отделение"
+    ]
+  },
+  {
+    "slug": "gkb-29",
+    "type": "morgue",
+    "name": "Морг ГКБ № 29 им. Н. Э. Баумана",
+    "city": "Москва",
+    "region": "msk",
+    "address": "Москва, Госпитальная пл., д. 2, корп. 27",
+    "phone": "+7 (499) 263-03-84",
+    "phoneLabel": "Справочная больницы",
+    "lat": 55.769233,
+    "lng": 37.702455,
+    "source": "https://www.klinika29.ru/contacts",
+    "geoSource": "https://ritual.mos.ru/morgues/gbuz_gorodskaya_klinicheskaya_bolnitsa_29_im_n_e_baumana_dzm",
+    "info": "В корпусе 27 также работает отделение Бюро СМЭ № 6. Перед выездом уточните, в какое подразделение направили близкого.",
+    "checked": "2026-12-12",
+    "aliases": [
+      "ГКБ 29",
+      "патологоанатомическое отделение"
+    ]
+  },
+  {
+    "slug": "gkb-31",
+    "type": "morgue",
+    "name": "Морг ГКБ № 31 на улице Цюрупы",
+    "city": "Москва",
+    "region": "msk",
+    "address": "Москва, ул. Цюрупы, д. 3, стр. 1",
+    "phone": "+7 (495) 936-10-96",
+    "phoneLabel": "Стол справок больницы",
+    "lat": null,
+    "lng": null,
+    "source": "https://gkb-31.ru/services/patologoanatomicheskoe-otdelenie/",
+    "geoSource": null,
+    "info": "У больницы несколько площадок. Спросите, нужно ли ехать именно на улицу Цюрупы, и уточните вход в строение 1.",
+    "checked": "2026-12-12",
+    "aliases": [
+      "ГКБ 31",
+      "патологоанатомическое отделение"
+    ]
+  },
+  {
+    "slug": "gkb-67",
+    "type": "morgue",
+    "name": "Морг ГКБ № 67 им. Л. А. Ворохобова",
+    "city": "Москва",
+    "region": "msk",
+    "address": "Москва, ул. Саляма Адиля, д. 2/44, стр. 24",
+    "phone": "+7 (495) 530-32-89",
+    "phoneLabel": "Регистратура патологоанатомического отделения",
+    "lat": 55.771855,
+    "lng": 37.469585,
+    "source": "https://67gkb.ru/informatsiya/patologoanatomiya/",
+    "geoSource": "https://ritual.mos.ru/morgues/gbuz_gorodskaya_klinicheskaya_bolnitsa_67_im_l_a_vorokhobova_dzm",
+    "info": "В регистратуре уточните проезд к строению 24. На территории больницы есть также отделение Бюро СМЭ № 5 в строении 7.",
+    "checked": "2026-12-12",
+    "aliases": [
+      "ГКБ 67",
+      "патологоанатомическое отделение"
+    ],
+    "hours": "Регистратура 09:00–15:00"
+  },
+  {
+    "slug": "eramishantseva",
+    "type": "morgue",
+    "name": "Морг ГКБ им. А. К. Ерамишанцева",
+    "city": "Москва",
+    "region": "msk",
+    "address": "Москва, ул. Ленская, д. 15/1, корп. 18",
+    "phone": "+7 (499) 940-04-30",
+    "phoneLabel": "Контакт-центр больницы",
+    "lat": 55.864757,
+    "lng": 37.664083,
+    "source": "https://gkbe.ru/",
+    "geoSource": "https://ritual.mos.ru/morgues/gbuz_gorodskaya_klinicheskaya_bolnitsa_im_a_k_eramishantseva_dzm",
+    "info": "В контакт-центре попросите соединить с патологоанатомическим отделением на Ленской и объяснить проезд к корпусу 18.",
+    "checked": "2026-12-12",
+    "aliases": [
+      "патологоанатомическое отделение"
+    ]
+  },
+  {
+    "slug": "buyanova",
+    "type": "morgue",
+    "name": "Морг ГКБ им. В. М. Буянова",
+    "city": "Москва",
+    "region": "msk",
+    "address": "Москва, ул. Бакинская, д. 26, стр. 2",
+    "phone": "+7 (495) 322-96-20",
+    "phoneLabel": "Регистратура патологоанатомического отделения",
+    "lat": 55.616636,
+    "lng": 37.652722,
+    "source": "https://gkb-buyanova.ru/otdeleniya/patologoanatomicheskoe-otdelenie/",
+    "geoSource": "https://ritual.mos.ru/morgues/gbuz_gorodskaya_klinicheskaya_bolnitsa_im_v_m_buyanova_dzm",
+    "info": "Позвоните в регистратуру и уточните время получения документов в строении 2 на Бакинской.",
+    "checked": "2026-12-12",
+    "aliases": [
+      "патологоанатомическое отделение"
+    ]
+  },
+  {
+    "slug": "demihova",
+    "type": "morgue",
+    "name": "Морг ГКБ им. В. П. Демихова на Велозаводской",
+    "city": "Москва",
+    "region": "msk",
+    "address": "Москва, ул. Велозаводская, д. 1/1, стр. 6",
+    "phone": "+7 (495) 870-55-33",
+    "phoneLabel": "Контакт-центр больницы",
+    "lat": null,
+    "lng": null,
+    "source": "https://demikhova.ru/contacts",
+    "geoSource": null,
+    "info": "Назовите адрес на Велозаводской и уточните у оператора, где находится вход для родственников в строение 6.",
+    "checked": "2026-12-12",
+    "aliases": [
+      "патологоанатомическое отделение"
+    ]
+  },
+  {
+    "slug": "davydovskogo",
+    "type": "morgue",
+    "name": "Морг ГКБ им. И. В. Давыдовского",
+    "city": "Москва",
+    "region": "msk",
+    "address": "Москва, ул. Яузская, д. 11/6, стр. 9",
+    "phone": "+7 (499) 390-03-23",
+    "phoneLabel": "Справочная больницы",
+    "lat": 55.746468,
+    "lng": 37.648561,
+    "source": "https://gkb-23.ru/contacts/",
+    "geoSource": "https://ritual.mos.ru/morgues/gbuz_gorodskaya_klinicheskaya_bolnitsa_im_i_v_davydovskogo_dzm",
+    "info": "Перед выездом уточните у справочной, как пройти к строению 9 на Яузской и в какие часы выдают документы.",
+    "checked": "2026-12-12",
+    "aliases": [
+      "патологоанатомическое отделение"
+    ]
+  },
+  {
+    "slug": "yudina",
+    "type": "morgue",
+    "name": "Морг ГКБ им. С. С. Юдина на Коломенском проезде",
+    "city": "Москва",
+    "region": "msk",
+    "address": "Москва, Коломенский пр-д, д. 4, стр. 3",
+    "phone": "+7 (495) 539-24-76",
+    "phoneLabel": "Контакт-центр больницы",
+    "lat": 55.66262,
+    "lng": 37.636691,
+    "source": "https://gkob1.ru/contacts/gkb-im-s-s-judina/",
+    "geoSource": "https://ritual.mos.ru/morgues/gbuz_gorodskaya_klinicheskaya_bolnitsa_im_s_s_yudina_dzm_kolomenskiy",
+    "info": "У больницы несколько площадок. Уточните, нужно ли ехать в строение 3 на Коломенском проезде.",
+    "checked": "2026-12-12",
+    "aliases": [
+      "патологоанатомическое отделение"
+    ]
+  },
+  {
+    "slug": "konchalovskogo",
+    "type": "morgue",
+    "name": "Морг ГКБ им. М. П. Кончаловского",
+    "city": "Зеленоград",
+    "region": "msk",
+    "address": "Москва, Зеленоград, Каштановая аллея, д. 2, стр. 13",
+    "phone": "+7 (495) 539-24-74",
+    "phoneLabel": "Контакт-центр больницы",
+    "lat": 55.983325,
+    "lng": 37.235677,
+    "source": "https://gb3zelao.ru/patologoanatomicheskoe-otdelenie.html",
+    "geoSource": "https://ritual.mos.ru/morgues/gbuz_gorodskaya_klinicheskaya_bolnitsa_im_m_p_konchalovskogo_dzm",
+    "info": "В Зеленограде патологоанатомическое отделение находится в строении 13. В соседнем строении 12 работает отделение Бюро СМЭ № 8.",
+    "checked": "2026-12-12",
+    "aliases": [
+      "ГКБ 3 Зеленоград",
+      "патологоанатомическое отделение"
+    ],
+    "hours": "Выдача медицинских свидетельств о смерти пн–пт 13:00–15:00, сб 12:00–14:00"
+  },
+  {
+    "slug": "gvv-2",
+    "type": "morgue",
+    "name": "Морг Госпиталя для ветеранов войн № 2",
+    "city": "Москва",
+    "region": "msk",
+    "address": "Москва, Волгоградский проспект, д. 168, стр. 5",
+    "phone": "+7 (495) 662-50-20",
+    "phoneLabel": "Справочная госпиталя",
+    "lat": 55.689253,
+    "lng": 37.810216,
+    "source": "https://gvv2.ru/",
+    "geoSource": "https://ritual.mos.ru/morgues/gbuz_gospital_dlya_veteranov_voyn_2_dzm",
+    "info": "В справочной госпиталя уточните, с какой стороны Волгоградского проспекта удобнее подъехать к строению 5.",
+    "checked": "2026-12-12",
+    "aliases": [
+      "ГВВ 2",
+      "патологоанатомическое отделение"
+    ]
+  },
+  {
+    "slug": "gvv-3",
+    "type": "morgue",
+    "name": "Морг Госпиталя для ветеранов войн № 3",
+    "city": "Москва",
+    "region": "msk",
+    "address": "Москва, ул. Стартовая, д. 4, стр. 5",
+    "phone": "+7 (495) 474-99-10",
+    "phoneLabel": "Справочная госпиталя",
+    "lat": 55.888435,
+    "lng": 37.705646,
+    "source": "https://gvv-3.ru/",
+    "geoSource": "https://ritual.mos.ru/morgues/gbuz_gospital_dlya_veteranov_voyn_3_dzm",
+    "info": "Перед выездом на Стартовую уточните в справочной госпиталя время приёма в строении 5.",
+    "checked": "2026-12-12",
+    "aliases": [
+      "ГВВ 3",
+      "патологоанатомическое отделение"
+    ]
+  },
+  {
+    "slug": "ikb-1",
+    "type": "morgue",
+    "name": "Морг Инфекционной клинической больницы № 1",
+    "city": "Москва",
+    "region": "msk",
+    "address": "Москва, Волоколамское шоссе, д. 63, стр. 8",
+    "phone": "+7 (499) 190-01-01",
+    "phoneLabel": "Контакт-центр больницы",
+    "lat": 55.815712,
+    "lng": 37.457705,
+    "source": "https://ikb1.ru/contacts/",
+    "geoSource": "https://ritual.mos.ru/morgues/gbuz_infektsionnaya_klinicheskaya_bolnitsa_1_dzm",
+    "info": "Спросите в контакт-центре, как попасть в строение 8 на территории инфекционной больницы и где забрать документы.",
+    "checked": "2026-12-12",
+    "aliases": [
+      "ИКБ 1",
+      "патологоанатомическое отделение"
+    ]
+  },
+  {
+    "slug": "gkob-1",
+    "type": "morgue",
+    "name": "Морг онкологического центра № 1 на Загородном шоссе",
+    "city": "Москва",
+    "region": "msk",
+    "address": "Москва, Загородное шоссе, д. 18а, стр. 18",
+    "phone": "+7 (495) 536-94-09",
+    "phoneLabel": "Справочная онкологического центра",
+    "lat": 55.696793,
+    "lng": 37.601789,
+    "source": "https://gkob1.ru/contacts/zagorodnoe-shosse-18a/",
+    "geoSource": "https://ritual.mos.ru/morgues/gbuz_onkologicheskiy_klinicheskiy_dispanser_1_dzm",
+    "info": "Уточните в справочной, работает ли сейчас отделение в строении 18 на Загородном шоссе и куда направили близкого.",
+    "checked": "2026-12-12",
+    "aliases": [
+      "ГКОБ 1",
+      "патологоанатомическое отделение"
+    ]
+  },
+  {
+    "slug": "inozemtseva",
+    "type": "morgue",
+    "name": "Морг ГКБ им. Ф. И. Иноземцева",
+    "city": "Москва",
+    "region": "msk",
+    "address": "Москва, ул. Фортунатовская, д. 1, корп. 7",
+    "phone": "+7 (495) 365-05-05",
+    "phoneLabel": "Контакт-центр больницы",
+    "lat": 55.792432,
+    "lng": 37.736723,
+    "source": "https://inozemtcev.ru/contacts/",
+    "geoSource": "https://ritual.mos.ru/morgues/gbuz_gorodskaya_klinicheskaya_bolnitsa_im_f_i_inozemtseva_dzm",
+    "info": "Для справочной в голосовом меню выберите добавочный 4. Спросите, через какой вход пройти к корпусу 7.",
+    "checked": "2026-12-12",
+    "aliases": [
+      "патологоанатомическое отделение"
+    ]
+  },
+  {
+    "slug": "gkb-52",
+    "type": "morgue",
+    "name": "Морг ГКБ № 52",
+    "city": "Москва",
+    "region": "msk",
+    "address": "Москва, ул. Сосновая, д. 11",
+    "phone": "+7 (499) 196-17-81",
+    "phoneLabel": "Морг больницы",
+    "lat": null,
+    "lng": null,
+    "source": "https://www.52gkb.ru/otdelenia/obmp/patologoanatomy",
+    "geoSource": null,
+    "info": "У отделения свой адрес на Сосновой. При звонке уточните, где находится вход для получения документов.",
+    "checked": "2026-12-12",
+    "aliases": [
+      "ГКБ 52",
+      "патологоанатомическое отделение"
+    ],
+    "hours": "Отделение пн–сб 09:00–15:00"
+  },
+  {
+    "slug": "bashlyaevoy",
+    "type": "morgue",
+    "name": "Морг детской больницы им. З. А. Башляевой",
+    "city": "Москва",
+    "region": "msk",
+    "address": "Москва, улица Героев Панфиловцев, 28",
+    "phone": "+7 (495) 539-24-73",
+    "phoneLabel": "Контакт-центр больницы",
+    "lat": 55.85486,
+    "lng": 37.405597,
+    "source": "https://www.tdgb-mos.ru/contact",
+    "geoSource": "https://ritual.ru/poleznaya-informacia/morg/morg-tushinskoy-detskoy-gorodskoy-klinicheskoy-bolnitsy-v-moskve/",
+    "info": "В контакт-центре детской больницы попросите назвать точный корпус и время, когда смогут принять семью.",
+    "checked": "2026-12-12",
+    "aliases": [
+      "Тушинская детская больница",
+      "патологоанатомическое отделение"
+    ]
+  },
+  {
+    "slug": "morozovskaya",
+    "type": "morgue",
+    "name": "Морг Морозовской детской больницы",
+    "city": "Москва",
+    "region": "msk",
+    "address": "Москва, 4-й Добрынинский пер., д. 1/9, стр. 18",
+    "phone": "+7 (499) 236-32-85",
+    "phoneLabel": "Патологоанатомическое отделение",
+    "lat": 55.725551,
+    "lng": 37.619692,
+    "source": "https://xn--90adclrioar.xn--p1ai/patologoanatomicheskoye-otdeleniye/",
+    "geoSource": "https://ritual.mos.ru/morgues/gbuz_morozovskaya_detskaya_gorodskaya_klinicheskaya_bolnitsa_dzm",
+    "info": "Перед выездом в 4-й Добрынинский переулок уточните в отделении, с какой стороны подойти к строению 18.",
+    "checked": "2026-12-12",
+    "aliases": [
+      "Морозовская ДГКБ",
+      "патологоанатомическое отделение"
+    ]
+  },
+  {
+    "slug": "moniki",
+    "type": "morgue",
+    "name": "Патологоанатомическое отделение МОНИКИ им. М. Ф. Владимирского",
+    "city": "Москва",
+    "region": "msk",
+    "address": "Москва, ул. Щепкина, д. 61/2, стр. 22",
+    "phone": "+7 (495) 631-73-16",
+    "phoneLabel": "Регистратура отделения",
+    "lat": 55.788237,
+    "lng": 37.628343,
+    "source": "https://monikiweb.ru/node/132",
+    "geoSource": "https://ritual.ru/poleznaya-informacia/morg/morg-moniki-im-m-f-vladimirskogo-v-moskve/",
+    "info": "Областной институт находится в Москве. Уточните у регистратора, нужно ли подойти в строение 22 и в какие часы выдают документы.",
+    "hours": "Регистратура 08:30–14:00",
+    "checked": "2026-12-12"
+  },
+  {
+    "slug": "pao-pavlovskiy-posad",
+    "type": "morgue",
+    "name": "Патологоанатомическое отделение Павлово-Посадской больницы",
+    "city": "Павловский Посад",
+    "region": "mo",
+    "address": "Павловский Посад, ул. Карла Маркса, д. 6",
+    "phone": "+7 (496) 432-25-55",
+    "phoneLabel": "Общий телефон больницы",
+    "lat": null,
+    "lng": null,
+    "source": "https://pavpos.ru/zdravoohran/ychr-zdrav/",
+    "geoSource": null,
+    "info": "Уточните корпус отделения на улице Карла Маркса. Судебно-медицинское отделение в городе расположено по другому адресу.",
+    "related": [
+      "sme-56"
+    ],
+    "checked": "2026-12-12"
+  },
+  {
+    "slug": "pao-domodedovo",
+    "type": "morgue",
+    "name": "Патологоанатомическое отделение Домодедовской больницы",
+    "city": "Домодедово",
+    "region": "mo",
+    "address": "Домодедово, ул. Пирогова, д. 9",
+    "phone": "+7 (496) 792-49-88",
+    "phoneLabel": "Справочно-информационная служба больницы",
+    "lat": 55.439441,
+    "lng": 37.744325,
+    "source": "http://dcgb1.ru/patologoanatom",
+    "geoSource": "https://omskzdes.ru/storage/b/2021/07/23/citivac_rules.pdf#page=10",
+    "info": "Медицинское свидетельство о смерти выдают на Пирогова. На улице Ильюшина находится гистологическая лаборатория. Точка на карте показывает территорию больницы.",
+    "related": [
+      "sme-33"
+    ],
+    "checked": "2026-12-12",
+    "hours": "Выдача медицинских свидетельств пн–пт 08:00–14:00"
+  },
+  {
+    "slug": "pao-egorevsk",
+    "type": "morgue",
+    "name": "Патологоанатомическое отделение Егорьевской больницы",
+    "city": "Егорьевск",
+    "region": "mo",
+    "address": "Егорьевск, ул. Жукова Гора, д. 19, стр. 9",
+    "phone": null,
+    "phoneLabel": null,
+    "lat": null,
+    "lng": null,
+    "source": "https://egoradmin.ru/files/2025/12/16/2761.pdf#page=19",
+    "geoSource": null,
+    "info": "В перечне города патологоанатомический корпус указан как строение 9. Уточните в больнице, где принимают родственников. На этой же улице работает отделение Бюро СМЭ.",
+    "related": [
+      "sme-34"
+    ],
+    "checked": "2026-12-12"
+  },
+  {
+    "slug": "pao-volokolamsk",
+    "type": "morgue",
+    "name": "Патологоанатомическое отделение Волоколамской больницы",
+    "city": "Волоколамск",
+    "region": "mo",
+    "address": "Волоколамск, Рижское шоссе, д. 41",
+    "phone": "+7 (496) 362-22-46",
+    "phoneLabel": "Приёмный покой больницы",
+    "lat": 56.0292036,
+    "lng": 35.9428471,
+    "source": "https://volok-go.ru/activities/health?p=66",
+    "geoSource": "https://sudmedmo.ru/contacts.html",
+    "info": "Уточните в приёмном покое, куда обращаться за документами. На карте отмечен общий адрес больницы и судебно-медицинского отделения.",
+    "related": [
+      "sme-31"
+    ],
+    "checked": "2026-12-12"
+  },
+  {
+    "slug": "gkb-24",
+    "type": "morgue",
+    "name": "Морг ГКБ № 24",
+    "city": "Москва",
+    "region": "msk",
+    "address": "Москва, ул. Писцовая, д. 10",
+    "phone": "+7 (495) 685-17-94",
+    "phoneLabel": "Контакт-центр больницы",
+    "lat": 55.798318,
+    "lng": 37.578936,
+    "source": "https://gkb-24.ru/contacts",
+    "geoSource": "https://ritual.ru/poleznaya-informacia/morg/morg-gorodskoy-klinicheskoy-bolnitsy-24-v-moskve/",
+    "info": "Перед выездом на Писцовую попросите назвать корпус для родственников. Время выдачи гистологических препаратов относится к лаборатории.",
+    "aliases": [
+      "Патологоанатомическое отделение ГКБ № 24"
+    ],
+    "checked": "2026-12-12"
+  },
+  {
+    "slug": "pletnyova",
+    "type": "morgue",
+    "name": "Морг ГКБ им. Д. Д. Плетнёва",
+    "city": "Москва",
+    "region": "msk",
+    "address": "Москва, ул. 11-я Парковая, д. 32, стр. 15",
+    "phone": "+7 (499) 455-55-15",
+    "phoneLabel": "Справочно-информационный отдел больницы",
+    "lat": 55.798971,
+    "lng": 37.806524,
+    "source": "https://gkb57.ru/department/62/",
+    "geoSource": "https://ritual.ru/poleznaya-informacia/morg/morg-gorodskoy-klinicheskoy-bolnitsy-57-v-moskve/",
+    "info": "Попросите подсказать путь от проходной на 11-й Парковой к строению 15. Метка на карте даёт общий ориентир.",
+    "aliases": [
+      "ГКБ № 57",
+      "ГКБ Плетнева"
+    ],
+    "checked": "2026-12-12"
+  },
+  {
+    "slug": "fnkc-fmba",
+    "type": "morgue",
+    "name": "Морг ФНКЦ ФМБА России",
+    "city": "Москва",
+    "region": "msk",
+    "address": "Москва, Ореховый бульвар, д. 28",
+    "phone": "+7 (499) 725-44-40",
+    "phoneLabel": "Общий телефон центра",
+    "lat": 55.615456,
+    "lng": 37.761168,
+    "source": "https://fnkc-fmba.ru/about/contacts/",
+    "geoSource": "https://ritual.ru/poleznaya-informacia/morg/morg-gorodskoy-klinicheskoy-bolnitsy-83-v-moskve/",
+    "info": "Указан адрес центра на Ореховом бульваре. Попросите соединить с патологоанатомическим отделением и уточните корпус для получения документов.",
+    "aliases": [
+      "ГКБ № 83",
+      "КБ № 83"
+    ],
+    "checked": "2026-12-12"
+  }
+]

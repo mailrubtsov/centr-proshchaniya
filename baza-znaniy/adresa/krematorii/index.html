@@ -22,9 +22,12 @@
   <link rel="stylesheet" href="../../../assets/shared.css?v=8">
   <script defer src="../../../city.js?v=6"></script>
   <script defer src="../../../main.js?v=8"></script>
-  <script defer src="../../../assets/matching.js?v=6"></script>
-  <script defer src="../../../assets/shared.js?v=6"></script>
-  <script defer src="../../../assets/inside.js?v=8"></script>
+  <script defer src="../../../assets/matching.js?v=10"></script>
+  <script defer src="../../../assets/shared.js?v=10"></script>
+  <script defer src="../../../assets/inside.js?v=10"></script>
+
+
+  <link rel="stylesheet" href="../../../assets/directory.css?v=10">
 
 </head>
 <body class="inside" id="top">
@@ -100,22 +103,26 @@
  </nav><noscript><a class="fallback-nav" href="../../../karta-sayta/">Все разделы сайта</a></noscript>
 </header>
 <main id="content">
-    <div class="wrap atlas-head"><nav class="crumbs" aria-label="Путь по сайту"><a href="../../../">Главная</a><a href="../../../baza-znaniy/">База знаний</a><a href="../../../baza-znaniy/adresa/">Адреса и карта</a><span aria-current="page">Крематории</span></nav>
-      <h1>Крематории <em>на карте</em></h1>
-      <p class="sub">Москва и Московская область · Справочник пополняется.</p>
+    <div class="atlas-banner"><img alt="" src="../../../assets/service-1.webp" fetchpriority="high"><div class="wrap atlas-head"><nav class="crumbs" aria-label="Путь по сайту"><a href="../../../">Главная</a><a href="../../../baza-znaniy/">База знаний</a><a href="../../../baza-znaniy/adresa/">Адреса и карта</a><span aria-current="page">Крематории</span></nav>
+      <h1>Крематории</h1>
+      <p class="sub">Москва и Подмосковье · В списке 3 · На карте 3</p>
       <nav class="tabs" aria-label="Вид учреждения">
         <a href="../../../baza-znaniy/adresa/" >Все адреса</a>
-        <a href="../../../baza-znaniy/adresa/morgi/" >Морги</a><a href="../../../baza-znaniy/adresa/krematorii/" aria-current="page">Крематории</a><a href="../../../baza-znaniy/adresa/kladbishcha/" >Кладбища</a><a href="../../../baza-znaniy/adresa/hramy/" >Храмы</a><a href="../../../baza-znaniy/adresa/zaly/" >Залы прощания</a><a href="../../../baza-znaniy/adresa/kolumbarii/" >Колумбарии</a>
+        <a href="../../../baza-znaniy/adresa/morgi/" >Морги</a><a href="../../../baza-znaniy/adresa/krematorii/" aria-current="page">Крематории</a><a href="../../../baza-znaniy/adresa/kladbishcha/" >Кладбища</a><a href="../../../baza-znaniy/adresa/hramy/" >Храмы и общины</a><a href="../../../baza-znaniy/adresa/zaly/" >Залы прощания</a><a href="../../../baza-znaniy/adresa/kolumbarii/" >Колумбарии</a>
       </nav>
     </div>
-    <section class="paper directory"><div class="wrap">
+    </div><section class="paper directory" data-kind="krematorii" data-base="../../../baza-znaniy/adresa/"><div class="wrap">
       <div class="filters">
-        <label><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M18 10A8 8 0 1 1 2 10a8 8 0 1 1 16 0ZM16 16l6 6"/></svg><input type="search" aria-label="Поиск по названию, городу или адресу" placeholder="Название, город или адрес"></label>
-        <select id="area" aria-label="Регион"><option value="">Весь регион</option><option value="msk">Москва</option><option value="mo">Московская область</option></select>
+        <label><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M18 10A8 8 0 1 1 2 10a8 8 0 1 1 16 0ZM16 16l6 6"/></svg><input type="search" aria-label="Поиск по названию, городу или адресу" placeholder="Название или адрес"></label>
+        <select id="area" aria-label="Регион"><option value="">Оба региона</option><option value="msk">Москва</option><option value="mo">Московская область</option></select>
         <button id="clear" class="under">Сбросить</button>
         <button id="fit" type="button" class="under">Вся карта</button>
-        <span id="count" role="status">Найдено · 3</span>
+        </div><div class="quick-filters" hidden>
+        <label><input id="has-phone" type="checkbox"> Есть телефон</label>
+        <label><input id="has-point" type="checkbox"> Есть на карте</label>
+        <span id="count" role="status"></span>
       </div>
+      <p id="load-warning" role="status" hidden>Не удалось загрузить весь список. Ниже доступны основные карточки и указатель по регионам.</p>
       <p class="area-note" role="status" hidden></p><button class="under map-toggle" aria-expanded="false" aria-controls="map" hidden>Показать карту</button><div class="directory-grid">
         <div class="map-box"><div id="map" aria-label="Интерактивная карта учреждений" role="region"></div>
     <p id="map-note" hidden>Подложка недоступна. Адрес и маршрут на Яндекс Картах есть в карточке.</p>
@@ -123,33 +130,30 @@
   </div>
         <div class="results" tabindex="0" role="region" aria-label="Список учреждений">
           <div class="empty" hidden><h3>Совпадений пока нет</h3><p>Попробуйте другое название или снимите ограничение по региону.</p><a href="../../../baza-znaniy/adresa/?area=all" class="under">Все адреса <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
-          <article data-lat="55.608246" data-lng="37.454384" data-name="Хованский крематорий" data-city="Москва" data-region="msk" data-query="Хованский крематорий Москва, ул. Адмирала Корнилова, 21-й км Киевского шоссе Москва Москва khovanskiy  Крематорий Крематории ">
+          <article data-lat="55.608246" data-lng="37.454384" data-name="Хованский крематорий" data-city="Москва" data-region="msk" data-query="Хованский крематорий Москва, ул. Адмирала Корнилова, 21-й км Киевского шоссе Москва khovanskiy Крематории Крематорий Москва ">
             <button type="button" class="locate" aria-label="Показать на карте — Хованский крематорий">01</button>
-            <div><p class="kicker">Крематорий  ·  Москва</p>
+            <div><p class="kicker">Крематорий · Москва</p>
             <h3><a href="../../../baza-znaniy/adresa/krematorii/khovanskiy/">Хованский крематорий</a></h3>
-            <p>Москва, ул. Адмирала Корнилова, 21-й км Киевского шоссе</p>
-            <a class="direct" data-action="institution" href="tel:+74996100000">+7 (499) 610-00-00</a><small>Единая круглосуточная линия ГБУ «Ритуал»</small>
+            <p>Москва, ул. Адмирала Корнилова, 21-й км Киевского шоссе</p><a class="direct" data-action="institution" href="tel:+74996100000">+7 (499) 610-00-00</a><small>Единая круглосуточная линия ГБУ «Ритуал»</small>
             <div class="actions"><a href="../../../baza-znaniy/adresa/krematorii/khovanskiy/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.608246%2C37.454384&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
-            </div></article>
-          <article data-lat="55.871678" data-lng="37.344741" data-name="Митинский крематорий" data-city="Митино" data-region="mo" data-query="Митинский крематорий Московская область, пос. Митино, 6-й км Пятницкого шоссе Митино Московская область mitinskiy  Крематорий Крематории ">
+            </div></article><article data-lat="55.871678" data-lng="37.344741" data-name="Митинский крематорий" data-city="Митино" data-region="mo" data-query="Митинский крематорий Московская область, пос. Митино, 6-й км Пятницкого шоссе Митино mitinskiy Крематории Крематорий Московская область ">
             <button type="button" class="locate" aria-label="Показать на карте — Митинский крематорий">02</button>
-            <div><p class="kicker">Крематорий  ·  Митино</p>
+            <div><p class="kicker">Крематорий · Митино</p>
             <h3><a href="../../../baza-znaniy/adresa/krematorii/mitinskiy/">Митинский крематорий</a></h3>
-            <p>Московская область, пос. Митино, 6-й км Пятницкого шоссе</p>
-            <a class="direct" data-action="institution" href="tel:+74996100000">+7 (499) 610-00-00</a><small>Единая круглосуточная линия ГБУ «Ритуал»</small>
+            <p>Московская область, пос. Митино, 6-й км Пятницкого шоссе</p><a class="direct" data-action="institution" href="tel:+74996100000">+7 (499) 610-00-00</a><small>Единая круглосуточная линия ГБУ «Ритуал»</small>
             <div class="actions"><a href="../../../baza-znaniy/adresa/krematorii/mitinskiy/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.871678%2C37.344741&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
-            </div></article>
-          <article data-lat="55.741762" data-lng="37.893908" data-name="Николо-Архангельский крематорий" data-city="Балашиха" data-region="mo" data-query="Николо-Архангельский крематорий Московская область, Балашиха, мкр. Салтыковка, ул. Окольная, вл. 4 Балашиха Московская область nikolo-arkhangelskiy  Крематорий Крематории ">
+            </div></article><article data-lat="55.741762" data-lng="37.893908" data-name="Николо-Архангельский крематорий" data-city="Балашиха" data-region="mo" data-query="Николо-Архангельский крематорий Московская область, Балашиха, мкр. Салтыковка, ул. Окольная, вл. 4 Балашиха nikolo-arkhangelskiy Крематории Крематорий Московская область ">
             <button type="button" class="locate" aria-label="Показать на карте — Николо-Архангельский крематорий">03</button>
-            <div><p class="kicker">Крематорий  ·  Балашиха</p>
+            <div><p class="kicker">Крематорий · Балашиха</p>
             <h3><a href="../../../baza-znaniy/adresa/krematorii/nikolo-arkhangelskiy/">Николо-Архангельский крематорий</a></h3>
-            <p>Московская область, Балашиха, мкр. Салтыковка, ул. Окольная, вл. 4</p>
-            <a class="direct" data-action="institution" href="tel:+74996100000">+7 (499) 610-00-00</a><small>Единая круглосуточная линия ГБУ «Ритуал»</small>
+            <p>Московская область, Балашиха, мкр. Салтыковка, ул. Окольная, вл. 4</p><a class="direct" data-action="institution" href="tel:+74996100000">+7 (499) 610-00-00</a><small>Единая круглосуточная линия ГБУ «Ритуал»</small>
             <div class="actions"><a href="../../../baza-znaniy/adresa/krematorii/nikolo-arkhangelskiy/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.741762%2C37.893908&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
             </div></article>
+          <button type="button" class="btn" id="more-results" hidden>Показать ещё</button>
         </div>
       </div>
-      <p class="caption">Точки показывают ориентировочное расположение. Регион определён по адресу учреждения. Для поездки проверьте нужный корпус или въезд.</p>
+      <p class="caption">Метки показывают примерное расположение. Перед поездкой уточните вход. Все записи доступны в указателях по регионам.</p>
+      <p class="caption actions"><a href="../../../baza-znaniy/adresa/moskva/" class="under">Москва <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a href="../../../baza-znaniy/adresa/oblast/" class="under">Подмосковье <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a href="../../../kontakty/ispravlenie/" class="under">Сообщить об ошибке <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></p>
     </div></section>
     <aside class="block wrap help"><div><p class="kicker">Помощь агентства</p><h2>Центр Достойного Прощания</h2><p>Расскажите, хотите ли вы провести церемонию в зале. Обсудим, как это повлияет на стоимость.</p>
     <a href="../../../uslugi/kremaciya/" class="under">Кремация <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>

@@ -22,9 +22,12 @@
   <link rel="stylesheet" href="../../../assets/shared.css?v=8">
   <script defer src="../../../city.js?v=6"></script>
   <script defer src="../../../main.js?v=8"></script>
-  <script defer src="../../../assets/matching.js?v=6"></script>
-  <script defer src="../../../assets/shared.js?v=6"></script>
-  <script defer src="../../../assets/inside.js?v=8"></script>
+  <script defer src="../../../assets/matching.js?v=10"></script>
+  <script defer src="../../../assets/shared.js?v=10"></script>
+  <script defer src="../../../assets/inside.js?v=10"></script>
+
+
+  <link rel="stylesheet" href="../../../assets/directory.css?v=10">
 
 </head>
 <body class="inside" id="top">
@@ -100,22 +103,26 @@
  </nav><noscript><a class="fallback-nav" href="../../../karta-sayta/">Все разделы сайта</a></noscript>
 </header>
 <main id="content">
-    <div class="wrap atlas-head"><nav class="crumbs" aria-label="Путь по сайту"><a href="../../../">Главная</a><a href="../../../baza-znaniy/">База знаний</a><a href="../../../baza-znaniy/adresa/">Адреса и карта</a><span aria-current="page">Залы прощания</span></nav>
-      <h1>Залы прощания <em>на карте</em></h1>
-      <p class="sub">Москва и Московская область · Справочник пополняется.</p>
+    <div class="atlas-banner"><img alt="" src="../../../assets/ceremony-light.webp" fetchpriority="high"><div class="wrap atlas-head"><nav class="crumbs" aria-label="Путь по сайту"><a href="../../../">Главная</a><a href="../../../baza-znaniy/">База знаний</a><a href="../../../baza-znaniy/adresa/">Адреса и карта</a><span aria-current="page">Залы прощания</span></nav>
+      <h1>Залы прощания</h1>
+      <p class="sub">Москва и Подмосковье · В списке 6 · На карте 6</p>
       <nav class="tabs" aria-label="Вид учреждения">
         <a href="../../../baza-znaniy/adresa/" >Все адреса</a>
-        <a href="../../../baza-znaniy/adresa/morgi/" >Морги</a><a href="../../../baza-znaniy/adresa/krematorii/" >Крематории</a><a href="../../../baza-znaniy/adresa/kladbishcha/" >Кладбища</a><a href="../../../baza-znaniy/adresa/hramy/" >Храмы</a><a href="../../../baza-znaniy/adresa/zaly/" aria-current="page">Залы прощания</a><a href="../../../baza-znaniy/adresa/kolumbarii/" >Колумбарии</a>
+        <a href="../../../baza-znaniy/adresa/morgi/" >Морги</a><a href="../../../baza-znaniy/adresa/krematorii/" >Крематории</a><a href="../../../baza-znaniy/adresa/kladbishcha/" >Кладбища</a><a href="../../../baza-znaniy/adresa/hramy/" >Храмы и общины</a><a href="../../../baza-znaniy/adresa/zaly/" aria-current="page">Залы прощания</a><a href="../../../baza-znaniy/adresa/kolumbarii/" >Колумбарии</a>
       </nav>
     </div>
-    <section class="paper directory"><div class="wrap">
+    </div><section class="paper directory" data-kind="zaly" data-base="../../../baza-znaniy/adresa/"><div class="wrap">
       <div class="filters">
-        <label><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M18 10A8 8 0 1 1 2 10a8 8 0 1 1 16 0ZM16 16l6 6"/></svg><input type="search" aria-label="Поиск по названию, городу или адресу" placeholder="Название, город или адрес"></label>
-        <select id="area" aria-label="Регион"><option value="">Весь регион</option><option value="msk">Москва</option><option value="mo">Московская область</option></select>
+        <label><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M18 10A8 8 0 1 1 2 10a8 8 0 1 1 16 0ZM16 16l6 6"/></svg><input type="search" aria-label="Поиск по названию, городу или адресу" placeholder="Название или адрес"></label>
+        <select id="area" aria-label="Регион"><option value="">Оба региона</option><option value="msk">Москва</option><option value="mo">Московская область</option></select>
         <button id="clear" class="under">Сбросить</button>
         <button id="fit" type="button" class="under">Вся карта</button>
-        <span id="count" role="status">Найдено · 3</span>
+        </div><div class="quick-filters" hidden>
+        <label><input id="has-phone" type="checkbox"> Есть телефон</label>
+        <label><input id="has-point" type="checkbox"> Есть на карте</label>
+        <span id="count" role="status"></span>
       </div>
+      <p id="load-warning" role="status" hidden>Не удалось загрузить весь список. Ниже доступны основные карточки и указатель по регионам.</p>
       <p class="area-note" role="status" hidden></p><button class="under map-toggle" aria-expanded="false" aria-controls="map" hidden>Показать карту</button><div class="directory-grid">
         <div class="map-box"><div id="map" aria-label="Интерактивная карта учреждений" role="region"></div>
     <p id="map-note" hidden>Подложка недоступна. Адрес и маршрут на Яндекс Картах есть в карточке.</p>
@@ -123,33 +130,48 @@
   </div>
         <div class="results" tabindex="0" role="region" aria-label="Список учреждений">
           <div class="empty" hidden><h3>Совпадений пока нет</h3><p>Попробуйте другое название или снимите ограничение по региону.</p><a href="../../../baza-znaniy/adresa/?area=all" class="under">Все адреса <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
-          <article data-lat="55.608246" data-lng="37.454384" data-name="Залы прощания Хованского крематория" data-city="Москва" data-region="msk" data-query="Залы прощания Хованского крематория Москва, ул. Адмирала Корнилова, 21-й км Киевского шоссе Москва Москва zaly-khovanskiy  Зал прощания Залы прощания ">
+          <article data-lat="55.608246" data-lng="37.454384" data-name="Залы прощания Хованского крематория" data-city="Москва" data-region="msk" data-query="Залы прощания Хованского крематория Москва, ул. Адмирала Корнилова, 21-й км Киевского шоссе Москва zaly-khovanskiy Залы прощания Зал прощания Москва ">
             <button type="button" class="locate" aria-label="Показать на карте — Залы прощания Хованского крематория">01</button>
-            <div><p class="kicker">Зал прощания  ·  Москва</p>
+            <div><p class="kicker">Зал прощания · Москва</p>
             <h3><a href="../../../baza-znaniy/adresa/zaly/zaly-khovanskiy/">Залы прощания Хованского крематория</a></h3>
-            <p>Москва, ул. Адмирала Корнилова, 21-й км Киевского шоссе</p>
-            <a class="direct" data-action="institution" href="tel:+74996100000">+7 (499) 610-00-00</a><small>Единая круглосуточная линия ГБУ «Ритуал»</small>
+            <p>Москва, ул. Адмирала Корнилова, 21-й км Киевского шоссе</p><a class="direct" data-action="institution" href="tel:+74996100000">+7 (499) 610-00-00</a><small>Единая круглосуточная линия ГБУ «Ритуал»</small>
             <div class="actions"><a href="../../../baza-znaniy/adresa/zaly/zaly-khovanskiy/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.608246%2C37.454384&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
-            </div></article>
-          <article data-lat="55.871678" data-lng="37.344741" data-name="Залы прощания Митинского крематория" data-city="Митино" data-region="mo" data-query="Залы прощания Митинского крематория Московская область, пос. Митино, 6-й км Пятницкого шоссе Митино Московская область zaly-mitinskiy  Зал прощания Залы прощания ">
+            </div></article><article data-lat="55.871678" data-lng="37.344741" data-name="Залы прощания Митинского крематория" data-city="Митино" data-region="mo" data-query="Залы прощания Митинского крематория Московская область, пос. Митино, 6-й км Пятницкого шоссе Митино zaly-mitinskiy Залы прощания Зал прощания Московская область ">
             <button type="button" class="locate" aria-label="Показать на карте — Залы прощания Митинского крематория">02</button>
-            <div><p class="kicker">Зал прощания  ·  Митино</p>
+            <div><p class="kicker">Зал прощания · Митино</p>
             <h3><a href="../../../baza-znaniy/adresa/zaly/zaly-mitinskiy/">Залы прощания Митинского крематория</a></h3>
-            <p>Московская область, пос. Митино, 6-й км Пятницкого шоссе</p>
-            <a class="direct" data-action="institution" href="tel:+74996100000">+7 (499) 610-00-00</a><small>Единая круглосуточная линия ГБУ «Ритуал»</small>
+            <p>Московская область, пос. Митино, 6-й км Пятницкого шоссе</p><a class="direct" data-action="institution" href="tel:+74996100000">+7 (499) 610-00-00</a><small>Единая круглосуточная линия ГБУ «Ритуал»</small>
             <div class="actions"><a href="../../../baza-znaniy/adresa/zaly/zaly-mitinskiy/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.871678%2C37.344741&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
-            </div></article>
-          <article data-lat="55.741762" data-lng="37.893908" data-name="Залы прощания Николо-Архангельского крематория" data-city="Балашиха" data-region="mo" data-query="Залы прощания Николо-Архангельского крематория Московская область, Балашиха, мкр. Салтыковка, ул. Окольная, вл. 4 Балашиха Московская область zaly-nikolo-arkhangelskiy  Зал прощания Залы прощания ">
+            </div></article><article data-lat="55.741762" data-lng="37.893908" data-name="Залы прощания Николо-Архангельского крематория" data-city="Балашиха" data-region="mo" data-query="Залы прощания Николо-Архангельского крематория Московская область, Балашиха, мкр. Салтыковка, ул. Окольная, вл. 4 Балашиха zaly-nikolo-arkhangelskiy Залы прощания Зал прощания Московская область ">
             <button type="button" class="locate" aria-label="Показать на карте — Залы прощания Николо-Архангельского крематория">03</button>
-            <div><p class="kicker">Зал прощания  ·  Балашиха</p>
+            <div><p class="kicker">Зал прощания · Балашиха</p>
             <h3><a href="../../../baza-znaniy/adresa/zaly/zaly-nikolo-arkhangelskiy/">Залы прощания Николо-Архангельского крематория</a></h3>
-            <p>Московская область, Балашиха, мкр. Салтыковка, ул. Окольная, вл. 4</p>
-            <a class="direct" data-action="institution" href="tel:+74996100000">+7 (499) 610-00-00</a><small>Единая круглосуточная линия ГБУ «Ритуал»</small>
+            <p>Московская область, Балашиха, мкр. Салтыковка, ул. Окольная, вл. 4</p><a class="direct" data-action="institution" href="tel:+74996100000">+7 (499) 610-00-00</a><small>Единая круглосуточная линия ГБУ «Ритуал»</small>
             <div class="actions"><a href="../../../baza-znaniy/adresa/zaly/zaly-nikolo-arkhangelskiy/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.741762%2C37.893908&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article><article data-lat="55.780333" data-lng="37.547411" data-name="Залы прощания Боткинской больницы" data-city="Москва" data-region="msk" data-query="Залы прощания Боткинской больницы Москва, 2-й Боткинский проезд, 5, корп. 33 Москва zaly-botkinskaya Залы прощания Зал прощания Москва ">
+            <button type="button" class="locate" aria-label="Показать на карте — Залы прощания Боткинской больницы">04</button>
+            <div><p class="kicker">Зал прощания · Москва</p>
+            <h3><a href="../../../baza-znaniy/adresa/zaly/zaly-botkinskaya/">Залы прощания Боткинской больницы</a></h3>
+            <p>Москва, 2-й Боткинский проезд, 5, корп. 33</p><a class="direct" data-action="institution" href="tel:+74994900303">+7 (499) 490-03-03</a><small>Справочная больницы</small>
+            <div class="actions"><a href="../../../baza-znaniy/adresa/zaly/zaly-botkinskaya/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.780333%2C37.547411&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article><article data-lat="55.699573" data-lng="37.408894" data-name="Траурный зал Троекуровского кладбища" data-city="Москва" data-region="msk" data-query="Траурный зал Троекуровского кладбища Москва, ул. Рябиновая, вл. 24 Москва zal-troekurovskoe Залы прощания Зал прощания Москва ">
+            <button type="button" class="locate" aria-label="Показать на карте — Траурный зал Троекуровского кладбища">05</button>
+            <div><p class="kicker">Зал прощания · Москва</p>
+            <h3><a href="../../../baza-znaniy/adresa/zaly/zal-troekurovskoe/">Траурный зал Троекуровского кладбища</a></h3>
+            <p>Москва, ул. Рябиновая, вл. 24</p><a class="direct" data-action="institution" href="tel:+74996100000">+7 (499) 610-00-00</a><small>Единая круглосуточная линия ГБУ «Ритуал»</small>
+            <div class="actions"><a href="../../../baza-znaniy/adresa/zaly/zal-troekurovskoe/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.699573%2C37.408894&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article><article data-lat="55.749719" data-lng="37.89163" data-name="Залы прощания «Горбрус»" data-city="Балашиха" data-region="mo" data-query="Залы прощания «Горбрус» Московская область, Балашиха, мкр. Салтыковка, ул. Окольная, д. 6 Балашиха zaly-gorbrus Залы прощания Зал прощания Московская область Носовихинский крематорий Салтыковка Носовихинский Носовихинское шоссе Честный агент ">
+            <button type="button" class="locate" aria-label="Показать на карте — Залы прощания «Горбрус»">06</button>
+            <div><p class="kicker">Зал прощания · Балашиха</p>
+            <h3><a href="../../../baza-znaniy/adresa/zaly/zaly-gorbrus/">Залы прощания «Горбрус»</a></h3>
+            <p>Московская область, Балашиха, мкр. Салтыковка, ул. Окольная, д. 6</p><a class="direct" data-action="institution" href="tel:+74957011096">+7 (495) 701-10-96</a><small>Общий телефон оператора «Горбрус»</small>
+            <div class="actions"><a href="../../../baza-znaniy/adresa/zaly/zaly-gorbrus/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.749719%2C37.89163&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
             </div></article>
+          <button type="button" class="btn" id="more-results" hidden>Показать ещё</button>
         </div>
       </div>
-      <p class="caption">Точки показывают ориентировочное расположение. Регион определён по адресу учреждения. Для поездки проверьте нужный корпус или въезд.</p>
+      <p class="caption">Метки показывают примерное расположение. Перед поездкой уточните вход. Все записи доступны в указателях по регионам.</p>
+      <p class="caption actions"><a href="../../../baza-znaniy/adresa/moskva/" class="under">Москва <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a href="../../../baza-znaniy/adresa/oblast/" class="under">Подмосковье <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a href="../../../kontakty/ispravlenie/" class="under">Сообщить об ошибке <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></p>
     </div></section>
     <aside class="block wrap help"><div><p class="kicker">Помощь агентства</p><h2>Центр Достойного Прощания</h2><p>Подскажем, как согласовать время подачи транспорта и начало церемонии.</p>
     <a href="../../../uslugi/pohorony/" class="under">Организация похорон <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>

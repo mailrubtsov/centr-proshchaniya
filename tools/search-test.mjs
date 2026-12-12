@@ -1,21 +1,22 @@
+import {places} from './registry.mjs';
 import {readFileSync} from 'node:fs';
 import {strict as assert} from 'node:assert';
 import {guides} from './family.mjs';
 import '../assets/matching.js';
 
-const places = JSON.parse(readFileSync(new URL('./places.json', import.meta.url), 'utf8'));
-const html = readFileSync(new URL('../baza-znaniy/adresa/index.html',import.meta.url), 'utf8');
-const index = [...html.matchAll(/<article [^>]*data-query="([^"]*)"[^>]*>([\s\S]*?)<\/article>/g)]
-  .map(([,text,body])=>({
-    slug:body.match(/<h3><a href="[^"]*\/([^/"]+)\/"/)?.[1],
-    text:text.replaceAll('&quot;', '"').replaceAll('&amp;', '&')
-  }));
+const index = JSON.parse(readFileSync(new URL('../assets/atlas.json',import.meta.url),'utf8'))
+  .map(p=>({slug:p.slug,text:[p.name,p.address,p.city,p.tags,p.slug].join(' ')}));
 assert.equal(index.length, places.length, 'Пересоберите справочник перед тестом');
 assert.deepEqual(new Set(index.map(p=>p.slug)),new Set(places.map(p=>p.slug)));
 
 // Контрольные варианты ввода составлены вручную, без истории запросов посетителей.
 // Первая тройка определяется текущим порядком выдачи в общем справочнике.
 const queries = {
+  'zaly-gorbrus':['Горбрус Балашиха','Носовихинский крематорий'],
+  'eparh-1571':['часовня алабушево'],
+  'mo-kladbishche-1':['Акатовское Балашиха'],
+  'mit-5-ch913':['Трахонеево Химки'],
+  'sme-35':['Железнодорожное Носовихинское'],
   botkinskaya:['боткинская', 'корп. 33', 'БОТКИНСКИЙ 5К33', 'морг Боткина', '2-й Боткинский проезд 5', 'гкб Боткина', 'Боткинской больницы', 'ПАО боткин', 'боткниская', 'боткинсая', 'мск боткин'],
   'rozhdestva-hristova':['Рождества Мытищи','церковь новомытищинский','Новомытищинский пр-т 6','храм Мытищах'],
   khovanskiy:['Киевское шоссе крематорий','Хованская кремация','хованский','Корнилова 21 км','крематорий Хованскй','крематорй хованский'],

@@ -376,3 +376,145 @@
 - [Залы прощания Хованского крематория](../baza-znaniy/adresa/zaly/zaly-khovanskiy/index.html) — /baza-znaniy/adresa/zaly/zaly-khovanskiy/
 - [Залы прощания Митинского крематория](../baza-znaniy/adresa/zaly/zaly-mitinskiy/index.html) — /baza-znaniy/adresa/zaly/zaly-mitinskiy/
 - [Залы прощания Николо-Архангельского крематория](../baza-znaniy/adresa/zaly/zaly-nikolo-arkhangelskiy/index.html) — /baza-znaniy/adresa/zaly/zaly-nikolo-arkhangelskiy/
+- [Кладбище Анкудиново](../baza-znaniy/adresa/kladbishcha/ankudinovo/index.html) — /baza-znaniy/adresa/kladbishcha/ankudinovo/
+- [Богородское кладбище (г. Москва)](../baza-znaniy/adresa/kladbishcha/bogorodskoe-vao/index.html) — /baza-znaniy/adresa/kladbishcha/bogorodskoe-vao/
+- [Богородское кладбище (д. Богородское)](../baza-znaniy/adresa/kladbishcha/bogorodskoe-tinao/index.html) — /baza-znaniy/adresa/kladbishcha/bogorodskoe-tinao/
+- [Гольяновское кладбище](../baza-znaniy/adresa/kladbishcha/golyanovskoe/index.html) — /baza-znaniy/adresa/kladbishcha/golyanovskoe/
+- [Кладбище Жохово](../baza-znaniy/adresa/kladbishcha/zhokhovo/index.html) — /baza-znaniy/adresa/kladbishcha/zhokhovo/
+- [Никольское (Зеленоградское) кладбище](../baza-znaniy/adresa/kladbishcha/nikolskoe-zel-ao/index.html) — /baza-znaniy/adresa/kladbishcha/nikolskoe-zel-ao/
+- [Пыхтинское кладбище](../baza-znaniy/adresa/kladbishcha/pykhtinskoe/index.html) — /baza-znaniy/adresa/kladbishcha/pykhtinskoe/
+- [Востряковское (Северное) кладбище](../baza-znaniy/adresa/kladbishcha/vostryakovskoe-severnoe/index.html) — /baza-znaniy/adresa/kladbishcha/vostryakovskoe-severnoe/
+- [Долгопрудненское (Южное) кладбище](../baza-znaniy/adresa/kladbishcha/dolgoprudnenskoe-yuzhnoe/index.html) — /baza-znaniy/adresa/kladbishcha/dolgoprudnenskoe-yuzhnoe/
+- [Зеленоградское (Северное) кладбище](../baza-znaniy/adresa/kladbishcha/zelenogradskoe-severnoe/index.html) — /baza-znaniy/adresa/kladbishcha/zelenogradskoe-severnoe/
+- [Рублёвское кладбище](../baza-znaniy/adresa/kladbishcha/rublevskoe/index.html) — /baza-znaniy/adresa/kladbishcha/rublevskoe/
+- [Троицкое городское кладбище](../baza-znaniy/adresa/kladbishcha/troitskoe-gorodskoe/index.html) — /baza-znaniy/adresa/kladbishcha/troitskoe-gorodskoe/
+- [Хованское (Северное) кладбище](../baza-znaniy/adresa/kladbishcha/khovanskoe-severnoe/index.html) — /baza-znaniy/adresa/kladbishcha/khovanskoe-severnoe/
+- [Черневское кладбище](../baza-znaniy/adresa/kladbishcha/chernevskoe/index.html) — /baza-znaniy/adresa/kladbishcha/chernevskoe/
+- [Бабушкинское кладбище](../baza-znaniy/adresa/kladbishcha/babushkinskoe/index.html) — /baza-znaniy/adresa/kladbishcha/babushkinskoe/
+- [Кладбище Барыши](../baza-znaniy/adresa/kladbishcha/baryshi/index.html) — /baza-znaniy/adresa/kladbishcha/baryshi/
+- [Кладбище Белоусово](../baza-znaniy/adresa/kladbishcha/belousovo/index.html) — /baza-znaniy/adresa/kladbishcha/belousovo/
+- [Кладбище Богоявление](../baza-znaniy/adresa/kladbishcha/bogoyavlenie/index.html) — /baza-znaniy/adresa/kladbishcha/bogoyavlenie/
+- [Большое Покровское кладбище](../baza-znaniy/adresa/kladbishcha/bolshoe-pokrovskoe/index.html) — /baza-znaniy/adresa/kladbishcha/bolshoe-pokrovskoe/
+- [Кладбище Большое Свинорье](../baza-znaniy/adresa/kladbishcha/bolshoe-svinore/index.html) — /baza-znaniy/adresa/kladbishcha/bolshoe-svinore/
+- [Бутовское кладбище](../baza-znaniy/adresa/kladbishcha/butovskoe/index.html) — /baza-znaniy/adresa/kladbishcha/butovskoe/
+- [Кладбище Былово](../baza-znaniy/adresa/kladbishcha/bylovo/index.html) — /baza-znaniy/adresa/kladbishcha/bylovo/
+- [Кладбище Былово-1](../baza-znaniy/adresa/kladbishcha/bylovo-1/index.html) — /baza-znaniy/adresa/kladbishcha/bylovo-1/
+- [Ваганьковское кладбище, Армянский участок](../baza-znaniy/adresa/kladbishcha/vagankovskoe-armyanskiy-uchastok/index.html) — /baza-znaniy/adresa/kladbishcha/vagankovskoe-armyanskiy-uchastok/
+- [Кладбище Варварино](../baza-znaniy/adresa/kladbishcha/varvarino/index.html) — /baza-znaniy/adresa/kladbishcha/varvarino/
+- [Кладбище Васюнино](../baza-znaniy/adresa/kladbishcha/vasyunino/index.html) — /baza-znaniy/adresa/kladbishcha/vasyunino/
+- [Кладбище Виноградово](../baza-znaniy/adresa/kladbishcha/vinogradovo/index.html) — /baza-znaniy/adresa/kladbishcha/vinogradovo/
+- [Кладбище Вороново](../baza-znaniy/adresa/kladbishcha/voronovo/index.html) — /baza-znaniy/adresa/kladbishcha/voronovo/
+- [Кладбище Ворсино](../baza-znaniy/adresa/kladbishcha/vorsino/index.html) — /baza-znaniy/adresa/kladbishcha/vorsino/
+- [Востряковское (Южное) иудейское кладбище](../baza-znaniy/adresa/kladbishcha/vostryakovskoe-yuzhnoe-iudeyskoe/index.html) — /baza-znaniy/adresa/kladbishcha/vostryakovskoe-yuzhnoe-iudeyskoe/
+- [Кладбище Губцево](../baza-znaniy/adresa/kladbishcha/gubtsevo/index.html) — /baza-znaniy/adresa/kladbishcha/gubtsevo/
+- [Даниловское (Мусульманское) кладбище](../baza-znaniy/adresa/kladbishcha/danilovskoe-musulmanskoe/index.html) — /baza-znaniy/adresa/kladbishcha/danilovskoe-musulmanskoe/
+- [Девятское кладбище](../baza-znaniy/adresa/kladbishcha/devyatskoe/index.html) — /baza-znaniy/adresa/kladbishcha/devyatskoe/
+- [Кладбище Зосимова Пустынь](../baza-znaniy/adresa/kladbishcha/zosimova-pustyn/index.html) — /baza-znaniy/adresa/kladbishcha/zosimova-pustyn/
+- [Ивановское кладбище (ВАО)](../baza-znaniy/adresa/kladbishcha/ivanovskoe-vao/index.html) — /baza-znaniy/adresa/kladbishcha/ivanovskoe-vao/
+- [Ивановское кладбище (ТиНАО)](../baza-znaniy/adresa/kladbishcha/ivanovskoe-tinao/index.html) — /baza-znaniy/adresa/kladbishcha/ivanovskoe-tinao/
+- [Измайловское кладбище](../baza-znaniy/adresa/kladbishcha/izmaylovskoe/index.html) — /baza-znaniy/adresa/kladbishcha/izmaylovskoe/
+- [Кладбище Исаково](../baza-znaniy/adresa/kladbishcha/isakovo/index.html) — /baza-znaniy/adresa/kladbishcha/isakovo/
+- [Капотненское кладбище](../baza-znaniy/adresa/kladbishcha/kapotnenskoe/index.html) — /baza-znaniy/adresa/kladbishcha/kapotnenskoe/
+- [Кладбище Кленово](../baza-znaniy/adresa/kladbishcha/klenovo/index.html) — /baza-znaniy/adresa/kladbishcha/klenovo/
+- [Кладбище Клоково](../baza-znaniy/adresa/kladbishcha/klokovo/index.html) — /baza-znaniy/adresa/kladbishcha/klokovo/
+- [Красное кладбище](../baza-znaniy/adresa/kladbishcha/krasnoe/index.html) — /baza-znaniy/adresa/kladbishcha/krasnoe/
+- [Кувекинское кладбище](../baza-znaniy/adresa/kladbishcha/kuvekinskoe/index.html) — /baza-znaniy/adresa/kladbishcha/kuvekinskoe/
+- [Кладбище Кузнецово](../baza-znaniy/adresa/kladbishcha/kuznetsovo/index.html) — /baza-znaniy/adresa/kladbishcha/kuznetsovo/
+- [Кузьминское кладбище (мусульманское)](../baza-znaniy/adresa/kladbishcha/kuzminskoe-musulmanskoe/index.html) — /baza-znaniy/adresa/kladbishcha/kuzminskoe-musulmanskoe/
+- [Леоновское кладбище](../baza-znaniy/adresa/kladbishcha/leonovskoe/index.html) — /baza-znaniy/adresa/kladbishcha/leonovskoe/
+- [Лианозовское кладбище](../baza-znaniy/adresa/kladbishcha/lianozovskoe/index.html) — /baza-znaniy/adresa/kladbishcha/lianozovskoe/
+- [Кладбище Лукошкино](../baza-znaniy/adresa/kladbishcha/lukoshkino/index.html) — /baza-znaniy/adresa/kladbishcha/lukoshkino/
+- [Кладбище Маврино](../baza-znaniy/adresa/kladbishcha/mavrino/index.html) — /baza-znaniy/adresa/kladbishcha/mavrino/
+- [Медведковское кладбище](../baza-znaniy/adresa/kladbishcha/medvedkovskoe/index.html) — /baza-znaniy/adresa/kladbishcha/medvedkovskoe/
+- [Кладбище Николо-Хованское-1](../baza-znaniy/adresa/kladbishcha/nikolo-khovanskoe-1/index.html) — /baza-znaniy/adresa/kladbishcha/nikolo-khovanskoe-1/
+- [Никольское кладбище (ТиНАО)](../baza-znaniy/adresa/kladbishcha/nikolskoe/index.html) — /baza-znaniy/adresa/kladbishcha/nikolskoe/
+- [Кладбище Новогромово](../baza-znaniy/adresa/kladbishcha/novogromovo/index.html) — /baza-znaniy/adresa/kladbishcha/novogromovo/
+- [Кладбище Ознобишино](../baza-znaniy/adresa/kladbishcha/oznobishino/index.html) — /baza-znaniy/adresa/kladbishcha/oznobishino/
+- [Кладбище Остафьево](../baza-znaniy/adresa/kladbishcha/ostafevo/index.html) — /baza-znaniy/adresa/kladbishcha/ostafevo/
+- [Перловское кладбище](../baza-znaniy/adresa/kladbishcha/perlovskoe/index.html) — /baza-znaniy/adresa/kladbishcha/perlovskoe/
+- [Кладбище Песье](../baza-znaniy/adresa/kladbishcha/pese/index.html) — /baza-znaniy/adresa/kladbishcha/pese/
+- [Кладбище Поповка](../baza-znaniy/adresa/kladbishcha/popovka/index.html) — /baza-znaniy/adresa/kladbishcha/popovka/
+- [Прокшинское кладбище](../baza-znaniy/adresa/kladbishcha/prokshinskoe/index.html) — /baza-znaniy/adresa/kladbishcha/prokshinskoe/
+- [Кладбище Пучково](../baza-znaniy/adresa/kladbishcha/puchkovo/index.html) — /baza-znaniy/adresa/kladbishcha/puchkovo/
+- [Кладбище Раево (ТиНАО)](../baza-znaniy/adresa/kladbishcha/raevo-tinao/index.html) — /baza-znaniy/adresa/kladbishcha/raevo-tinao/
+- [Кладбище Ракитки](../baza-znaniy/adresa/kladbishcha/rakitki/index.html) — /baza-znaniy/adresa/kladbishcha/rakitki/
+- [Кладбище Рождественно](../baza-znaniy/adresa/kladbishcha/rozhdestvenno/index.html) — /baza-znaniy/adresa/kladbishcha/rozhdestvenno/
+- [Рождественское кладбище](../baza-znaniy/adresa/kladbishcha/rozhdestvenskoe/index.html) — /baza-znaniy/adresa/kladbishcha/rozhdestvenskoe/
+- [Кладбище Романцево](../baza-znaniy/adresa/kladbishcha/romantsevo/index.html) — /baza-znaniy/adresa/kladbishcha/romantsevo/
+- [Кладбище Руднево](../baza-znaniy/adresa/kladbishcha/rudnevo/index.html) — /baza-znaniy/adresa/kladbishcha/rudnevo/
+- [Саларьевское кладбище](../baza-znaniy/adresa/kladbishcha/salarevskoe/index.html) — /baza-znaniy/adresa/kladbishcha/salarevskoe/
+- [Кладбище Сальково](../baza-znaniy/adresa/kladbishcha/salkovo/index.html) — /baza-znaniy/adresa/kladbishcha/salkovo/
+- [Кладбище Сатино-Русское](../baza-znaniy/adresa/kladbishcha/satino-russkoe/index.html) — /baza-znaniy/adresa/kladbishcha/satino-russkoe/
+- [Кладбище Свитино](../baza-znaniy/adresa/kladbishcha/svitino/index.html) — /baza-znaniy/adresa/kladbishcha/svitino/
+- [Кладбище Середневское](../baza-znaniy/adresa/kladbishcha/serednevskoe/index.html) — /baza-znaniy/adresa/kladbishcha/serednevskoe/
+- [Кладбище Спас-Купля](../baza-znaniy/adresa/kladbishcha/spas-kuplya/index.html) — /baza-znaniy/adresa/kladbishcha/spas-kuplya/
+- [Станиславское кладбище](../baza-znaniy/adresa/kladbishcha/stanislavskoe/index.html) — /baza-znaniy/adresa/kladbishcha/stanislavskoe/
+- [Старо-Марковское кладбище](../baza-znaniy/adresa/kladbishcha/staro-markovskoe/index.html) — /baza-znaniy/adresa/kladbishcha/staro-markovskoe/
+- [Кладбище Товарищево-1](../baza-znaniy/adresa/kladbishcha/tovarishchevo-1/index.html) — /baza-znaniy/adresa/kladbishcha/tovarishchevo-1/
+- [Кладбище Хатминки](../baza-znaniy/adresa/kladbishcha/khatminki/index.html) — /baza-znaniy/adresa/kladbishcha/khatminki/
+- [Хованское (Западное) кладбище](../baza-znaniy/adresa/kladbishcha/khovanskoe-zapadnoe/index.html) — /baza-znaniy/adresa/kladbishcha/khovanskoe-zapadnoe/
+- [Хованское (Центральное) кладбище](../baza-znaniy/adresa/kladbishcha/khovanskoe-tsentralnoe/index.html) — /baza-znaniy/adresa/kladbishcha/khovanskoe-tsentralnoe/
+- [Черкизовское кладбище](../baza-znaniy/adresa/kladbishcha/cherkizovskoe/index.html) — /baza-znaniy/adresa/kladbishcha/cherkizovskoe/
+- [Черкизовское северное кладбище](../baza-znaniy/adresa/kladbishcha/cherkizovskoe-severnoe/index.html) — /baza-znaniy/adresa/kladbishcha/cherkizovskoe-severnoe/
+- [Кладбище Чириково](../baza-znaniy/adresa/kladbishcha/chirikovo/index.html) — /baza-znaniy/adresa/kladbishcha/chirikovo/
+- [Кладбище Щапово](../baza-znaniy/adresa/kladbishcha/shchapovo/index.html) — /baza-znaniy/adresa/kladbishcha/shchapovo/
+- [Кладбище Юдановка](../baza-znaniy/adresa/kladbishcha/yudanovka/index.html) — /baza-znaniy/adresa/kladbishcha/yudanovka/
+- [Яковлевское кладбище](../baza-znaniy/adresa/kladbishcha/yakovlevskoe/index.html) — /baza-znaniy/adresa/kladbishcha/yakovlevskoe/
+- [Колумбарий на Кузьминском кладбище](../baza-znaniy/adresa/kolumbarii/kolumbariy-kuzminskoe/index.html) — /baza-znaniy/adresa/kolumbarii/kolumbariy-kuzminskoe/
+- [Колумбарий на Троицком городском кладбище](../baza-znaniy/adresa/kolumbarii/kolumbariy-troitskoe-gorodskoe/index.html) — /baza-znaniy/adresa/kolumbarii/kolumbariy-troitskoe-gorodskoe/
+- [Колумбарий на Перовском кладбище](../baza-znaniy/adresa/kolumbarii/kolumbariy-perovskoe/index.html) — /baza-znaniy/adresa/kolumbarii/kolumbariy-perovskoe/
+- [Колумбарий на Востряковском кладбище (Северное)](../baza-znaniy/adresa/kolumbarii/kolumbariy-vostryakovskoe-severnoe/index.html) — /baza-znaniy/adresa/kolumbarii/kolumbariy-vostryakovskoe-severnoe/
+- [Колумбарий на Рублёвском кладбище](../baza-znaniy/adresa/kolumbarii/kolumbariy-rublevskoe/index.html) — /baza-znaniy/adresa/kolumbarii/kolumbariy-rublevskoe/
+- [Колумбарий на Долгопрудненском кладбище (Южное)](../baza-znaniy/adresa/kolumbarii/kolumbariy-dolgoprudnenskoe-yuzhnoe/index.html) — /baza-znaniy/adresa/kolumbarii/kolumbariy-dolgoprudnenskoe-yuzhnoe/
+- [Колумбарий на Черневском кладбище](../baza-znaniy/adresa/kolumbarii/kolumbariy-chernevskoe/index.html) — /baza-znaniy/adresa/kolumbarii/kolumbariy-chernevskoe/
+- [Колумбарий на Хованском кладбище (Северное)](../baza-znaniy/adresa/kolumbarii/kolumbariy-khovanskoe-severnoe/index.html) — /baza-znaniy/adresa/kolumbarii/kolumbariy-khovanskoe-severnoe/
+- [Колумбарий на Введенском кладбище](../baza-znaniy/adresa/kolumbarii/kolumbariy-vvedenskoe/index.html) — /baza-znaniy/adresa/kolumbarii/kolumbariy-vvedenskoe/
+- [Колумбарий на Миусском кладбище](../baza-znaniy/adresa/kolumbarii/kolumbariy-miusskoe/index.html) — /baza-znaniy/adresa/kolumbarii/kolumbariy-miusskoe/
+- [Колумбарий на Бусиновском кладбище](../baza-znaniy/adresa/kolumbarii/kolumbariy-businovskoe/index.html) — /baza-znaniy/adresa/kolumbarii/kolumbariy-businovskoe/
+- [Колумбарий на Головинском кладбище](../baza-znaniy/adresa/kolumbarii/kolumbariy-golovinskoe/index.html) — /baza-znaniy/adresa/kolumbarii/kolumbariy-golovinskoe/
+- [Колумбарий на Митинском кладбище](../baza-znaniy/adresa/kolumbarii/kolumbariy-mitinskoe/index.html) — /baza-znaniy/adresa/kolumbarii/kolumbariy-mitinskoe/
+- [Колумбарий на Зеленоградском кладбище (Северное)](../baza-znaniy/adresa/kolumbarii/kolumbariy-zelenogradskoe-severnoe/index.html) — /baza-znaniy/adresa/kolumbarii/kolumbariy-zelenogradskoe-severnoe/
+- [Колумбарий на Гольяновском кладбище](../baza-znaniy/adresa/kolumbarii/kolumbariy-golyanovskoe/index.html) — /baza-znaniy/adresa/kolumbarii/kolumbariy-golyanovskoe/
+- [Колумбарий на Богородском кладбище (ВАО)](../baza-znaniy/adresa/kolumbarii/kolumbariy-bogorodskoe-vao/index.html) — /baza-znaniy/adresa/kolumbarii/kolumbariy-bogorodskoe-vao/
+- [Залы прощания Боткинской больницы](../baza-znaniy/adresa/zaly/zaly-botkinskaya/index.html) — /baza-znaniy/adresa/zaly/zaly-botkinskaya/
+- [Траурный зал Троекуровского кладбища](../baza-znaniy/adresa/zaly/zal-troekurovskoe/index.html) — /baza-znaniy/adresa/zaly/zal-troekurovskoe/
+- [Железнодорожное судебно-медицинское отделение](../baza-znaniy/adresa/morgi/sme-35/index.html) — /baza-znaniy/adresa/morgi/sme-35/
+- [Солнечногорское судебно-медицинское отделение](../baza-znaniy/adresa/morgi/sme-63/index.html) — /baza-znaniy/adresa/morgi/sme-63/
+- [Шатурское судебно-медицинское отделение](../baza-znaniy/adresa/morgi/sme-68/index.html) — /baza-znaniy/adresa/morgi/sme-68/
+- [Судебно-медицинское отделение № 1 Бюро СМЭ Москвы](../baza-znaniy/adresa/morgi/bsme-msk-1/index.html) — /baza-znaniy/adresa/morgi/bsme-msk-1/
+- [Судебно-медицинское отделение № 2 Бюро СМЭ Москвы](../baza-znaniy/adresa/morgi/bsme-msk-2/index.html) — /baza-znaniy/adresa/morgi/bsme-msk-2/
+- [Судебно-медицинское отделение № 3 Бюро СМЭ Москвы](../baza-znaniy/adresa/morgi/bsme-msk-3/index.html) — /baza-znaniy/adresa/morgi/bsme-msk-3/
+- [Судебно-медицинское отделение № 4 Бюро СМЭ Москвы](../baza-znaniy/adresa/morgi/bsme-msk-4/index.html) — /baza-znaniy/adresa/morgi/bsme-msk-4/
+- [Судебно-медицинское отделение № 5 Бюро СМЭ Москвы](../baza-znaniy/adresa/morgi/bsme-msk-5/index.html) — /baza-znaniy/adresa/morgi/bsme-msk-5/
+- [Судебно-медицинское отделение № 6 Бюро СМЭ Москвы](../baza-znaniy/adresa/morgi/bsme-msk-6/index.html) — /baza-znaniy/adresa/morgi/bsme-msk-6/
+- [Судебно-медицинское отделение № 7 Бюро СМЭ Москвы](../baza-znaniy/adresa/morgi/bsme-msk-7/index.html) — /baza-znaniy/adresa/morgi/bsme-msk-7/
+- [Судебно-медицинское отделение № 8 Бюро СМЭ Москвы](../baza-znaniy/adresa/morgi/bsme-msk-8/index.html) — /baza-znaniy/adresa/morgi/bsme-msk-8/
+- [Морг ГКБ им. М. Е. Жадкевича](../baza-znaniy/adresa/morgi/zhadkevicha/index.html) — /baza-znaniy/adresa/morgi/zhadkevicha/
+- [Морг ГКБ № 1 им. Н. И. Пирогова](../baza-znaniy/adresa/morgi/gkb-1/index.html) — /baza-znaniy/adresa/morgi/gkb-1/
+- [Морг ГКБ № 15 им. О. М. Филатова](../baza-znaniy/adresa/morgi/gkb-15/index.html) — /baza-znaniy/adresa/morgi/gkb-15/
+- [Морг ГКБ № 29 им. Н. Э. Баумана](../baza-znaniy/adresa/morgi/gkb-29/index.html) — /baza-znaniy/adresa/morgi/gkb-29/
+- [Морг ГКБ № 31 на улице Цюрупы](../baza-znaniy/adresa/morgi/gkb-31/index.html) — /baza-znaniy/adresa/morgi/gkb-31/
+- [Морг ГКБ № 67 им. Л. А. Ворохобова](../baza-znaniy/adresa/morgi/gkb-67/index.html) — /baza-znaniy/adresa/morgi/gkb-67/
+- [Морг ГКБ им. А. К. Ерамишанцева](../baza-znaniy/adresa/morgi/eramishantseva/index.html) — /baza-znaniy/adresa/morgi/eramishantseva/
+- [Морг ГКБ им. В. М. Буянова](../baza-znaniy/adresa/morgi/buyanova/index.html) — /baza-znaniy/adresa/morgi/buyanova/
+- [Морг ГКБ им. В. П. Демихова на Велозаводской](../baza-znaniy/adresa/morgi/demihova/index.html) — /baza-znaniy/adresa/morgi/demihova/
+- [Морг ГКБ им. И. В. Давыдовского](../baza-znaniy/adresa/morgi/davydovskogo/index.html) — /baza-znaniy/adresa/morgi/davydovskogo/
+- [Морг ГКБ им. С. С. Юдина на Коломенском проезде](../baza-znaniy/adresa/morgi/yudina/index.html) — /baza-znaniy/adresa/morgi/yudina/
+- [Морг ГКБ им. М. П. Кончаловского](../baza-znaniy/adresa/morgi/konchalovskogo/index.html) — /baza-znaniy/adresa/morgi/konchalovskogo/
+- [Морг Госпиталя для ветеранов войн № 2](../baza-znaniy/adresa/morgi/gvv-2/index.html) — /baza-znaniy/adresa/morgi/gvv-2/
+- [Морг Госпиталя для ветеранов войн № 3](../baza-znaniy/adresa/morgi/gvv-3/index.html) — /baza-znaniy/adresa/morgi/gvv-3/
+- [Морг Инфекционной клинической больницы № 1](../baza-znaniy/adresa/morgi/ikb-1/index.html) — /baza-znaniy/adresa/morgi/ikb-1/
+- [Морг онкологического центра № 1 на Загородном шоссе](../baza-znaniy/adresa/morgi/gkob-1/index.html) — /baza-znaniy/adresa/morgi/gkob-1/
+- [Морг ГКБ им. Ф. И. Иноземцева](../baza-znaniy/adresa/morgi/inozemtseva/index.html) — /baza-znaniy/adresa/morgi/inozemtseva/
+- [Морг ГКБ № 52](../baza-znaniy/adresa/morgi/gkb-52/index.html) — /baza-znaniy/adresa/morgi/gkb-52/
+- [Морг детской больницы им. З. А. Башляевой](../baza-znaniy/adresa/morgi/bashlyaevoy/index.html) — /baza-znaniy/adresa/morgi/bashlyaevoy/
+- [Морг Морозовской детской больницы](../baza-znaniy/adresa/morgi/morozovskaya/index.html) — /baza-znaniy/adresa/morgi/morozovskaya/
+- [Патологоанатомическое отделение МОНИКИ им. М. Ф. Владимирского](../baza-znaniy/adresa/morgi/moniki/index.html) — /baza-znaniy/adresa/morgi/moniki/
+- [Патологоанатомическое отделение Павлово-Посадской больницы](../baza-znaniy/adresa/morgi/pao-pavlovskiy-posad/index.html) — /baza-znaniy/adresa/morgi/pao-pavlovskiy-posad/
+- [Патологоанатомическое отделение Домодедовской больницы](../baza-znaniy/adresa/morgi/pao-domodedovo/index.html) — /baza-znaniy/adresa/morgi/pao-domodedovo/
+- [Патологоанатомическое отделение Егорьевской больницы](../baza-znaniy/adresa/morgi/pao-egorevsk/index.html) — /baza-znaniy/adresa/morgi/pao-egorevsk/
+- [Патологоанатомическое отделение Волоколамской больницы](../baza-znaniy/adresa/morgi/pao-volokolamsk/index.html) — /baza-znaniy/adresa/morgi/pao-volokolamsk/
+- [Морг ГКБ № 24](../baza-znaniy/adresa/morgi/gkb-24/index.html) — /baza-znaniy/adresa/morgi/gkb-24/
+- [Морг ГКБ им. Д. Д. Плетнёва](../baza-znaniy/adresa/morgi/pletnyova/index.html) — /baza-znaniy/adresa/morgi/pletnyova/
+- [Морг ФНКЦ ФМБА России](../baza-znaniy/adresa/morgi/fnkc-fmba/index.html) — /baza-znaniy/adresa/morgi/fnkc-fmba/
+- [Залы прощания «Горбрус»](../baza-znaniy/adresa/zaly/zaly-gorbrus/index.html) — /baza-znaniy/adresa/zaly/zaly-gorbrus/

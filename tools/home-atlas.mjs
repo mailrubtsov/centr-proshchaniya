@@ -19,12 +19,6 @@ function diagram(places) {
 }
 
 export function homeAtlas(types, places) {
-  const data = places.map(p => {
-    const [slug, plural, single] = types[p.type];
-    const tags = [plural, single, ...(p.aliases || []), p.region === 'mo' ? 'Московская область' : 'Москва'];
-    if (p.type === 'morgue' && p.source.includes('sudmedmo.ru')) tags.push('судебно-медицинское отделение смэ');
-    return [slug, p.slug, p.name, p.address, p.city, p.region, tags.join(' ')];
-  });
   return `<section id="directory-home" class="chapter" aria-labelledby="ha-title">
     <div class="wrap ha-layout">
       <div>
@@ -49,13 +43,12 @@ export function homeAtlas(types, places) {
         </div>
       </div>
       <div class="ha-preview">
-        <div data-reveal="photo">${diagram(places)}</div>
+        <div data-reveal="photo">${diagram(places.filter(p=>p.lat).slice(0,320))}</div>
         <div class="ha-actions">
           <a class="btn" href="${root}?view=map"><svg aria-hidden="true"><use href="#pin"/></svg><span>Открыть карту</span></a>
           <a class="link-arrow" href="${root}">Весь список ${arrow}</a>
         </div>
       </div>
     </div>
-    <script type="application/json" id="ha-data">${JSON.stringify(data).replaceAll('<','\\u003c')}</script>
   </section>`;
 }

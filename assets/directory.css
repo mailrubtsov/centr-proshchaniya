@@ -1,0 +1,60 @@
+.atlas-banner{position:relative;isolation:isolate;overflow:hidden;background:#101114}
+.atlas-banner img{position:absolute;inset:0 0 0 auto;height:100%;width:61%;z-index:-1;mask-image:linear-gradient(90deg,transparent,#000a 48%,#000);object-position:70% 40%}
+.atlas-banner:before{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,transparent 30%,#10111440 57%,#101114 99%);pointer-events:none}
+.atlas-banner .wrap{position:relative}
+.atlas-banner h1{width:78%;text-shadow:0 1px 14px #0008;font-size:clamp(43px,5.3vw,80px)}
+.atlas-banner .place-title h1{font-size:clamp(36px,4.2vw,70px)}
+.atlas-banner .crumbs{padding-block:26px 30px}
+.atlas-banner .tabs{gap:0 clamp(14px,2.1vw,38px);font-size:clamp(15px,1.15vw,19px)}
+.atlas-banner .sub{margin:14px 0 26px;color:#f6eee5}
+.filters{margin-bottom:12px}
+.filters label{max-width:680px;flex:auto;background:#fff8}
+.filters select{background:#fff8}
+.filters input:focus-visible{outline:none}
+.filters label:focus-within{outline:2px solid #79502d;outline-offset:3px}
+.quick-filters{display:flex;align-items:center;gap:4px 26px;flex-wrap:wrap;margin-bottom:20px}
+.quick-filters label{display:flex;gap:10px;align-items:center;cursor:pointer;min-height:44px}
+.quick-filters input{accent-color:#6d502e;width:18px;height:18px}
+.directory-grid.list-only .map-box{display:none}
+.directory-grid.list-only{grid-template-columns:100%}
+.results article>div{min-width:0}
+.results .locate,.no-pin{width:42px;height:42px;border-radius:50%;font-size:13px}
+.no-pin{background:#48361b0a;border:1px solid #48361b30;flex:none;display:grid;place-items:center}
+.results .missing{margin-top:12px}
+.results small{color:#5d5244}
+.results .actions{min-height:40px}
+.results .external{padding-block:10px}
+#more-results{margin-block:20px}
+#map .point{font-size:12px}
+#load-warning,.no-point{background:#e8dfd1;padding:24px;color:#4f4033;margin:10px 0 20px}
+.registry article{padding:42px 0;border-bottom:1px solid var(--rule);scroll-margin-top:15px}
+.registry h2{max-width:38ch;margin-block:16px;font-size:clamp(32px,3.8vw,60px)}
+.registry article p:not(.kicker){max-width:65ch;line-height:1.55;margin-bottom:12px}
+.registry .actions{margin-top:22px}
+.registry:has(:target) article:not(:target){display:none}
+.registry:has(:target) article:target{padding-bottom:64px}
+@media(min-width:801px){.facts{align-items:start}.facts .map-box{height:clamp(390px,35vw,550px)}}
+@media(max-width:800px){
+ .atlas-banner .crumbs{padding-block:15px;font-size:13px}
+ .atlas-banner h1{font-size:clamp(36px,8.5vw,58px);width:100%;letter-spacing:-.03em}
+ .atlas-banner img{width:77%;opacity:.6}
+ .atlas-banner .sub{font-size:14px;margin:10px 0 16px}
+ .atlas-banner .tabs{padding-bottom:12px;gap:2px 15px;font-size:14px}
+ .atlas-banner .tabs a{padding:7px 0}
+ .quick-filters{gap:0 16px;font-size:14px;margin:0 0 12px}
+ .quick-filters label{gap:6px}
+ .quick-filters input{margin:0}
+ #count{margin:0;width:100%}
+ .directory .filters{grid-template-columns:minmax(0,1fr) auto}
+ .filters label,.filters select{min-width:0}
+ .results .locate,.no-pin{width:33px;height:33px;font-size:11px}
+ .results article{gap:11px}
+ .results h3{font-size:25px}
+ .results .actions{gap:4px 14px}
+ .directory .caption{overflow-wrap:anywhere}
+}
+@media(prefers-reduced-motion:no-preference){
+ .atlas-banner img{animation:atlas-in 1.8s ease-out both}
+ @keyframes atlas-in{from{transform:scale(1.05);filter:brightness(.65)}}
+ .results .current,.registry article:target{animation:appear .45s ease-out}
+}
