@@ -20,6 +20,9 @@
     const c = source.getContext('2d');
     c.drawImage(photo, -788, -170, 1672, 941);
     const bytes = c.getImageData(0, 0, width, height).data;
+    // До декодирования WebP некоторые браузеры возвращают прозрачный буфер.
+    const center = (Math.floor(height/2)*width + 19)*4;
+    if (bytes[center+3] < 250 || bytes[center] < 60) return null;
     const bg = new Float32Array(bytes.length);
     for (let y = 0; y < height; y++) {
       const row = y * width * 4;
@@ -82,9 +85,16 @@
     toggle.hidden = reduced.matches;
     cancelAnimationFrame(timer);
     canvas.hidden = paused || reduced.matches || !visible || document.hidden;
-    if (canvas.hidden || !photo.naturalWidth) return;
+    if (canvas.hidden || !photo.complete || !photo.naturalWidth) {
+      canvas.hidden = true;
+      return;
+    }
     try {
       backdrop ||= sample();
+      if (!backdrop) {
+        canvas.hidden = true;
+        return;
+      }
       timer = requestAnimationFrame(paint);
     } catch {
       canvas.hidden = true; // Локальный просмотр без доступа к пикселям.
@@ -96,5 +106,8 @@
   }).observe(photo);
   document.addEventListener('visibilitychange', sync);
   reduced.addEventListener('change', sync);
-  photo.addEventListener('load', sync);
+  photo.addEventListener('load', () => {
+    backdrop = null;
+    sync();
+  });
 })();
