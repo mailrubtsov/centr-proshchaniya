@@ -1,4 +1,5 @@
-import {priceList} from './prices.mjs';
+import {serviceMeta,servicePages} from './services.mjs';
+import {serviceData} from './service-data.mjs';
 import {header,foot,cityDialog,homepage} from './layout.mjs';
 import {guides as articles} from './family.mjs';
 import {estimate} from './estimate.mjs';
@@ -19,11 +20,6 @@ const types = {
   ...(places.some(p=>p.type==='hall')?{hall:['zaly','Залы прощания','Зал прощания','pohorony','Подскажем, как согласовать время подачи транспорта и начало церемонии.','Сколько человек вмещает зал и есть ли доступ без ступеней?','Как забронировать время и что входит в стоимость?']}:{}),
   ...(places.some(p=>p.type==='columbarium')?{columbarium:['kolumbarii','Колумбарии','Колумбарий','kremaciya','Обсудим перевозку урны и пожелания к церемонии.','Где находится нужная секция и к кому обратиться?','Как согласовать время и какие документы понадобятся?']}:{})
 };
-const services = {
-  pohorony: ['Организация похорон','Организация <em>похорон</em>','0','Обсудим пожелания семьи, поможем выбрать зал и составим маршрут до кладбища. Начать можно с разговора о том, где вы хотите проститься.','Место захоронения и формат церемонии','Зал, транспорт, цветы, гроб и работа бригады','Расходы на кладбище, подготовку участка и дополнительные остановки','Хотим провести прощание в зале и поехать на кладбище. Что можно организовать в пределах нашего бюджета?','cemetery','Обсудить похороны'],
-  kremaciya: ['Кремация','Организация <em>кремации</em>','1','Поможем выбрать крематорий, согласовать время, подготовить документы и подобрать урну. Сообщите, планируете ли прощание в зале.','Желаемая дата, крематорий и число близких','Перевозка, принадлежности, время в зале и выбор урны','Тариф крематория, хранение и последующее захоронение урны','Хотим проститься в узком кругу. Сколько будет стоить кремация с залом и без него?','crematory','Уточнить стоимость кремации'],
-  perevozka: ['Перевозка умершего','Перевозка <em>умершего</em>','2','Согласуем подачу машины к моргу и маршрут до храма, зала, кладбища или крематория. Если время выдачи ещё неизвестно, начнём с маршрута.','Адрес отправления, место прощания и желаемое время','Расстояние, количество остановок и время ожидания','Дополнительный пробег, ожидание сверх договора и сопровождение','Близкий находится в Мытищах. Прощание планируем в Москве. По дороге нужно заехать в храм. Сколько займёт поездка и во сколько она обойдётся?','morgue','Обсудить маршрут']
-};
 const icon = d => `<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${d}"/></svg>`;
 const arrow = icon('M4 12h16m-7-7 7 7-7 7'), pin=icon('M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0');
 const phone=icon('M5 3h3l2 5-2 2c1 3 3 5 6 6l2-2 5 2v3q0 2-2 2C11 20 4 13 3 5q0-2 2-2Z');
@@ -40,6 +36,7 @@ function page(path,title,description,render,map=false) {
   root='../'.repeat(path.split('/').length-1);
   const a=root+'assets/', vendor=a+'vendor/leaflet/';
   const body=render(a);
+  const service=path.startsWith('uslugi/') || path==='ceny/' ? serviceMeta(path,origin,agency) : null;
   const html=`<!doctype html>
 <html lang="ru">
 <head>
@@ -51,13 +48,13 @@ function page(path,title,description,render,map=false) {
   <meta name="description" content="${escape(description)}">
   <meta property="og:title" content="${escape(title)}">
   <meta property="og:description" content="${escape(description)}">
-  <meta property="og:image" content="${origin}assets/candle.webp">
+  <meta property="og:image" content="${service?.image || origin+'assets/candle.webp'}">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ru_RU">
   <script type="application/ld+json">${JSON.stringify({
     '@context':'https://schema.org','@type':path.startsWith(atlas)&&map?'WebPage':articles.some(g=>g.path+'/'===path)?'Article':'WebPage',
     name:title,headline:title,description,inLanguage:'ru',
-    publisher:{'@type':'Organization',name:agency}
+    publisher:{'@type':'Organization',name:agency}, mainEntity:service?.schema || undefined
   }).replaceAll('<','\\u003c')}</script>
   <link rel="icon" href="${a}mark.svg">
   <link rel="stylesheet" href="${root}base.css?v=6">
@@ -71,7 +68,7 @@ function page(path,title,description,render,map=false) {
   <script defer src="${a}matching.js?v=6"></script>
   <script defer src="${a}shared.js?v=6"></script>
   <script defer src="${a}inside.js?v=8"></script>
-  ${path==='smeta/'?`<link rel="stylesheet" href="${a}estimate.css?v=6"><script defer src="${a}estimate.js?v=6"></script>`:''}
+  ${service?`<link rel="stylesheet" href="${a}services.css?v=9"><script defer src="${a}services.js?v=9"></script>`+(path==='ceny/'?`<link rel="stylesheet" href="${a}service-pricing.css?v=9">`:''):''}${path==='smeta/'?`<link rel="stylesheet" href="${a}estimate.css?v=6"><script defer src="${a}estimate.js?v=6"></script>`:''}
 </head>
 <body class="inside" id="top">
 <a class="skip" href="#content">Перейти к содержанию</a>
@@ -113,33 +110,11 @@ page(base,'База знаний для семьи','Адреса, телефо�
 
 function agencyHelp(service,text) {
   return `<aside class="block wrap help"><div><p class="kicker">Помощь агентства</p><h2>${agency}</h2><p>${text}</p>
-    ${link('uslugi/'+service+'/',services[service][0],'under')}</div>
+    ${link('uslugi/'+service+'/',serviceData[service].title,'under')}</div>
     <div>${call('Позвонить агенту')}<p>${agent}  ·  24/7</p></div></aside>`;
 }
 
-page('uslugi/', 'Услуги и цены в Москве и области','Организация похорон, кремация и перевозка. Что влияет на итоговую стоимость.',a=>`
-  <div class="wrap">${crumbs([null,'Услуги и цены'])}<h1>Услуги <em>и цены</em></h1>
-    <p class="lead">Можно начать с одного вопроса. Если вам пока известен только адрес морга, агент поможет определить следующие шаги.</p></div>
-  <section class="wrap service-links">${Object.entries(services).map(([key,[t,,img]])=>`<a href="${root}uslugi/${key}/"><img width="860" height="484" src="${a}service-${img}.webp" alt=""><h3>${t} ${arrow}</h3><span>Состав и стоимость</span></a>`).join('\n    ')}</section>
-  <div class="wrap links">${link('uslugi/agent/','Выезд агента')+link('uslugi/dokumenty/','Помощь с документами')}</div>
-  <section class="wrap block"><h2>Подготовка <em>церемонии</em></h2><div class="links">${sections[1][2][2][1].map(([label,url])=>link(url,label)).join('')}</div></section>
-  <div class="wrap bottom-note">Стоимость зависит от маршрута, места прощания и выбранных принадлежностей. ${link('smeta/','Составить смету','under')}</div>`);
-for (const [id,[label,h1,img,desc,first,factors,extras,example,type,cta]] of Object.entries(services)){
-  page('uslugi/'+id+'/',label+' в Москве и области',desc,()=>`
-    ${intro('Услуги агентства  /  Москва и область',h1,desc,'service-'+img,call(cta)+link('smeta/?type='+id,'Составить смету','under'))}
-    <section class="block paper"><div class="wrap halves">
-      <article>
-        ${priceList(id)}
-        <h2>Как уточнить <em>стоимость</em></h2>
-        <dl>${[['Что сообщить агенту',first],['Что влияет на смету',factors],['Какие расходы уточнить отдельно',extras]].map(([k,v])=>`<dt>${k}</dt><dd>${v}.</dd>`).join('')}</dl>
-        <p>Перед оформлением попросите указать письменно все услуги, стоимость каждой позиции и возможные доплаты.</p>${link('smeta/','Составить смету','under')}
-      </article>
-      <article><p class="kicker">Пример разговора</p><blockquote>«${example}»</blockquote>
-        <p>Если дата ещё неизвестна, начните с тех деталей, которые уже знаете.</p>${call('Обсудить смету с агентом')}
-      </article>
-    </div></section>
-    <div class="block wrap"><h2>Адреса <em>и телефоны</em></h2><div class="links">${link(atlas+types[type][0]+'/',types[type][1]+' на карте')+link(atlas,'Весь справочник')+link('uslugi/','Другие услуги')}</div></div>`);
-}
+servicePages({page,call,link,crumbs,arrow,escape});
 
 function mapPanel() {
   return `<div class="map-box"><div id="map" aria-label="Интерактивная карта учреждений" role="region"></div>
@@ -239,7 +214,7 @@ page('struktura/', 'Структура сайта', 'Проект раздело
     <p class="caption">Стрелка открывает доступную страницу или раздел главной. Будущие страницы помечены по этапу. Перечень дополнительных услуг предстоит согласовать с агентством.</p>
   </div></section>
   <section class="block wrap"><p class="kicker">Примеры переходов</p><h2>От вопроса <em>к помощи</em></h2>
-  <div class="paths">${[['Морг Боткинской больницы',placePath(places.find(p=>p.slug==='botkinskaya')),'perevozka'],['Хованский крематорий',placePath(places.find(p=>p.slug==='khovanskiy')),'kremaciya'],['Ваганьковское кладбище',placePath(places.find(p=>p.slug==='vagankovskoe')),'pohorony']].map(([label,url,id])=>`<div>${link(url,label)}${link('uslugi/'+id+'/',services[id][0])}<span>${id==='kremaciya'?'Уточнить стоимость у агента':services[id][9]+' с агентом'}</span></div>`).join('')}</div>
+  <div class="paths">${[['Морг Боткинской больницы',placePath(places.find(p=>p.slug==='botkinskaya')),'perevozka'],['Хованский крематорий',placePath(places.find(p=>p.slug==='khovanskiy')),'kremaciya'],['Ваганьковское кладбище',placePath(places.find(p=>p.slug==='vagankovskoe')),'pohorony']].map(([label,url,id])=>`<div>${link(url,label)}${link('uslugi/'+id+'/',serviceData[id].title)}<span>${id==='kremaciya'?'Уточнить стоимость у агента':id==='pohorony'?'Обсудить похороны с агентом':'Обсудить маршрут с агентом'}</span></div>`).join('')}</div>
   </section>`);
 
 pages.set('',homepage(types,places,articles));

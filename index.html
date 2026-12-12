@@ -55,15 +55,15 @@
     }
   }
   </script>
-  <link rel="stylesheet" href="assets/home-offer.css?v=8">
-  <link rel="stylesheet" href="assets/home-atlas.css?v=8">
-  <link rel="stylesheet" href="assets/home-family.css?v=8">
-  <link rel="stylesheet" href="assets/home-care.css?v=8">
-  <script defer src="assets/matching.js?v=8"></script>
-  <script defer src="assets/home-offer.js?v=8"></script>
-  <script defer src="assets/home-atlas.js?v=8"></script>
-  <script defer src="assets/home-family.js?v=8"></script>
-  <script defer src="assets/home-care.js?v=8"></script>
+  <link rel="stylesheet" href="assets/home-offer.css?v=9">
+  <link rel="stylesheet" href="assets/home-atlas.css?v=9">
+  <link rel="stylesheet" href="assets/home-family.css?v=9">
+  <link rel="stylesheet" href="assets/home-care.css?v=9">
+  <script defer src="assets/matching.js?v=9"></script>
+  <script defer src="assets/home-offer.js?v=9"></script>
+  <script defer src="assets/home-atlas.js?v=9"></script>
+  <script defer src="assets/home-family.js?v=9"></script>
+  <script defer src="assets/home-care.js?v=9"></script>
 </head>
 <body id="top">
 <div class="intro-mark" aria-hidden="true"><img width="50" height="52" src="assets/mark.svg" alt=""></div>
@@ -108,7 +108,7 @@
  <div class="nav-group">
   <button class="nav-trigger" aria-expanded="false" aria-controls="nav-services">Услуги<svg aria-hidden="true"><use href="#chevron"/></svg></button>
   <div class="mega" id="nav-services" hidden>
-    <div><p class="kicker">Организация</p><a href="uslugi/pohorony/">Похороны</a><a href="uslugi/kremaciya/">Кремация</a><a href="uslugi/perevozka/">Перевозка</a><a href="uslugi/agent/">Выезд агента</a></div><div><p class="kicker">Стоимость</p><a href="ceny/">Как узнать цену</a><a href="smeta/">Составить смету</a><a href="uslugi/dokumenty/">Помощь с документами</a><a href="uslugi/">Все услуги</a></div>
+    <div><p class="kicker">Организация</p><a href="uslugi/">Все услуги</a><a href="uslugi/pohorony/">Похороны</a><a href="uslugi/kremaciya/">Кремация</a><a href="uslugi/agent/">Выезд агента</a><a href="uslugi/dokumenty/">Помощь с документами</a><a href="smeta/">Составить смету</a></div><div><p class="kicker">Дорога и церемония</p><a href="uslugi/perevozka/">Перевозка умершего</a><a href="uslugi/mezhgorod/">В другой город</a><a href="uslugi/transport/">Транспорт для близких</a><a href="uslugi/zal/">Зал прощания</a><a href="uslugi/otpevanie/">Отпевание</a><a href="uslugi/oformlenie/">Оформление цветами</a><a href="uslugi/pominki/">Поминки</a></div>
     <a class="mega-photo" href="uslugi/"><img width="380" height="158" src="assets/service-0.webp" loading="lazy" alt=""><span>Услуги <svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
   </div></div><a href="#cost">Цены</a>
 <div class="nav-group">
@@ -217,31 +217,40 @@
  <div class="wrap service-grid">
   <div class="service-menu">
    <p class="kicker">Услуги агентства</p><h2 id="offers-title" data-reveal>Как мы <em>поможем</em></h2>
+   <p class="service-advice">Не знаете, что выбрать? <a href="tel:+74951577629" data-action="agent">Позвоните агенту</a></p>
    <div class="rows"><a class="row is-current" data-service="0" href="uslugi/pohorony/">
-     <img width="80" height="80" alt="" loading="lazy" src="assets/service-0.webp">
-     <span class="name">Организация похорон</span><span class="service-result">Место, время, транспорт и проведение прощания.</span><span class="price">Этапы и расходы</span><svg aria-hidden="true"><use href="#arrow"/></svg></a><a class="row" data-service="1" href="uslugi/kremaciya/">
-     <img width="80" height="80" alt="" loading="lazy" src="assets/service-1.webp">
-     <span class="name">Кремация</span><span class="service-result">Зал, церемония и получение урны.</span><span class="price">Выбор зала и урны</span><svg aria-hidden="true"><use href="#arrow"/></svg></a><a class="row" data-service="2" href="uslugi/perevozka/">
-     <img width="80" height="80" alt="" loading="lazy" src="assets/service-2.webp">
-     <span class="name">Перевозка</span><span class="service-result">Машина, остановки и время ожидания.</span><span class="price">Маршрут и цена</span><svg aria-hidden="true"><use href="#arrow"/></svg></a><a class="row" data-service="3" href="uslugi/dokumenty/">
-     <img width="80" height="80" alt="" loading="lazy" src="assets/memory.webp">
-     <span class="name">Документы</span><span class="service-result">Список документов и адреса для обращения.</span><span class="price">Что подготовить</span><svg aria-hidden="true"><use href="#arrow"/></svg></a><a class="row" data-service="4" href="uslugi/agent/">
-     <img width="80" height="80" alt="" loading="lazy" src="assets/agency.webp">
-     <span class="name">Выезд агента</span><span class="service-result">Обсуждение пожеланий и подготовка сметы.</span><span class="price">Как проходит встреча</span><svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
-   <a class="link-arrow" href="uslugi/">Все услуги <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+     <img width="80" height="80" alt="" loading="lazy" decoding="async" src="assets/ceremony-light.webp">
+     <span class="name">Организация похорон</span><span class="service-result">Место, время и порядок прощания</span><svg aria-hidden="true"><use href="#arrow"/></svg>
+    </a><a class="row" data-service="1" href="uslugi/kremaciya/">
+     <img width="80" height="80" alt="" loading="lazy" decoding="async" src="assets/service-1.webp">
+     <span class="name">Кремация</span><span class="service-result">Выбор зала, церемония и получение урны</span><svg aria-hidden="true"><use href="#arrow"/></svg>
+    </a><a class="row" data-service="2" href="uslugi/perevozka/">
+     <img width="80" height="80" alt="" loading="lazy" decoding="async" src="assets/service-2.webp">
+     <span class="name">Перевозка умершего</span><span class="service-result">По городу и между городами</span><svg aria-hidden="true"><use href="#arrow"/></svg>
+    </a><a class="row" data-service="3" href="uslugi/dokumenty/">
+     <img width="80" height="80" alt="" loading="lazy" decoding="async" src="assets/service-documents.webp">
+     <span class="name">Помощь с документами</span><span class="service-result">Где получить документы и что взять с собой</span><svg aria-hidden="true"><use href="#arrow"/></svg>
+    </a><a class="row" data-service="4" href="uslugi/agent/">
+     <img width="80" height="80" alt="" loading="lazy" decoding="async" src="assets/service-consult.webp">
+     <span class="name">Выезд агента</span><span class="service-result">Встреча с семьёй и подготовка сметы</span><svg aria-hidden="true"><use href="#arrow"/></svg>
+    </a></div>
+   <div class="service-foot">
+    <a class="link-arrow" href="uslugi/">Все услуги <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    <a class="link-arrow" href="#cost">Из чего складывается цена <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+   </div>
   </div>
   <div class="illustrations" data-reveal="photo">
    <figure data-illustration="0" class="is-current" aria-hidden="false">
-    <img alt="" src="assets/service-0.webp" width="860" height="484" loading="lazy">
-    <figcaption><span>01</span>Поможем выбрать место прощания, согласовать время и транспорт. Скажите, что вы уже решили вместе с близкими.</figcaption></figure><figure data-illustration="1" class="" aria-hidden="true">
-    <img alt="" src="assets/service-1.webp" width="860" height="484" loading="lazy">
-    <figcaption><span>02</span>Обсудим церемонию, порядок получения урны и расходы крематория. Можно начать с выбора даты.</figcaption></figure><figure data-illustration="2" class="" aria-hidden="true">
-    <img alt="" src="assets/service-2.webp" width="860" height="484" loading="lazy">
-    <figcaption><span>03</span>Согласуем подачу машины и остановки. Если известен только город отправления, начните с него.</figcaption></figure><figure data-illustration="3" class="" aria-hidden="true">
-    <img alt="" src="assets/memory.webp" width="860" height="484" loading="lazy">
-    <figcaption><span>04</span>Разберёмся, какие документы уже на руках и куда обратиться за остальными. Уточним, где потребуется ваше присутствие.</figcaption></figure><figure data-illustration="4" class="" aria-hidden="true">
-    <img alt="" src="assets/agency.webp" width="860" height="484" loading="lazy">
-    <figcaption><span>05</span>Обсудим ваши пожелания и составим перечень расходов. Заранее уточните стоимость выезда и удобное время.</figcaption></figure>
+    <img alt="" src="assets/ceremony-light.webp" width="860" height="484" decoding="async" loading="lazy">
+    <figcaption><span class="kicker">Как начать разговор</span>«Мы ещё не выбрали место для прощания. Какие есть варианты?»</figcaption></figure><figure data-illustration="1" class="" aria-hidden="true">
+    <img alt="" src="assets/service-1.webp" width="860" height="484" decoding="async" loading="lazy">
+    <figcaption><span class="kicker">Как начать разговор</span>«Хотим проститься в кругу семьи. Как выбрать зал и узнать цену?»</figcaption></figure><figure data-illustration="2" class="" aria-hidden="true">
+    <img alt="" src="assets/service-2.webp" width="860" height="484" decoding="async" loading="lazy">
+    <figcaption><span class="kicker">Как начать разговор</span>«Я знаю только адрес отправления. Что ещё нужно для расчёта?»</figcaption></figure><figure data-illustration="3" class="" aria-hidden="true">
+    <img alt="" src="assets/service-documents.webp" width="860" height="484" decoding="async" loading="lazy">
+    <figcaption><span class="kicker">Как начать разговор</span>«У меня есть документы из больницы. Куда обратиться дальше?»</figcaption></figure><figure data-illustration="4" class="" aria-hidden="true">
+    <img alt="" src="assets/service-consult.webp" width="860" height="484" decoding="async" loading="lazy">
+    <figcaption><span class="kicker">Как начать разговор</span>«Можно встретиться у нас дома? Сколько будет стоить выезд?»</figcaption></figure>
   </div>
  </div>
 </section>
@@ -251,22 +260,22 @@
  <div class="choices" role="group" aria-label="Выберите услугу для разбора цены" hidden><button aria-pressed="true" aria-controls="price-pohorony">Похороны</button><button aria-pressed="false" aria-controls="price-kremaciya">Кремация</button><button aria-pressed="false" aria-controls="price-perevozka">Перевозка</button></div>
  <a class="link-arrow all-costs" href="ceny/">Посмотреть все цены <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
  <div class="expense" aria-live="polite"><article id="price-pohorony">
-  <h3>Организация похорон</h3>
+  <h3><a href="uslugi/pohorony/">Организация похорон <svg aria-hidden="true"><use href="#arrow"/></svg></a></h3>
   <p class="sum-ref">35 000 ₽</p>
   <p class="ref-source">Ориентир из <a href="https://yandex.ru/maps/org/tsentr_dostoynogo_proshchaniya/50511127882/" target="_blank" rel="noopener">карточки на Яндекс Картах</a> · проверено 12.12.2026. Состав и итоговую сумму уточните у агента.</p>
   <details open><summary>Что обсудить с агентом</summary><p>Организация церемонии, гроб, принадлежности, перевозка и работа бригады. Уточните, какие позиции входят в предложение.</p></details><details><summary>Платежи учреждениям</summary><p>Узнайте в морге и на кладбище, что оплачивается отдельно. Спросите о подготовке места и времени выдачи.</p></details><details><summary>По желанию семьи</summary><p>Цветы, зал прощания, автобус для гостей и поминальная встреча.</p></details>
   <div class="cost-links"><a class="btn" href="smeta/?type=pohorony">Сверить смету <svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="tel:+74951577629" data-action="agent">Обсудить с агентом</a></div>
  </article><article id="price-kremaciya">
-  <h3>Кремация</h3>
+  <h3><a href="uslugi/kremaciya/">Кремация <svg aria-hidden="true"><use href="#arrow"/></svg></a></h3>
   <p class="sum-ref">25 000 ₽</p>
   <p class="ref-source">Ориентир из <a href="https://yandex.ru/maps/org/tsentr_dostoynogo_proshchaniya/50511127882/" target="_blank" rel="noopener">карточки на Яндекс Картах</a> · проверено 12.12.2026. Состав и итоговую сумму уточните у агента.</p>
   <details open><summary>Что обсудить с агентом</summary><p>Согласование времени, перевозка, гроб и урна. Уточните комплектацию и кто занимается документами.</p></details><details><summary>Платежи учреждениям</summary><p>Сверьте тариф крематория. Отдельно уточните стоимость хранения и размещения урны.</p></details><details><summary>По желанию семьи</summary><p>Прощание в зале, музыкальное сопровождение, цветы и транспорт для гостей.</p></details>
   <div class="cost-links"><a class="btn" href="smeta/?type=kremaciya">Сверить смету <svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="tel:+74951577629" data-action="agent">Обсудить с агентом</a></div>
  </article><article id="price-perevozka">
-  <h3>Междугородняя перевозка «Груз 200»</h3>
+  <h3><a href="uslugi/mezhgorod/">Междугородняя перевозка «Груз 200» <svg aria-hidden="true"><use href="#arrow"/></svg></a></h3>
   <p class="sum-ref">20 000 ₽</p>
   <p class="ref-source">Ориентир из <a href="https://yandex.ru/maps/org/tsentr_dostoynogo_proshchaniya/50511127882/" target="_blank" rel="noopener">карточки на Яндекс Картах</a> · проверено 12.12.2026. Состав и итоговую сумму уточните у агента.</p>
-  <details open><summary>Основной маршрут</summary><p>Этот ориентир относится к <a href="uslugi/mezhgorod/">перевозке между городами</a>. Для поездки по городу запросите отдельный расчёт.</p></details><details><summary>Возможные доплаты</summary><p>Уточните, есть ли платежи по месту отправления и прибытия. Узнайте, как считают ожидание, обратный путь и платные дороги.</p></details><details><summary>По желанию семьи</summary><p>Дополнительные остановки по маршруту и транспорт для близких.</p></details>
+  <details open><summary>Основной маршрут</summary><p>Для расчёта назовите города отправления и прибытия. Для <a href="uslugi/perevozka/">поездки по городу</a> запросите отдельную смету.</p></details><details><summary>Возможные доплаты</summary><p>Уточните, есть ли платежи по месту отправления и прибытия. Узнайте, как считают ожидание, обратный путь и платные дороги.</p></details><details><summary>По желанию семьи</summary><p>Дополнительные остановки по маршруту и транспорт для близких.</p></details>
   <div class="cost-links"><a class="btn" href="smeta/?type=perevozka">Сверить смету <svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="tel:+74951577629" data-action="agent">Обсудить с агентом</a></div>
  </article></div></div></section>
 

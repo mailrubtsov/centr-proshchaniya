@@ -23,8 +23,14 @@
   }
   const choices = document.querySelector('#cost .choices');
   const prices = [...choices.querySelectorAll('button')];
-  prices.forEach(button => button.addEventListener('click', () => choose(prices, button)));
-  choose(prices, prices[0]);
+  prices.forEach(button => button.addEventListener('click', () => {
+    choose(prices, button);
+    if (linkedPrice()) history.replaceState(history.state, '', '#' + button.getAttribute('aria-controls'));
+  }));
+  function linkedPrice() {
+    return prices.find(button => '#' + button.getAttribute('aria-controls') === location.hash);
+  }
+  choose(prices, linkedPrice() || prices[0]);
   choices.hidden = false;
 
   const gallery = document.querySelector('.ceremony');
@@ -50,6 +56,10 @@
       if (event.ctrlKey || event.metaKey || event.shiftKey) return;
       event.preventDefault();
       show(i);
+      // На телефоне подписи могут быть уже ниже кадра, когда выбирают вариант.
+      if (event.detail && scenes[i].getBoundingClientRect().top < 0) {
+        scenes[i].scrollIntoView({block:'start'});
+      }
     });
   });
   controls.querySelector('button:first-child').addEventListener('click', () => show(current - 1));
@@ -72,13 +82,22 @@
     if (Math.abs(dx) > Math.max(50, Math.abs(dy)*1.5)) show(current + (dx < 0 ? 1 : -1));
     start = null;
   }, {passive:true});
-  function followHash() {
-    const index = links.findIndex(link => link.hash === location.hash);
-    if (index !== -1) show(index);
+  function linkedScene() {
+    return links.findIndex(link => link.hash === location.hash);
   }
-  show(0);
-  followHash();
-  window.addEventListener('hashchange', followHash);
+  window.addEventListener('hashchange', () => {
+    const price = linkedPrice();
+    if (price) {
+      choose(prices, price);
+      document.querySelector('#cost').scrollIntoView({block:'start'});
+    }
+    const index = linkedScene();
+    if (index !== -1) {
+      show(index);
+      scenes[index].scrollIntoView({block:'start'});
+    }
+  });
+  show(Math.max(0, linkedScene()));
   controls.hidden = false;
   gallery.classList.add('interactive');
 })();

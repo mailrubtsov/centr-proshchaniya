@@ -10,8 +10,8 @@ export const cityDialog=home.match(/<dialog id="city-dialog"[\s\S]*?<\/dialog>/)
 const arrow='<svg aria-hidden="true"><use href="#arrow"/></svg>';
 const menu=[
   ['services','Услуги','service-0',[
-    ['Организация',['Похороны','uslugi/pohorony/'],['Кремация','uslugi/kremaciya/'],['Перевозка','uslugi/perevozka/'],['Выезд агента','uslugi/agent/']],
-    ['Стоимость',['Как узнать цену','ceny/'],['Составить смету','smeta/'],['Помощь с документами','uslugi/dokumenty/'],['Все услуги','uslugi/']]
+    ['Организация',['Все услуги','uslugi/'],['Похороны','uslugi/pohorony/'],['Кремация','uslugi/kremaciya/'],['Выезд агента','uslugi/agent/'],['Помощь с документами','uslugi/dokumenty/'],['Составить смету','smeta/']],
+    ['Дорога и церемония',['Перевозка умершего','uslugi/perevozka/'],['В другой город','uslugi/mezhgorod/'],['Транспорт для близких','uslugi/transport/'],['Зал прощания','uslugi/zal/'],['Отпевание','uslugi/otpevanie/'],['Оформление цветами','uslugi/oformlenie/'],['Поминки','uslugi/pominki/']]
   ],'uslugi/'],
   ['goods','Товары','goods-4',[
     ['Принадлежности',['Гробы','katalog/groby/'],['Кресты','katalog/kresty/'],['Урны','katalog/urny/'],['Текстиль и одежда','katalog/prinadlezhnosti/']],
@@ -53,8 +53,8 @@ export function foot(root){
 export function homepage(types,places,articles){
  const styles = ['home-offer','home-atlas','home-family','home-care'];
  const assets = [
-   ...styles.map(file=>`<link rel="stylesheet" href="assets/${file}.css?v=8">`),
-   ...['matching', ...styles].map(file=>`<script defer src="assets/${file}.js?v=8"></script>`)
+   ...styles.map(file=>`<link rel="stylesheet" href="assets/${file}.css?v=9">`),
+   ...['matching', ...styles].map(file=>`<script defer src="assets/${file}.js?v=9"></script>`)
  ].join('\n  ');
  const blocks={
    navigation:navigation(''), 'footer-links':foot(''), 'chapter-assets':assets,
