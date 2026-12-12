@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#101114">
+  <title>Морги Москвы и Московской области | Центр Достойного Прощания</title>
+  <meta name="description" content="Найти учреждение по городу, названию или адресу. Контакты и маршруты на карте.">
+  <link rel="icon" href="../../../assets/mark.svg">
+  <link rel="stylesheet" href="../../../base.css?v=3">
+  <link rel="stylesheet" href="../../../assets/vendor/leaflet/leaflet.css">
+  <script defer src="../../../assets/vendor/leaflet/leaflet.js"></script>
+  <link rel="stylesheet" href="../../../assets/inside.css?v=4">
+  <script defer src="../../../assets/inside.js?v=4"></script>
+</head>
+<body>
+<a class="skip" href="#content">Перейти к содержанию</a>
+<header><div class="wrap bar">
+  <a class="logo" href="../../../"><img width="44" height="46" src="../../../assets/mark.svg" alt=""> <span>Центр Достойного<br>Прощания</span></a>
+  <nav aria-label="Основное меню"><a href="../../../#first">Если умер близкий</a>
+    <a href="../../../uslugi/">Услуги и цены</a>
+    <a href="../../../baza-znaniy/">База знаний</a>
+    <a href="../../../baza-znaniy/adresa/">Адреса и карта</a>
+    <a href="../../../baza-znaniy/pamyatki/">Памятки</a>
+    <a href="../../../#contacts">Контакты</a></nav>
+  <a class="hot" data-action="agent" href="tel:+74951577629">+7 (495) 157-76-29<small>Агент  ·  Круглосуточно</small></a>
+</div></header>
+<main id="content">
+    <div class="wrap atlas-head"><nav class="crumbs" aria-label="Путь по сайту"><a href="../../../">Главная</a><a href="../../../baza-znaniy/">База знаний</a><a href="../../../baza-znaniy/adresa/">Адреса и карта</a><span aria-current="page">Морги</span></nav>
+      <h1>Морги <em>на карте</em></h1>
+      <p class="sub">Москва и Московская область · Справочник пополняется.</p>
+      <nav class="tabs" aria-label="Вид учреждения">
+        <a href="../../../baza-znaniy/adresa/" >Все адреса</a>
+        <a href="../../../baza-znaniy/adresa/morgi/" aria-current="page">Морги</a><a href="../../../baza-znaniy/adresa/krematorii/" >Крематории</a><a href="../../../baza-znaniy/adresa/kladbishcha/" >Кладбища</a><a href="../../../baza-znaniy/adresa/hramy/" >Храмы</a>
+      </nav>
+    </div>
+    <section class="paper directory"><div class="wrap">
+      <div class="filters">
+        <label><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M18 10A8 8 0 1 1 2 10a8 8 0 1 1 16 0ZM16 16l6 6"/></svg><input type="search" aria-label="Поиск по названию, городу или адресу" placeholder="Название, город или адрес"></label>
+        <select id="area" aria-label="Регион"><option value="">Весь регион</option><option value="msk">Москва</option><option value="mo">Московская область</option></select>
+        <button id="clear" class="under">Сбросить</button>
+        <button id="fit" type="button" class="under">Вся карта</button>
+        <span id="count" role="status">Найдено · 2</span>
+      </div>
+      <div class="directory-grid">
+        <div class="map-box"><div id="map" aria-label="Интерактивная карта учреждений" role="region"></div>
+    <p id="map-note" hidden>Подложка недоступна. Адрес и маршрут на Яндекс Картах есть в карточке.</p>
+    <noscript>Для интерактивной карты включите JavaScript. Адреса и телефоны доступны без него.</noscript>
+  </div>
+        <div class="results" tabindex="0" role="region" aria-label="Список учреждений">
+          <div class="empty" hidden><h3>Совпадений пока нет</h3><p>Попробуйте другое название или снимите ограничение по региону.</p><a href="../../../baza-znaniy/adresa/" class="under">Все адреса <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+          <article data-lat="55.780333" data-lng="37.547411" data-name="Морг Боткинской больницы" data-region="msk" data-query="Морг Боткинской больницы Москва, 2-й Боткинский проезд, 5, корп. 33 Москва Морг Морги патологоанатомическое отделение">
+            <button type="button" class="locate" aria-label="Показать на карте — Морг Боткинской больницы">01</button>
+            <div><p class="kicker">Морг  ·  Москва</p>
+            <h3><a href="../../../baza-znaniy/adresa/morgi/botkinskaya/">Морг Боткинской больницы</a></h3>
+            <p>Москва, 2-й Боткинский проезд, 5, корп. 33</p>
+            <a class="direct" data-action="institution" href="tel:+74994900303">+7 (499) 490-03-03</a><small>Справочная больницы</small>
+            <div class="actions"><a href="../../../baza-znaniy/adresa/morgi/botkinskaya/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.780333%2C37.547411&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="56.019916" data-lng="37.835604" data-name="Патологоанатомическое отделение в Пушкино" data-region="mo" data-query="Патологоанатомическое отделение в Пушкино Пушкино, ул. Авиационная, 35, корп. 7 Пушкино Морг Морги патологоанатомическое отделение">
+            <button type="button" class="locate" aria-label="Показать на карте — Патологоанатомическое отделение в Пушкино">02</button>
+            <div><p class="kicker">Морг  ·  Пушкино</p>
+            <h3><a href="../../../baza-znaniy/adresa/morgi/pushkino/">Патологоанатомическое отделение в Пушкино</a></h3>
+            <p>Пушкино, ул. Авиационная, 35, корп. 7</p>
+            <a class="direct" data-action="institution" href="tel:+74959934372">+7 (495) 993-43-72</a><small>Отделение в Пушкино</small>
+            <div class="actions"><a href="../../../baza-znaniy/adresa/morgi/pushkino/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~56.019916%2C37.835604&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+        </div>
+      </div>
+      <p class="caption">Точки показывают ориентировочное расположение. Регион определён по адресу учреждения. Для поездки проверьте нужный корпус или въезд.</p>
+    </div></section>
+    <aside class="block wrap help"><div><p class="kicker">Помощь агентства</p><h2>Центр Достойного Прощания</h2><p>Уже знаете время выдачи? Поможем согласовать подачу машины и дорогу до места прощания.</p>
+    <a href="../../../uslugi/perevozka/" class="under">Перевозка умершего <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+    <div><a class="btn" data-action="agent" href="tel:+74951577629"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h3l2 5-2 2c1 3 3 5 6 6l2-2 5 2v3q0 2-2 2C11 20 4 13 3 5q0-2 2-2Z"/></svg> Позвонить агенту</a><p>+7 (495) 157-76-29  ·  24/7</p></div></aside></main>
+<footer><div class="wrap end"><a href="../../../">Центр Достойного Прощания</a><a href="../../../struktura/">Структура сайта</a><a href="../../../#contacts">Контакты <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></footer>
+</body></html>

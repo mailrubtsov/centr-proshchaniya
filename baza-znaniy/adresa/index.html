@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#101114">
+  <title>Адреса и карта Москвы и Московской области | Центр Достойного Прощания</title>
+  <meta name="description" content="Найти учреждение по городу, названию или адресу. Контакты и маршруты на карте.">
+  <link rel="icon" href="../../assets/mark.svg">
+  <link rel="stylesheet" href="../../base.css?v=3">
+  <link rel="stylesheet" href="../../assets/vendor/leaflet/leaflet.css">
+  <script defer src="../../assets/vendor/leaflet/leaflet.js"></script>
+  <link rel="stylesheet" href="../../assets/inside.css?v=4">
+  <script defer src="../../assets/inside.js?v=4"></script>
+</head>
+<body>
+<a class="skip" href="#content">Перейти к содержанию</a>
+<header><div class="wrap bar">
+  <a class="logo" href="../../"><img width="44" height="46" src="../../assets/mark.svg" alt=""> <span>Центр Достойного<br>Прощания</span></a>
+  <nav aria-label="Основное меню"><a href="../../#first">Если умер близкий</a>
+    <a href="../../uslugi/">Услуги и цены</a>
+    <a href="../../baza-znaniy/">База знаний</a>
+    <a href="../../baza-znaniy/adresa/" aria-current="page">Адреса и карта</a>
+    <a href="../../baza-znaniy/pamyatki/">Памятки</a>
+    <a href="../../#contacts">Контакты</a></nav>
+  <a class="hot" data-action="agent" href="tel:+74951577629">+7 (495) 157-76-29<small>Агент  ·  Круглосуточно</small></a>
+</div></header>
+<main id="content">
+    <div class="wrap atlas-head"><nav class="crumbs" aria-label="Путь по сайту"><a href="../../">Главная</a><a href="../../baza-znaniy/">База знаний</a><span aria-current="page">Адреса и карта</span></nav>
+      <h1>Адреса <em>и карта</em></h1>
+      <p class="sub">Москва и Московская область · Справочник пополняется.</p>
+      <nav class="tabs" aria-label="Вид учреждения">
+        <a href="../../baza-znaniy/adresa/" aria-current="page">Все адреса</a>
+        <a href="../../baza-znaniy/adresa/morgi/" >Морги</a><a href="../../baza-znaniy/adresa/krematorii/" >Крематории</a><a href="../../baza-znaniy/adresa/kladbishcha/" >Кладбища</a><a href="../../baza-znaniy/adresa/hramy/" >Храмы</a>
+      </nav>
+    </div>
+    <section class="paper directory"><div class="wrap">
+      <div class="filters">
+        <label><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M18 10A8 8 0 1 1 2 10a8 8 0 1 1 16 0ZM16 16l6 6"/></svg><input type="search" aria-label="Поиск по названию, городу или адресу" placeholder="Название, город или адрес"></label>
+        <select id="area" aria-label="Регион"><option value="">Весь регион</option><option value="msk">Москва</option><option value="mo">Московская область</option></select>
+        <button id="clear" class="under">Сбросить</button>
+        <button id="fit" type="button" class="under">Вся карта</button>
+        <span id="count" role="status">Найдено · 11</span>
+      </div>
+      <div class="directory-grid">
+        <div class="map-box"><div id="map" aria-label="Интерактивная карта учреждений" role="region"></div>
+    <p id="map-note" hidden>Подложка недоступна. Адрес и маршрут на Яндекс Картах есть в карточке.</p>
+    <noscript>Для интерактивной карты включите JavaScript. Адреса и телефоны доступны без него.</noscript>
+  </div>
+        <div class="results" tabindex="0" role="region" aria-label="Список учреждений">
+          <div class="empty" hidden><h3>Совпадений пока нет</h3><p>Попробуйте другое название или снимите ограничение по региону.</p><a href="../../baza-znaniy/adresa/" class="under">Все адреса <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+          <article data-lat="55.780333" data-lng="37.547411" data-name="Морг Боткинской больницы" data-region="msk" data-query="Морг Боткинской больницы Москва, 2-й Боткинский проезд, 5, корп. 33 Москва Морг Морги патологоанатомическое отделение">
+            <button type="button" class="locate" aria-label="Показать на карте — Морг Боткинской больницы">01</button>
+            <div><p class="kicker">Морг  ·  Москва</p>
+            <h3><a href="../../baza-znaniy/adresa/morgi/botkinskaya/">Морг Боткинской больницы</a></h3>
+            <p>Москва, 2-й Боткинский проезд, 5, корп. 33</p>
+            <a class="direct" data-action="institution" href="tel:+74994900303">+7 (499) 490-03-03</a><small>Справочная больницы</small>
+            <div class="actions"><a href="../../baza-znaniy/adresa/morgi/botkinskaya/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.780333%2C37.547411&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="55.916851" data-lng="37.748175" data-name="Храм Рождества Христова" data-region="mo" data-query="Храм Рождества Христова Мытищи, Новомытищинский проспект, 6 Мытищи Храм Храмы ">
+            <button type="button" class="locate" aria-label="Показать на карте — Храм Рождества Христова">02</button>
+            <div><p class="kicker">Храм  ·  Мытищи</p>
+            <h3><a href="../../baza-znaniy/adresa/hramy/rozhdestva-hristova/">Храм Рождества Христова</a></h3>
+            <p>Мытищи, Новомытищинский проспект, 6</p>
+            <a class="direct" data-action="institution" href="tel:+74955837552">+7 (495) 583-75-52</a><small>Телефон храма</small>
+            <div class="actions"><a href="../../baza-znaniy/adresa/hramy/rozhdestva-hristova/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.916851%2C37.748175&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="55.608246" data-lng="37.454384" data-name="Хованский крематорий" data-region="msk" data-query="Хованский крематорий Москва, ул. Адмирала Корнилова, 21-й км Киевского шоссе Москва Крематорий Крематории ">
+            <button type="button" class="locate" aria-label="Показать на карте — Хованский крематорий">03</button>
+            <div><p class="kicker">Крематорий  ·  Москва</p>
+            <h3><a href="../../baza-znaniy/adresa/krematorii/khovanskiy/">Хованский крематорий</a></h3>
+            <p>Москва, ул. Адмирала Корнилова, 21-й км Киевского шоссе</p>
+            <a class="direct" data-action="institution" href="tel:+74996100000">+7 (499) 610-00-00</a><small>Единая круглосуточная линия ГБУ «Ритуал»</small>
+            <div class="actions"><a href="../../baza-znaniy/adresa/krematorii/khovanskiy/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.608246%2C37.454384&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="55.768309" data-lng="37.548914" data-name="Ваганьковское кладбище" data-region="msk" data-query="Ваганьковское кладбище Москва, ул. Сергея Макеева, вл. 15 Москва Кладбище Кладбища ">
+            <button type="button" class="locate" aria-label="Показать на карте — Ваганьковское кладбище">04</button>
+            <div><p class="kicker">Кладбище  ·  Москва</p>
+            <h3><a href="../../baza-znaniy/adresa/kladbishcha/vagankovskoe/">Ваганьковское кладбище</a></h3>
+            <p>Москва, ул. Сергея Макеева, вл. 15</p>
+            <a class="direct" data-action="institution" href="tel:+74996100000">+7 (499) 610-00-00</a><small>Единая круглосуточная линия ГБУ «Ритуал»</small>
+            <div class="actions"><a href="../../baza-znaniy/adresa/kladbishcha/vagankovskoe/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.768309%2C37.548914&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="56.019916" data-lng="37.835604" data-name="Патологоанатомическое отделение в Пушкино" data-region="mo" data-query="Патологоанатомическое отделение в Пушкино Пушкино, ул. Авиационная, 35, корп. 7 Пушкино Морг Морги патологоанатомическое отделение">
+            <button type="button" class="locate" aria-label="Показать на карте — Патологоанатомическое отделение в Пушкино">05</button>
+            <div><p class="kicker">Морг  ·  Пушкино</p>
+            <h3><a href="../../baza-znaniy/adresa/morgi/pushkino/">Патологоанатомическое отделение в Пушкино</a></h3>
+            <p>Пушкино, ул. Авиационная, 35, корп. 7</p>
+            <a class="direct" data-action="institution" href="tel:+74959934372">+7 (495) 993-43-72</a><small>Отделение в Пушкино</small>
+            <div class="actions"><a href="../../baza-znaniy/adresa/morgi/pushkino/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~56.019916%2C37.835604&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="55.871678" data-lng="37.344741" data-name="Митинский крематорий" data-region="mo" data-query="Митинский крематорий Московская область, пос. Митино, 6-й км Пятницкого шоссе Митино Крематорий Крематории ">
+            <button type="button" class="locate" aria-label="Показать на карте — Митинский крематорий">06</button>
+            <div><p class="kicker">Крематорий  ·  Митино</p>
+            <h3><a href="../../baza-znaniy/adresa/krematorii/mitinskiy/">Митинский крематорий</a></h3>
+            <p>Московская область, пос. Митино, 6-й км Пятницкого шоссе</p>
+            <a class="direct" data-action="institution" href="tel:+74996100000">+7 (499) 610-00-00</a><small>Единая круглосуточная линия ГБУ «Ритуал»</small>
+            <div class="actions"><a href="../../baza-znaniy/adresa/krematorii/mitinskiy/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.871678%2C37.344741&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="55.64828" data-lng="37.747469" data-name="Храм «Утоли моя печали» в Марьине" data-region="msk" data-query="Храм «Утоли моя печали» в Марьине Москва, Марьинский бульвар, 2 Москва Храм Храмы ">
+            <button type="button" class="locate" aria-label="Показать на карте — Храм «Утоли моя печали» в Марьине">07</button>
+            <div><p class="kicker">Храм  ·  Москва</p>
+            <h3><a href="../../baza-znaniy/adresa/hramy/utoli-moya-pechali/">Храм «Утоли моя печали» в Марьине</a></h3>
+            <p>Москва, Марьинский бульвар, 2</p>
+            <a class="direct" data-action="institution" href="tel:+74997848860">+7 (499) 784-88-60</a><small>Контакт по данным епархии</small>
+            <div class="actions"><a href="../../baza-znaniy/adresa/hramy/utoli-moya-pechali/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.64828%2C37.747469&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="55.741762" data-lng="37.893908" data-name="Николо-Архангельский крематорий" data-region="mo" data-query="Николо-Архангельский крематорий Московская область, Балашиха, мкр. Салтыковка, ул. Окольная, вл. 4 Балашиха Крематорий Крематории ">
+            <button type="button" class="locate" aria-label="Показать на карте — Николо-Архангельский крематорий">08</button>
+            <div><p class="kicker">Крематорий  ·  Балашиха</p>
+            <h3><a href="../../baza-znaniy/adresa/krematorii/nikolo-arkhangelskiy/">Николо-Архангельский крематорий</a></h3>
+            <p>Московская область, Балашиха, мкр. Салтыковка, ул. Окольная, вл. 4</p>
+            <a class="direct" data-action="institution" href="tel:+74996100000">+7 (499) 610-00-00</a><small>Единая круглосуточная линия ГБУ «Ритуал»</small>
+            <div class="actions"><a href="../../baza-znaniy/adresa/krematorii/nikolo-arkhangelskiy/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.741762%2C37.893908&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="55.724758" data-lng="37.554268" data-name="Новодевичье кладбище" data-region="msk" data-query="Новодевичье кладбище Москва, Лужнецкий проезд, вл. 2 Москва Кладбище Кладбища ">
+            <button type="button" class="locate" aria-label="Показать на карте — Новодевичье кладбище">09</button>
+            <div><p class="kicker">Кладбище  ·  Москва</p>
+            <h3><a href="../../baza-znaniy/adresa/kladbishcha/novodeviche/">Новодевичье кладбище</a></h3>
+            <p>Москва, Лужнецкий проезд, вл. 2</p>
+            <a class="direct" data-action="institution" href="tel:+74996100000">+7 (499) 610-00-00</a><small>Единая круглосуточная линия ГБУ «Ритуал»</small>
+            <div class="actions"><a href="../../baza-znaniy/adresa/kladbishcha/novodeviche/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.724758%2C37.554268&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="55.4338" data-lng="37.54639" data-name="Троицкий кафедральный собор" data-region="mo" data-query="Троицкий кафедральный собор Подольск, Соборная площадь, 3А Подольск Храм Храмы ">
+            <button type="button" class="locate" aria-label="Показать на карте — Троицкий кафедральный собор">10</button>
+            <div><p class="kicker">Храм  ·  Подольск</p>
+            <h3><a href="../../baza-znaniy/adresa/hramy/troitskiy-sobor-podolsk/">Троицкий кафедральный собор</a></h3>
+            <p>Подольск, Соборная площадь, 3А</p>
+            <a class="direct" data-action="institution" href="tel:+74967637118">+7 (496) 763-71-18</a><small>Телефон собора</small>
+            <div class="actions"><a href="../../baza-znaniy/adresa/hramy/troitskiy-sobor-podolsk/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.4338%2C37.54639&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="55.674348" data-lng="37.274391" data-name="Георгиевский собор" data-region="mo" data-query="Георгиевский собор Одинцово, Можайское шоссе, 57 Одинцово Храм Храмы ">
+            <button type="button" class="locate" aria-label="Показать на карте — Георгиевский собор">11</button>
+            <div><p class="kicker">Храм  ·  Одинцово</p>
+            <h3><a href="../../baza-znaniy/adresa/hramy/georgievskiy-sobor-odintsovo/">Георгиевский собор</a></h3>
+            <p>Одинцово, Можайское шоссе, 57</p>
+            <a class="direct" data-action="institution" href="tel:+74955679075">+7 (495) 567-90-75</a><small>Телефон собора</small>
+            <div class="actions"><a href="../../baza-znaniy/adresa/hramy/georgievskiy-sobor-odintsovo/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.674348%2C37.274391&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+        </div>
+      </div>
+      <p class="caption">Точки показывают ориентировочное расположение. Регион определён по адресу учреждения. Для поездки проверьте нужный корпус или въезд.</p>
+    </div></section>
+    <div class="wrap bottom-note"><a href="../../baza-znaniy/pamyatki/" class="under">Что спросить перед поездкой <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a> <a href="../../uslugi/" class="under">Услуги агентства <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></main>
+<footer><div class="wrap end"><a href="../../">Центр Достойного Прощания</a><a href="../../struktura/">Структура сайта</a><a href="../../#contacts">Контакты <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></footer>
+</body></html>
