@@ -1,57 +1,156 @@
-@media (prefers-reduced-motion: no-preference) {
-  .hero [data-slide] {
-    overflow: clip;
-    transition: opacity 720ms ease-in-out;
+/* Сама страница остаётся доступной без скриптов и анимаций. */
+.intro-mark { display: none; }
+
+.flame-glow {
+  position: absolute;
+  translate: -50% -50%;
+  width: clamp(140px, 17vw, 340px);
+  aspect-ratio: 1;
+  background: radial-gradient(closest-side, #fff5ccab, #ffab4c66 19%, #ff8c271a 55%, transparent);
+  mix-blend-mode: screen;
+  opacity: .44;
+  pointer-events: none;
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  :root { --ease-light: cubic-bezier(.2, .75, .24, 1); }
+
+  /* Из тонкого отблеска у фитиля проявляются свеча и ладони. */
+  .intro-mark {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    display: grid;
+    grid-template: 100% / 100%;
+    place-items: center;
+    font-size: clamp(76px, 7vw, 108px);
+    background: #0c0d0e;
+    overflow: hidden;
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    animation: veil 1.06s ease-in-out;
+  }
+  .intro-mark img, .intro-mark::before, .intro-mark::after { grid-area: 1 / 1; }
+  .intro-mark img {
+    width: 1em;
+    height: 1em;
+    object-fit: contain;
+    animation: kindle 850ms var(--ease-light) both;
+  }
+  .intro-mark::before, .intro-mark::after {
+    content: "";
+    translate: 0 -.35em;
+  }
+  .intro-mark::before {
+    width: 4em;
+    aspect-ratio: 1;
+    background: radial-gradient(closest-side, #ffe2a994, #e79c4833 14%, #e79c480c 55%, transparent);
+    animation: bloom 960ms ease-out both;
+  }
+  .intro-mark::after {
+    width: 2px;
+    height: .33em;
+    background: #fff3d3;
+    border-radius: 100%;
+    box-shadow: 0 0 8px 1px #ffda95;
+    animation: wick 480ms ease-in-out both;
   }
 
-  /* Сохраняем масштаб уходящего кадра до конца перехода. */
-  .hero [data-slide] img {
-    animation: hero-zoom 4.8s ease-out both paused;
+  @keyframes veil {
+    0%, 49% { opacity: 1; visibility: visible; }
+    100% { opacity: 0; visibility: hidden; }
+  }
+  @keyframes wick {
+    0% { opacity: .3; scale: 1 .04; }
+    45% { opacity: 1; scale: 1 1; }
+    100% { opacity: 0; scale: 1 .12; }
+  }
+  @keyframes bloom {
+    0% { opacity: 0; scale: .08; }
+    44% { opacity: 1; scale: 1; }
+    100% { opacity: 0; scale: 2.1; }
+  }
+  @keyframes kindle {
+    0%, 13% { opacity: 0; clip-path: circle(0 at 50% 15%); }
+    55%, 76% { opacity: 1; clip-path: circle(98% at 50% 15%); }
+    100% { opacity: 0; }
   }
 
-  .hero [data-slide].is-active img {
-    animation-play-state: running;
+  .intro-mark ~ .mast .brand { animation: soften .5s ease .58s backwards }
+  [data-intro] { animation: words 740ms var(--ease-light) 590ms backwards; }
+  [data-intro="2"] { animation-delay: 685ms; }
+  [data-intro="3"] { animation-delay: 775ms; }
+  @keyframes words {
+    from { opacity: .01; translate: 0 14px; filter: blur(2px); }
+  }
+  .intro-skipped .intro-mark { display: none; }
+  .intro-skipped [data-intro] { animation: none; }
+
+  .flame-glow { animation: candlelight 4.7s ease-in-out infinite; }
+  .flame-glow::before, .flame-glow::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 2px;
+    height: 2px;
+    border-radius: 50%;
+    --dust: clamp(20px, 2.4vw, 44px);
+    box-shadow:
+      calc(-1.6 * var(--dust)) calc(.55 * var(--dust)) 1px #ffdfa3,
+      var(--dust) calc(-1.2 * var(--dust)) 1px #ffd691c4,
+      calc(2.2 * var(--dust)) calc(1.6 * var(--dust)) 0 #fbd19d9c;
+    animation: specks 8.3s ease-in-out -4s infinite;
+  }
+  .flame-glow::after {
+    rotate: 158deg;
+    animation-duration: 11.6s;
+    animation-delay: -2s;
+  }
+  @keyframes specks {
+    0% { opacity: 0; translate: -5px 16px; }
+    43% { opacity: .8; translate: 6px -9px; }
+    100% { opacity: 0; translate: 0 -43px; }
+  }
+  @keyframes candlelight {
+    0%, 100% { opacity: .44; scale: 1; }
+    15%, 67% { opacity: .59; scale: 1.04 1.09; }
+    23%, 82% { opacity: .39; scale: .95 .97; }
+    29%, 91% { opacity: .53; scale: 1.03; }
+    52% { opacity: .33; scale: .9 .95; }
   }
 
-  @keyframes hero-zoom {
-    from { scale: 1; }
-    to { scale: 1.022; }
+  /* Первый кадр запускается только при входе в экран. */
+  [data-reveal].entering {
+    animation: surface 620ms var(--ease-light) backwards;
+    animation-delay: calc(var(--order, 0) * 70ms);
   }
-
-  .btn, .circle {
-    transition: background-color 220ms, border-color 220ms, color 220ms, scale 160ms;
+  [data-reveal="photo"].entering {
+    animation-name: uncover;
+    animation-duration: 950ms;
   }
-
-  .shortcut svg, .link-arrow svg {
-    transition: translate 260ms ease-out;
+  [data-reveal="line"].entering {
+    transform-origin: left center;
+    animation-name: rule;
+    animation-duration: 980ms;
   }
-
-  .service-card img {
-    transition: scale 600ms ease-out;
+  [data-reveal].entering:focus-within { animation: none; }
+  @keyframes surface { from { opacity: .15; translate: 0 17px; } }
+  @keyframes uncover {
+    from { opacity: .3; clip-path: inset(0 0 22%); }
+    to { opacity: 1; clip-path: inset(0); }
   }
+  @keyframes rule { from { scale: 0 1; } }
 
-  @media (hover: hover) and (pointer: fine) {
-    .btn:hover, .circle:hover { scale: 1.015; }
-    .shortcut:hover svg { translate: 0 -2px; }
-    .link-arrow:hover svg { translate: 3px 0; }
-    .service-card:hover img { scale: 1.035; }
-  }
+  dialog[open] { animation: surface 300ms var(--ease-light); }
+  dialog[open]::backdrop { animation: soften 240ms ease-out; }
+  details[open] > :not(summary) { animation: soften 260ms ease-out; }
+  @keyframes soften { from { opacity: 0; } }
+}
 
-  .btn:active, .circle:active { scale: .98; }
-
-  dialog[open] {
-    animation: dialog-entry 220ms ease-out;
-  }
-
-  dialog[open]::backdrop {
-    animation: backdrop-entry 200ms ease-out;
-  }
-
-  @keyframes dialog-entry {
-    from { opacity: .8; translate: 0 6px; }
-  }
-
-  @keyframes backdrop-entry {
-    from { opacity: 0; }
-  }
+@media (scripting: none) {
+  .intro-mark { display: none; }
+  .intro-mark ~ .mast .brand { animation: soften .5s ease .58s backwards }
+  [data-intro] { animation: none; }
 }
