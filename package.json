@@ -1,0 +1,13 @@
+{
+  "name": "centr-proshchaniya",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "test": "node tools/catalog.mjs --self-test && node tools/build.mjs && node tools/check.mjs && node tools/search-test.mjs && node tools/funnel.mjs --self-test",
+    "audit": "node tools/review.mjs",
+    "release": "npm test && node tools/release.mjs"
+  }
+}

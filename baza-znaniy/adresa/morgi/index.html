@@ -7,32 +7,105 @@
   <meta name="theme-color" content="#101114">
   <title>Морги Москвы и Московской области | Центр Достойного Прощания</title>
   <meta name="description" content="Найти учреждение по городу, названию или адресу. Контакты и маршруты на карте.">
+  <meta property="og:title" content="Морги Москвы и Московской области">
+  <meta property="og:description" content="Найти учреждение по городу, названию или адресу. Контакты и маршруты на карте.">
+  <meta property="og:image" content="https://mailrubtsov.github.io/centr-proshchaniya/assets/candle.webp">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Морги Москвы и Московской области","headline":"Морги Москвы и Московской области","description":"Найти учреждение по городу, названию или адресу. Контакты и маршруты на карте.","inLanguage":"ru","publisher":{"@type":"Organization","name":"Центр Достойного Прощания"}}</script>
   <link rel="icon" href="../../../assets/mark.svg">
-  <link rel="stylesheet" href="../../../base.css?v=3">
+  <link rel="stylesheet" href="../../../base.css?v=6">
   <link rel="stylesheet" href="../../../assets/vendor/leaflet/leaflet.css">
   <script defer src="../../../assets/vendor/leaflet/leaflet.js"></script>
-  <link rel="stylesheet" href="../../../assets/inside.css?v=4">
-  <script defer src="../../../assets/inside.js?v=4"></script>
+  <link rel="stylesheet" href="../../../assets/inside.css?v=6">
+  <link rel="stylesheet" href="../../../header.css?v=6">
+  <link rel="stylesheet" href="../../../assets/shared.css?v=6">
+  <script defer src="../../../city.js?v=6"></script>
+  <script defer src="../../../main.js?v=6"></script>
+  <script defer src="../../../assets/matching.js?v=6"></script>
+  <script defer src="../../../assets/shared.js?v=6"></script>
+  <script defer src="../../../assets/inside.js?v=6"></script>
+
 </head>
-<body>
+<body class="inside" id="top">
 <a class="skip" href="#content">Перейти к содержанию</a>
-<header><div class="wrap bar">
-  <a class="logo" href="../../../"><img width="44" height="46" src="../../../assets/mark.svg" alt=""> <span>Центр Достойного<br>Прощания</span></a>
-  <nav aria-label="Основное меню"><a href="../../../#first">Если умер близкий</a>
-    <a href="../../../uslugi/">Услуги и цены</a>
-    <a href="../../../baza-znaniy/">База знаний</a>
-    <a href="../../../baza-znaniy/adresa/">Адреса и карта</a>
-    <a href="../../../baza-znaniy/pamyatki/">Памятки</a>
-    <a href="../../../#contacts">Контакты</a></nav>
-  <a class="hot" data-action="agent" href="tel:+74951577629">+7 (495) 157-76-29<small>Агент  ·  Круглосуточно</small></a>
-</div></header>
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+  <symbol id="phone" viewBox="0 0 24 24"><path d="M7.5 3H4.4A1.7 1.7 0 0 0 2.7 5c.9 8.4 7.9 15.4 16.3 16.3a1.7 1.7 0 0 0 2-1.7v-3.1a1.6 1.6 0 0 0-1.1-1.5l-3.5-1.2a1.6 1.6 0 0 0-1.7.4l-1.6 1.6a15 15 0 0 1-4.9-4.9l1.6-1.6a1.6 1.6 0 0 0 .4-1.7L9 4.1A1.6 1.6 0 0 0 7.5 3Z"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+  <symbol id="cross" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  <symbol id="duplicate" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M5 16a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2"/></symbol>
+  <symbol id="chevron" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+  <symbol id="print" viewBox="0 0 24 24"><path d="M6 8V3h12v5M6 18H2V8h20v10h-4M6 14h12v7H6zM17 11h1"/></symbol>
+</svg><header class="mast">
+  <div class="wrap mast-top">
+    <div class="place">
+      <button class="city" data-city-open aria-haspopup="dialog" title="Выбрать город" aria-label="Выбрать город, Москва"><svg aria-hidden="true"><use href="#pin"/></svg><span data-city-name>Москва</span><svg aria-hidden="true"><use href="#chevron"/></svg></button>
+      <a class="address" href="https://yandex.ru/maps/org/tsentr_dostoynogo_proshchaniya/50511127882/">Офис в Мытищах <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      <div id="city-prompt" hidden>
+        <span>Ваш город — <b>Москва</b>?</span>
+        <button data-city-yes>Да</button><button data-city-open>Изменить</button>
+        <button data-city-dismiss aria-label="Скрыть вопрос о городе"><svg aria-hidden="true"><use href="#cross"/></svg></button>
+      </div>
+    </div>
+    <a class="brand" href="../../../" aria-label="Центр Достойного Прощания">
+      <img width="50" height="52" src="../../../assets/mark.svg" alt=""><span>Центр Достойного<br>Прощания</span>
+    </a>
+    <div class="hotline">
+      <a class="contact" href="tel:+74951577629">
+        <span>+7 (495) 157-76-29</span><small>Агентство · 24/7</small>
+      </a>
+      <button class="copy-tel" aria-label="Скопировать телефон агентства" title="Скопировать номер"><svg aria-hidden="true"><use href="#duplicate"/></svg></button>
+      <span class="copy-feedback" role="status"></span>
+    </div>
+    <button class="menu" aria-controls="navigation" aria-expanded="false" aria-label="Меню">
+      <span class="bars" aria-hidden="true"></span><span>Меню</span>
+    </button>
+  </div>
+  <nav class="wrap" id="navigation" aria-label="Основное меню">
+ <a href="../../../pervye-shagi/" class="nav-start">Если умер близкий <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+ <div class="nav-group">
+  <button class="nav-trigger" aria-expanded="false" aria-controls="nav-services">Услуги<svg aria-hidden="true"><use href="#chevron"/></svg></button>
+  <div class="mega" id="nav-services" hidden>
+    <div><p class="kicker">Организация</p><a href="../../../uslugi/pohorony/">Похороны</a><a href="../../../uslugi/kremaciya/">Кремация</a><a href="../../../uslugi/perevozka/">Перевозка</a><a href="../../../uslugi/agent/">Выезд агента</a></div><div><p class="kicker">Стоимость</p><a href="../../../ceny/">Как узнать цену</a><a href="../../../smeta/">Составить смету</a><a href="../../../uslugi/dokumenty/">Помощь с документами</a><a href="../../../uslugi/">Все услуги</a></div>
+    <a class="mega-photo" href="../../../uslugi/"><img width="380" height="158" src="../../../assets/service-0.webp" loading="lazy" alt=""><span>Услуги <svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
+  </div></div>
+<div class="nav-group">
+  <button class="nav-trigger" aria-expanded="false" aria-controls="nav-goods">Товары<svg aria-hidden="true"><use href="#chevron"/></svg></button>
+  <div class="mega" id="nav-goods" hidden>
+    <div><p class="kicker">Принадлежности</p><a href="../../../katalog/groby/">Гробы</a><a href="../../../katalog/kresty/">Кресты</a><a href="../../../katalog/urny/">Урны</a><a href="../../../katalog/prinadlezhnosti/">Текстиль и одежда</a></div><div><p class="kicker">Оформление</p><a href="../../../katalog/venki/">Венки</a><a href="../../../katalog/korziny/">Корзины с цветами</a><a href="../../../katalog/">Все категории</a></div>
+    <a class="mega-photo" href="../../../katalog/"><img width="380" height="158" src="../../../assets/goods-4.webp" loading="lazy" alt=""><span>Товары <svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
+  </div></div>
+<div class="nav-group">
+  <button class="nav-trigger" aria-expanded="false" aria-controls="nav-map">Адреса и карта<svg aria-hidden="true"><use href="#chevron"/></svg></button>
+  <div class="mega" id="nav-map" hidden>
+    <div><p class="kicker">Где найти</p><a href="../../../baza-znaniy/adresa/morgi/">Морги</a><a href="../../../baza-znaniy/adresa/krematorii/">Крематории</a><a href="../../../baza-znaniy/adresa/kladbishcha/">Кладбища</a><a href="../../../baza-znaniy/adresa/hramy/">Храмы</a></div><div><p class="kicker">Перед поездкой</p><a href="../../../baza-znaniy/adresa/zaly/">Залы прощания</a><a href="../../../baza-znaniy/adresa/kolumbarii/">Колумбарии</a><a href="../../../baza-znaniy/adresa/">Все адреса на карте</a><a href="../../../baza-znaniy/pamyatki/v-morg/">Что взять в морг</a></div>
+    <a class="mega-photo" href="../../../baza-znaniy/adresa/"><img width="380" height="158" src="../../../assets/hall.webp" loading="lazy" alt=""><span>Адреса и карта <svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
+  </div></div>
+<div class="nav-group">
+  <button class="nav-trigger" aria-expanded="false" aria-controls="nav-help">База знаний<svg aria-hidden="true"><use href="#chevron"/></svg></button>
+  <div class="mega" id="nav-help" hidden>
+    <div><p class="kicker">С чего начать</p><a href="../../../pervye-shagi/">Первые действия</a><a href="../../../baza-znaniy/pamyatki/registraciya/">Регистрация смерти</a><a href="../../../baza-znaniy/pamyatki/posobie/">Пособие</a><a href="../../../baza-znaniy/pamyatki/zashchita/">Как избежать навязывания</a></div><div><p class="kicker">Планирование</p><a href="../../../baza-znaniy/pamyatki/vybor/">Похороны или кремация</a><a href="../../../baza-znaniy/pamyatki/tradicii/">Традиции</a><a href="../../../baza-znaniy/pamyatki/">Все памятки</a><a href="../../../baza-znaniy/">База знаний</a></div>
+    <a class="mega-photo" href="../../../baza-znaniy/"><img width="380" height="158" src="../../../assets/memory.webp" loading="lazy" alt=""><span>База знаний <svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
+  </div></div>
+<div class="nav-group">
+  <button class="nav-trigger" aria-expanded="false" aria-controls="nav-about">Агентство<svg aria-hidden="true"><use href="#chevron"/></svg></button>
+  <div class="mega" id="nav-about" hidden>
+    <div><p class="kicker">Наш центр</p><a href="../../../o-centre/">О нас</a><a href="../../../geografiya/">Где мы работаем</a><a href="../../../#memory">Пожелания семьи</a></div><div><p class="kicker">Контакты</p><a href="../../../kontakty/">Офис в Мытищах</a><a href="../../../kontakty/ispravlenie/">Сообщить об ошибке</a><a href="../../../kontakty/">Контакты агентства</a></div>
+    <a class="mega-photo" href="../../../o-centre/"><img width="380" height="158" src="../../../assets/agency.webp" loading="lazy" alt=""><span>Агентство <svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
+  </div></div>
+  <a href="../../../kontakty/">Контакты</a>
+  <a class="site-search" href="../../../poisk/" aria-label="Поиск по сайту"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Поиск</span></a>
+  <div class="mobile-links"><a href="tel:+74951577629">Позвонить агенту</a><button class="copy-tel">Скопировать номер</button><span class="copy-feedback" role="status"></span></div>
+ </nav><noscript><a class="fallback-nav" href="../../../karta-sayta/">Все разделы сайта</a></noscript>
+</header>
 <main id="content">
     <div class="wrap atlas-head"><nav class="crumbs" aria-label="Путь по сайту"><a href="../../../">Главная</a><a href="../../../baza-znaniy/">База знаний</a><a href="../../../baza-znaniy/adresa/">Адреса и карта</a><span aria-current="page">Морги</span></nav>
       <h1>Морги <em>на карте</em></h1>
       <p class="sub">Москва и Московская область · Справочник пополняется.</p>
       <nav class="tabs" aria-label="Вид учреждения">
         <a href="../../../baza-znaniy/adresa/" >Все адреса</a>
-        <a href="../../../baza-znaniy/adresa/morgi/" aria-current="page">Морги</a><a href="../../../baza-znaniy/adresa/krematorii/" >Крематории</a><a href="../../../baza-znaniy/adresa/kladbishcha/" >Кладбища</a><a href="../../../baza-znaniy/adresa/hramy/" >Храмы</a>
+        <a href="../../../baza-znaniy/adresa/morgi/" aria-current="page">Морги</a><a href="../../../baza-znaniy/adresa/krematorii/" >Крематории</a><a href="../../../baza-znaniy/adresa/kladbishcha/" >Кладбища</a><a href="../../../baza-znaniy/adresa/hramy/" >Храмы</a><a href="../../../baza-znaniy/adresa/zaly/" >Залы прощания</a><a href="../../../baza-znaniy/adresa/kolumbarii/" >Колумбарии</a>
       </nav>
     </div>
     <section class="paper directory"><div class="wrap">
@@ -41,16 +114,16 @@
         <select id="area" aria-label="Регион"><option value="">Весь регион</option><option value="msk">Москва</option><option value="mo">Московская область</option></select>
         <button id="clear" class="under">Сбросить</button>
         <button id="fit" type="button" class="under">Вся карта</button>
-        <span id="count" role="status">Найдено · 2</span>
+        <span id="count" role="status">Найдено · 39</span>
       </div>
-      <div class="directory-grid">
+      <p class="area-note" role="status" hidden></p><button class="under map-toggle" aria-expanded="false" aria-controls="map" hidden>Показать карту</button><div class="directory-grid">
         <div class="map-box"><div id="map" aria-label="Интерактивная карта учреждений" role="region"></div>
     <p id="map-note" hidden>Подложка недоступна. Адрес и маршрут на Яндекс Картах есть в карточке.</p>
     <noscript>Для интерактивной карты включите JavaScript. Адреса и телефоны доступны без него.</noscript>
   </div>
         <div class="results" tabindex="0" role="region" aria-label="Список учреждений">
-          <div class="empty" hidden><h3>Совпадений пока нет</h3><p>Попробуйте другое название или снимите ограничение по региону.</p><a href="../../../baza-znaniy/adresa/" class="under">Все адреса <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
-          <article data-lat="55.780333" data-lng="37.547411" data-name="Морг Боткинской больницы" data-region="msk" data-query="Морг Боткинской больницы Москва, 2-й Боткинский проезд, 5, корп. 33 Москва Морг Морги патологоанатомическое отделение">
+          <div class="empty" hidden><h3>Совпадений пока нет</h3><p>Попробуйте другое название или снимите ограничение по региону.</p><a href="../../../baza-znaniy/adresa/?area=all" class="under">Все адреса <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+          <article data-lat="55.780333" data-lng="37.547411" data-name="Морг Боткинской больницы" data-city="Москва" data-region="msk" data-query="Морг Боткинской больницы Москва, 2-й Боткинский проезд, 5, корп. 33 Москва Москва botkinskaya  Морг Морги морг">
             <button type="button" class="locate" aria-label="Показать на карте — Морг Боткинской больницы">01</button>
             <div><p class="kicker">Морг  ·  Москва</p>
             <h3><a href="../../../baza-znaniy/adresa/morgi/botkinskaya/">Морг Боткинской больницы</a></h3>
@@ -58,13 +131,309 @@
             <a class="direct" data-action="institution" href="tel:+74994900303">+7 (499) 490-03-03</a><small>Справочная больницы</small>
             <div class="actions"><a href="../../../baza-znaniy/adresa/morgi/botkinskaya/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.780333%2C37.547411&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
             </div></article>
-          <article data-lat="56.019916" data-lng="37.835604" data-name="Патологоанатомическое отделение в Пушкино" data-region="mo" data-query="Патологоанатомическое отделение в Пушкино Пушкино, ул. Авиационная, 35, корп. 7 Пушкино Морг Морги патологоанатомическое отделение">
+          <article data-lat="56.019916" data-lng="37.835604" data-name="Патологоанатомическое отделение в Пушкино" data-city="Пушкино" data-region="mo" data-query="Патологоанатомическое отделение в Пушкино Пушкино, ул. Авиационная, 35, корп. 7 Пушкино Московская область pushkino  Морг Морги морг">
             <button type="button" class="locate" aria-label="Показать на карте — Патологоанатомическое отделение в Пушкино">02</button>
             <div><p class="kicker">Морг  ·  Пушкино</p>
             <h3><a href="../../../baza-znaniy/adresa/morgi/pushkino/">Патологоанатомическое отделение в Пушкино</a></h3>
             <p>Пушкино, ул. Авиационная, 35, корп. 7</p>
             <a class="direct" data-action="institution" href="tel:+74959934372">+7 (495) 993-43-72</a><small>Отделение в Пушкино</small>
             <div class="actions"><a href="../../../baza-znaniy/adresa/morgi/pushkino/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~56.019916%2C37.835604&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="55.977224" data-lng="37.904773" data-name="Патологоанатомическое отделение в Ивантеевке" data-city="Ивантеевка" data-region="mo" data-query="Патологоанатомическое отделение в Ивантеевке Ивантеевка, ул. Первомайская, стационар № 2, лабораторный корпус Ивантеевка Московская область ivanteevka  Морг Морги морг">
+            <button type="button" class="locate" aria-label="Показать на карте — Патологоанатомическое отделение в Ивантеевке">03</button>
+            <div><p class="kicker">Морг  ·  Ивантеевка</p>
+            <h3><a href="../../../baza-znaniy/adresa/morgi/ivanteevka/">Патологоанатомическое отделение в Ивантеевке</a></h3>
+            <p>Ивантеевка, ул. Первомайская, стационар № 2, лабораторный корпус</p>
+            <a class="direct" data-action="institution" href="tel:+74965360690">+7 (496) 536-06-90</a><small>Отделение в Ивантеевке</small>
+            <div class="actions"><a href="../../../baza-znaniy/adresa/morgi/ivanteevka/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.977224%2C37.904773&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="55.774117" data-lng="37.637695" data-name="Морг НИИ скорой помощи им. Н. В. Склифосовского" data-city="Москва" data-region="msk" data-query="Морг НИИ скорой помощи им. Н. В. Склифосовского Москва, 1-й Коптельский пер., 5, корпус 16 Москва Москва sklifosovskogo  Морг Морги морг">
+            <button type="button" class="locate" aria-label="Показать на карте — Морг НИИ скорой помощи им. Н. В. Склифосовского">04</button>
+            <div><p class="kicker">Морг  ·  Москва</p>
+            <h3><a href="../../../baza-znaniy/adresa/morgi/sklifosovskogo/">Морг НИИ скорой помощи им. Н. В. Склифосовского</a></h3>
+            <p>Москва, 1-й Коптельский пер., 5, корпус 16</p>
+            <a class="direct" data-action="institution" href="tel:+74952801561">+7 (495) 280-15-61</a><small>Контакт-центр института</small>
+            <div class="actions"><a href="../../../baza-znaniy/adresa/morgi/sklifosovskogo/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.774117%2C37.637695&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="55.811285" data-lng="37.554322" data-name="Патологоанатомическое отделение ГКБ им. В. В. Вересаева" data-city="Москва" data-region="msk" data-query="Патологоанатомическое отделение ГКБ им. В. В. Вересаева Москва, ул. Вучетича, 21, корпус 12 Москва Москва veresaeva  Морг Морги морг">
+            <button type="button" class="locate" aria-label="Показать на карте — Патологоанатомическое отделение ГКБ им. В. В. Вересаева">05</button>
+            <div><p class="kicker">Морг  ·  Москва</p>
+            <h3><a href="../../../baza-znaniy/adresa/morgi/veresaeva/">Патологоанатомическое отделение ГКБ им. В. В. Вересаева</a></h3>
+            <p>Москва, ул. Вучетича, 21, корпус 12</p>
+            <a class="direct" data-action="institution" href="tel:+74994505581">+7 (499) 450-55-81</a><small>Контакт-центр больницы</small>
+            <div class="actions"><a href="../../../baza-znaniy/adresa/morgi/veresaeva/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.811285%2C37.554322&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="55.7919536" data-lng="37.9277651" data-name="Балашихинское судебно-медицинское отделение" data-city="Балашиха" data-region="mo" data-query="Балашихинское судебно-медицинское отделение Балашиха, ш. Энтузиастов, д. 22 Балашиха Московская область sme-25  Морг Морги судебно-медицинское отделение смэ">
+            <button type="button" class="locate" aria-label="Показать на карте — Балашихинское судебно-медицинское отделение">06</button>
+            <div><p class="kicker">Морг  ·  Балашиха</p>
+            <h3><a href="../../../baza-znaniy/adresa/morgi/sme-25/">Балашихинское судебно-медицинское отделение</a></h3>
+            <p>Балашиха, ш. Энтузиастов, д. 22</p>
+            <a class="direct" data-action="institution" href="tel:+74996730235">+7 (499) 673-02-35</a><small>Отделение Бюро СМЭ Московской области</small>
+            <div class="actions"><a href="../../../baza-znaniy/adresa/morgi/sme-25/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.7919536%2C37.9277651&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="55.5539041" data-lng="37.7295422" data-name="Видновское судебно-медицинское отделение" data-city="Видное" data-region="mo" data-query="Видновское судебно-медицинское отделение Видное, ул. Заводская, д. 15 Видное Московская область sme-29  Морг Морги судебно-медицинское отделение смэ">
+            <button type="button" class="locate" aria-label="Показать на карте — Видновское судебно-медицинское отделение">07</button>
+            <div><p class="kicker">Морг  ·  Видное</p>
+            <h3><a href="../../../baza-znaniy/adresa/morgi/sme-29/">Видновское судебно-медицинское отделение</a></h3>
+            <p>Видное, ул. Заводская, д. 15</p>
+            <a class="direct" data-action="institution" href="tel:+74996734181">+7 (499) 673-41-81</a><small>Отделение Бюро СМЭ Московской области</small>
+            <div class="actions"><a href="../../../baza-znaniy/adresa/morgi/sme-29/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.5539041%2C37.7295422&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="56.0292036" data-lng="35.9428471" data-name="Волоколамское судебно-медицинское отделение" data-city="Волоколамск" data-region="mo" data-query="Волоколамское судебно-медицинское отделение Волоколамск, Рижское шоссе, д. 41 Волоколамск Московская область sme-31  Морг Морги судебно-медицинское отделение смэ">
+            <button type="button" class="locate" aria-label="Показать на карте — Волоколамское судебно-медицинское отделение">08</button>
+            <div><p class="kicker">Морг  ·  Волоколамск</p>
+            <h3><a href="../../../baza-znaniy/adresa/morgi/sme-31/">Волоколамское судебно-медицинское отделение</a></h3>
+            <p>Волоколамск, Рижское шоссе, д. 41</p>
+            <a class="direct" data-action="institution" href="tel:+74963626722">+7 (496) 362-67-22</a><small>Отделение Бюро СМЭ Московской области</small>
+            <div class="actions"><a href="../../../baza-znaniy/adresa/morgi/sme-31/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~56.0292036%2C35.9428471&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="56.3448636" data-lng="37.5330808" data-name="Дмитровское судебно-медицинское отделение" data-city="Дмитров" data-region="mo" data-query="Дмитровское судебно-медицинское отделение Дмитров, ул. Больничная, д. 7 Дмитров Московская область sme-32  Морг Морги судебно-медицинское отделение смэ">
+            <button type="button" class="locate" aria-label="Показать на карте — Дмитровское судебно-медицинское отделение">09</button>
+            <div><p class="kicker">Морг  ·  Дмитров</p>
+            <h3><a href="../../../baza-znaniy/adresa/morgi/sme-32/">Дмитровское судебно-медицинское отделение</a></h3>
+            <p>Дмитров, ул. Больничная, д. 7</p>
+            <a class="direct" data-action="institution" href="tel:+74959939945">+7 (495) 993-99-45</a><small>Отделение Бюро СМЭ Московской области</small>
+            <div class="actions"><a href="../../../baza-znaniy/adresa/morgi/sme-32/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~56.3448636%2C37.5330808&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="55.4133981" data-lng="37.8430791" data-name="Домодедовское судебно-медицинское отделение" data-city="Домодедово" data-region="mo" data-query="Домодедовское судебно-медицинское отделение Домодедово, ул. Ильюшина, д. 13–19 Домодедово Московская область sme-33  Морг Морги судебно-медицинское отделение смэ">
+            <button type="button" class="locate" aria-label="Показать на карте — Домодедовское судебно-медицинское отделение">10</button>
+            <div><p class="kicker">Морг  ·  Домодедово</p>
+            <h3><a href="../../../baza-znaniy/adresa/morgi/sme-33/">Домодедовское судебно-медицинское отделение</a></h3>
+            <p>Домодедово, ул. Ильюшина, д. 13–19</p>
+            <a class="direct" data-action="institution" href="tel:+74951980374">+7 (495) 198-03-74</a><small>Отделение Бюро СМЭ Московской области</small>
+            <div class="actions"><a href="../../../baza-znaniy/adresa/morgi/sme-33/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.4133981%2C37.8430791&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="55.3715988" data-lng="39.0163171" data-name="Егорьевское судебно-медицинское отделение" data-city="Егорьевск" data-region="mo" data-query="Егорьевское судебно-медицинское отделение Егорьевск, ул. Жукова Гора, д. 19 Егорьевск Московская область sme-34  Морг Морги судебно-медицинское отделение смэ">
+            <button type="button" class="locate" aria-label="Показать на карте — Егорьевское судебно-медицинское отделение">11</button>
+            <div><p class="kicker">Морг  ·  Егорьевск</p>
+            <h3><a href="../../../baza-znaniy/adresa/morgi/sme-34/">Егорьевское судебно-медицинское отделение</a></h3>
+            <p>Егорьевск, ул. Жукова Гора, д. 19</p>
+            <a class="direct" data-action="institution" href="tel:+74951980367">+7 (495) 198-03-67</a><small>Судебно-медицинское отделение, доб. 517</small>
+            <div class="actions"><a href="../../../baza-znaniy/adresa/morgi/sme-34/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.3715988%2C39.0163171&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="55.5973114" data-lng="38.1286333" data-name="Жуковское судебно-медицинское отделение" data-city="Жуковский" data-region="mo" data-query="Жуковское судебно-медицинское отделение Жуковский, ул. Фрунзе, д. 1, корп. 5 Жуковский Московская область sme-36  Морг Морги судебно-медицинское отделение смэ">
+            <button type="button" class="locate" aria-label="Показать на карте — Жуковское судебно-медицинское отделение">12</button>
+            <div><p class="kicker">Морг  ·  Жуковский</p>
+            <h3><a href="../../../baza-znaniy/adresa/morgi/sme-36/">Жуковское судебно-медицинское отделение</a></h3>
+            <p>Жуковский, ул. Фрунзе, д. 1, корп. 5</p>
+            <a class="direct" data-action="institution" href="tel:+74955568312">+7 (495) 556-83-12</a><small>Отделение Бюро СМЭ Московской области</small>
+            <div class="actions"><a href="../../../baza-znaniy/adresa/morgi/sme-36/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.5973114%2C38.1286333&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="55.9314786" data-lng="36.8663147" data-name="Истринское судебно-медицинское отделение" data-city="Истра" data-region="mo" data-query="Истринское судебно-медицинское отделение Истра, ул. Урицкого, д. 83 Истра Московская область sme-38  Морг Морги судебно-медицинское отделение смэ">
+            <button type="button" class="locate" aria-label="Показать на карте — Истринское судебно-медицинское отделение">13</button>
+            <div><p class="kicker">Морг  ·  Истра</p>
+            <h3><a href="../../../baza-znaniy/adresa/morgi/sme-38/">Истринское судебно-медицинское отделение</a></h3>
+            <p>Истра, ул. Урицкого, д. 83</p>
+            <a class="direct" data-action="institution" href="tel:+74996730218">+7 (499) 673-02-18</a><small>Отделение Бюро СМЭ Московской области</small>
+            <div class="actions"><a href="../../../baza-znaniy/adresa/morgi/sme-38/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.9314786%2C36.8663147&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="54.8450606" data-lng="38.186564" data-name="Каширское судебно-медицинское отделение" data-city="Кашира" data-region="mo" data-query="Каширское судебно-медицинское отделение Кашира, ул. 1-я Дзержинская, д. 48, корп. 3 Кашира Московская область sme-39  Морг Морги судебно-медицинское отделение смэ">
+            <button type="button" class="locate" aria-label="Показать на карте — Каширское судебно-медицинское отделение">14</button>
+            <div><p class="kicker">Морг  ·  Кашира</p>
+            <h3><a href="../../../baza-znaniy/adresa/morgi/sme-39/">Каширское судебно-медицинское отделение</a></h3>
+            <p>Кашира, ул. 1-я Дзержинская, д. 48, корп. 3</p>
+            <a class="direct" data-action="institution" href="tel:+74966967542">+7 (496) 696-75-42</a><small>Отделение Бюро СМЭ Московской области</small>
+            <div class="actions"><a href="../../../baza-znaniy/adresa/morgi/sme-39/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~54.8450606%2C38.186564&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="56.3178387" data-lng="36.7516526" data-name="Клинское судебно-медицинское отделение" data-city="Клин" data-region="mo" data-query="Клинское судебно-медицинское отделение Клин, ул. Победы, вл. 2, корп. 10 Клин Московская область sme-41  Морг Морги судебно-медицинское отделение смэ">
+            <button type="button" class="locate" aria-label="Показать на карте — Клинское судебно-медицинское отделение">15</button>
+            <div><p class="kicker">Морг  ·  Клин</p>
+            <h3><a href="../../../baza-znaniy/adresa/morgi/sme-41/">Клинское судебно-медицинское отделение</a></h3>
+            <p>Клин, ул. Победы, вл. 2, корп. 10</p>
+            <a class="direct" data-action="institution" href="tel:+74964066033">+7 (496) 406-60-33</a><small>Отделение Бюро СМЭ Московской области</small>
+            <div class="actions"><a href="../../../baza-znaniy/adresa/morgi/sme-41/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~56.3178387%2C36.7516526&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="55.0910685" data-lng="38.7754293" data-name="Коломенское судебно-медицинское отделение" data-city="Коломна" data-region="mo" data-query="Коломенское судебно-медицинское отделение Коломна, ул. Октябрьской Революции, д. 318, корп. 6 Коломна Московская область sme-42  Морг Морги судебно-медицинское отделение смэ">
+            <button type="button" class="locate" aria-label="Показать на карте — Коломенское судебно-медицинское отделение">16</button>
+            <div><p class="kicker">Морг  ·  Коломна</p>
+            <h3><a href="../../../baza-znaniy/adresa/morgi/sme-42/">Коломенское судебно-медицинское отделение</a></h3>
+            <p>Коломна, ул. Октябрьской Революции, д. 318, корп. 6</p>
+            <a class="direct" data-action="institution" href="tel:+74966127877">+7 (496) 612-78-77</a><small>Отделение Бюро СМЭ Московской области</small>
+            <div class="actions"><a href="../../../baza-znaniy/adresa/morgi/sme-42/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.0910685%2C38.7754293&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="55.919458" data-lng="37.8278609" data-name="Королёвское судебно-медицинское отделение" data-city="Королёв" data-region="mo" data-query="Королёвское судебно-медицинское отделение Королёв, ул. Циолковского, д. 24 Королёв Московская область sme-43  Морг Морги судебно-медицинское отделение смэ">
+            <button type="button" class="locate" aria-label="Показать на карте — Королёвское судебно-медицинское отделение">17</button>
+            <div><p class="kicker">Морг  ·  Королёв</p>
+            <h3><a href="../../../baza-znaniy/adresa/morgi/sme-43/">Королёвское судебно-медицинское отделение</a></h3>
+            <p>Королёв, ул. Циолковского, д. 24</p>
+            <a class="direct" data-action="institution" href="tel:+74951980372">+7 (495) 198-03-72</a><small>Отделение Бюро СМЭ Московской области</small>
+            <div class="actions"><a href="../../../baza-znaniy/adresa/morgi/sme-43/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.919458%2C37.8278609&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="55.945166" data-lng="37.3065484" data-name="Красногорское судебно-медицинское отделение" data-city="Химки" data-region="mo" data-query="Красногорское судебно-медицинское отделение Химки, мкр. Сходня, Юбилейный пр-д, стр. 16А Химки Московская область sme-45  Морг Морги судебно-медицинское отделение смэ">
+            <button type="button" class="locate" aria-label="Показать на карте — Красногорское судебно-медицинское отделение">18</button>
+            <div><p class="kicker">Морг  ·  Химки</p>
+            <h3><a href="../../../baza-znaniy/adresa/morgi/sme-45/">Красногорское судебно-медицинское отделение</a></h3>
+            <p>Химки, мкр. Сходня, Юбилейный пр-д, стр. 16А</p>
+            <a class="direct" data-action="institution" href="tel:+74955741589">+7 (495) 574-15-89</a><small>Отделение Бюро СМЭ Московской области</small>
+            <div class="actions"><a href="../../../baza-znaniy/adresa/morgi/sme-45/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.945166%2C37.3065484&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="56.0136292" data-lng="37.4609211" data-name="Лобненское судебно-медицинское отделение" data-city="Лобня" data-region="mo" data-query="Лобненское судебно-медицинское отделение Лобня, ул. Заречная, д. 5 Лобня Московская область sme-46  Морг Морги судебно-медицинское отделение смэ">
+            <button type="button" class="locate" aria-label="Показать на карте — Лобненское судебно-медицинское отделение">19</button>
+            <div><p class="kicker">Морг  ·  Лобня</p>
+            <h3><a href="../../../baza-znaniy/adresa/morgi/sme-46/">Лобненское судебно-медицинское отделение</a></h3>
+            <p>Лобня, ул. Заречная, д. 5</p>
+            <a class="direct" data-action="institution" href="tel:+74951980384">+7 (495) 198-03-84</a><small>Отделение Бюро СМЭ Московской области</small>
+            <div class="actions"><a href="../../../baza-znaniy/adresa/morgi/sme-46/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~56.0136292%2C37.4609211&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="55.8736662" data-lng="38.1965367" data-name="Лосино-Петровское судебно-медицинское отделение" data-city="Лосино-Петровский" data-region="mo" data-query="Лосино-Петровское судебно-медицинское отделение Лосино-Петровский, ул. Ленина, д. 10 Лосино-Петровский Московская область sme-47  Морг Морги судебно-медицинское отделение смэ">
+            <button type="button" class="locate" aria-label="Показать на карте — Лосино-Петровское судебно-медицинское отделение">20</button>
+            <div><p class="kicker">Морг  ·  Лосино-Петровский</p>
+            <h3><a href="../../../baza-znaniy/adresa/morgi/sme-47/">Лосино-Петровское судебно-медицинское отделение</a></h3>
+            <p>Лосино-Петровский, ул. Ленина, д. 10</p>
+            <a class="direct" data-action="institution" href="tel:+74965676453">+7 (496) 567-64-53</a><small>Отделение Бюро СМЭ Московской области</small>
+            <div class="actions"><a href="../../../baza-znaniy/adresa/morgi/sme-47/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.8736662%2C38.1965367&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="54.948417" data-lng="39.0337203" data-name="Луховицкое судебно-медицинское отделение" data-city="Луховицы" data-region="mo" data-query="Луховицкое судебно-медицинское отделение Луховицы, ул. Мира, д. 39/5, корп. 11 Луховицы Московская область sme-48  Морг Морги судебно-медицинское отделение смэ">
+            <button type="button" class="locate" aria-label="Показать на карте — Луховицкое судебно-медицинское отделение">21</button>
+            <div><p class="kicker">Морг  ·  Луховицы</p>
+            <h3><a href="../../../baza-znaniy/adresa/morgi/sme-48/">Луховицкое судебно-медицинское отделение</a></h3>
+            <p>Луховицы, ул. Мира, д. 39/5, корп. 11</p>
+            <a class="direct" data-action="institution" href="tel:+74966332359">+7 (496) 633-23-59</a><small>Отделение Бюро СМЭ Московской области</small>
+            <div class="actions"><a href="../../../baza-znaniy/adresa/morgi/sme-48/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~54.948417%2C39.0337203&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="55.6658685" data-lng="37.9035482" data-name="Люберецкое судебно-медицинское отделение" data-city="Люберцы" data-region="mo" data-query="Люберецкое судебно-медицинское отделение Люберцы, Октябрьский пр-т, д. 338 Люберцы Московская область sme-49  Морг Морги судебно-медицинское отделение смэ">
+            <button type="button" class="locate" aria-label="Показать на карте — Люберецкое судебно-медицинское отделение">22</button>
+            <div><p class="kicker">Морг  ·  Люберцы</p>
+            <h3><a href="../../../baza-znaniy/adresa/morgi/sme-49/">Люберецкое судебно-медицинское отделение</a></h3>
+            <p>Люберцы, Октябрьский пр-т, д. 338</p>
+            <a class="direct" data-action="institution" href="tel:+74951980354">+7 (495) 198-03-54</a><small>Отделение Бюро СМЭ Московской области</small>
+            <div class="actions"><a href="../../../baza-znaniy/adresa/morgi/sme-49/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.6658685%2C37.9035482&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="55.502304" data-lng="36.0251864" data-name="Можайское судебно-медицинское отделение" data-city="Можайск" data-region="mo" data-query="Можайское судебно-медицинское отделение Можайск, ул. Амбулаторная, д. 3, стр. 7 Можайск Московская область sme-51  Морг Морги судебно-медицинское отделение смэ">
+            <button type="button" class="locate" aria-label="Показать на карте — Можайское судебно-медицинское отделение">23</button>
+            <div><p class="kicker">Морг  ·  Можайск</p>
+            <h3><a href="../../../baza-znaniy/adresa/morgi/sme-51/">Можайское судебно-медицинское отделение</a></h3>
+            <p>Можайск, ул. Амбулаторная, д. 3, стр. 7</p>
+            <a class="direct" data-action="institution" href="tel:+74963821679">+7 (496) 382-16-79</a><small>Отделение Бюро СМЭ Московской области</small>
+            <div class="actions"><a href="../../../baza-znaniy/adresa/morgi/sme-51/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.502304%2C36.0251864&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="55.39011" data-lng="36.7181352" data-name="Наро-Фоминское судебно-медицинское отделение" data-city="Наро-Фоминск" data-region="mo" data-query="Наро-Фоминское судебно-медицинское отделение Наро-Фоминск, ул. Калинина, д. 13А Наро-Фоминск Московская область sme-52  Морг Морги судебно-медицинское отделение смэ">
+            <button type="button" class="locate" aria-label="Показать на карте — Наро-Фоминское судебно-медицинское отделение">24</button>
+            <div><p class="kicker">Морг  ·  Наро-Фоминск</p>
+            <h3><a href="../../../baza-znaniy/adresa/morgi/sme-52/">Наро-Фоминское судебно-медицинское отделение</a></h3>
+            <p>Наро-Фоминск, ул. Калинина, д. 13А</p>
+            <a class="direct" data-action="institution" href="tel:+74963437282">+7 (496) 343-72-82</a><small>Отделение Бюро СМЭ Московской области</small>
+            <div class="actions"><a href="../../../baza-znaniy/adresa/morgi/sme-52/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.39011%2C36.7181352&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="55.6845096" data-lng="37.2673589" data-name="Одинцовское судебно-медицинское отделение" data-city="Одинцово" data-region="mo" data-query="Одинцовское судебно-медицинское отделение Одинцово, ул. Маршала Бирюзова, д. 9 Одинцово Московская область sme-53  Морг Морги судебно-медицинское отделение смэ">
+            <button type="button" class="locate" aria-label="Показать на карте — Одинцовское судебно-медицинское отделение">25</button>
+            <div><p class="kicker">Морг  ·  Одинцово</p>
+            <h3><a href="../../../baza-znaniy/adresa/morgi/sme-53/">Одинцовское судебно-медицинское отделение</a></h3>
+            <p>Одинцово, ул. Маршала Бирюзова, д. 9</p>
+            <a class="direct" data-action="institution" href="tel:+74955922333">+7 (495) 592-23-33</a><small>Отделение Бюро СМЭ Московской области</small>
+            <div class="actions"><a href="../../../baza-znaniy/adresa/morgi/sme-53/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.6845096%2C37.2673589&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="55.80127" data-lng="38.9982415" data-name="Орехово-Зуевское судебно-медицинское отделение" data-city="Орехово-Зуево" data-region="mo" data-query="Орехово-Зуевское судебно-медицинское отделение Орехово-Зуево, ул. Барышникова, д. 13 Орехово-Зуево Московская область sme-55  Морг Морги судебно-медицинское отделение смэ">
+            <button type="button" class="locate" aria-label="Показать на карте — Орехово-Зуевское судебно-медицинское отделение">26</button>
+            <div><p class="kicker">Морг  ·  Орехово-Зуево</p>
+            <h3><a href="../../../baza-znaniy/adresa/morgi/sme-55/">Орехово-Зуевское судебно-медицинское отделение</a></h3>
+            <p>Орехово-Зуево, ул. Барышникова, д. 13</p>
+            <a class="direct" data-action="institution" href="tel:+74964257866">+7 (496) 425-78-66</a><small>Отделение Бюро СМЭ Московской области</small>
+            <div class="actions"><a href="../../../baza-znaniy/adresa/morgi/sme-55/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.80127%2C38.9982415&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="55.7870638" data-lng="38.6532939" data-name="Павлово-Посадское судебно-медицинское отделение" data-city="Павловский Посад" data-region="mo" data-query="Павлово-Посадское судебно-медицинское отделение Павловский Посад, 2-й проезд Максима Горького, д. 4 Павловский Посад Московская область sme-56  Морг Морги судебно-медицинское отделение смэ">
+            <button type="button" class="locate" aria-label="Показать на карте — Павлово-Посадское судебно-медицинское отделение">27</button>
+            <div><p class="kicker">Морг  ·  Павловский Посад</p>
+            <h3><a href="../../../baza-znaniy/adresa/morgi/sme-56/">Павлово-Посадское судебно-медицинское отделение</a></h3>
+            <p>Павловский Посад, 2-й проезд Максима Горького, д. 4</p>
+            <a class="direct" data-action="institution" href="tel:+74964323176">+7 (496) 432-31-76</a><small>Отделение Бюро СМЭ Московской области</small>
+            <div class="actions"><a href="../../../baza-znaniy/adresa/morgi/sme-56/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.7870638%2C38.6532939&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="55.36943" data-lng="37.5390499" data-name="Подольское судебно-медицинское отделение" data-city="Климовск" data-region="mo" data-query="Подольское судебно-медицинское отделение Климовск, Проспект 50 лет Октября, д. 21 Климовск Московская область sme-57  Морг Морги судебно-медицинское отделение смэ">
+            <button type="button" class="locate" aria-label="Показать на карте — Подольское судебно-медицинское отделение">28</button>
+            <div><p class="kicker">Морг  ·  Климовск</p>
+            <h3><a href="../../../baza-znaniy/adresa/morgi/sme-57/">Подольское судебно-медицинское отделение</a></h3>
+            <p>Климовск, Проспект 50 лет Октября, д. 21</p>
+            <a class="direct" data-action="institution" href="tel:+74967524400">+7 (496) 752-44-00</a><small>Отделение Бюро СМЭ Московской области</small>
+            <div class="actions"><a href="../../../baza-znaniy/adresa/morgi/sme-57/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.36943%2C37.5390499&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="56.0199996" data-lng="37.8371145" data-name="Пушкинское судебно-медицинское отделение" data-city="Пушкино" data-region="mo" data-query="Пушкинское судебно-медицинское отделение Пушкино, ул. Авиационная, д. 35 Пушкино Московская область sme-58  Морг Морги судебно-медицинское отделение смэ">
+            <button type="button" class="locate" aria-label="Показать на карте — Пушкинское судебно-медицинское отделение">29</button>
+            <div><p class="kicker">Морг  ·  Пушкино</p>
+            <h3><a href="../../../baza-znaniy/adresa/morgi/sme-58/">Пушкинское судебно-медицинское отделение</a></h3>
+            <p>Пушкино, ул. Авиационная, д. 35</p>
+            <a class="direct" data-action="institution" href="tel:+74965854521">+7 (496) 585-45-21</a><small>Отделение Бюро СМЭ Московской области</small>
+            <div class="actions"><a href="../../../baza-znaniy/adresa/morgi/sme-58/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~56.0199996%2C37.8371145&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="55.5739396" data-lng="38.2163102" data-name="Раменское судебно-медицинское отделение" data-city="Раменское" data-region="mo" data-query="Раменское судебно-медицинское отделение Раменское, ул. Махова, д. 14 Раменское Московская область sme-59  Морг Морги судебно-медицинское отделение смэ">
+            <button type="button" class="locate" aria-label="Показать на карте — Раменское судебно-медицинское отделение">30</button>
+            <div><p class="kicker">Морг  ·  Раменское</p>
+            <h3><a href="../../../baza-znaniy/adresa/morgi/sme-59/">Раменское судебно-медицинское отделение</a></h3>
+            <p>Раменское, ул. Махова, д. 14</p>
+            <a class="direct" data-action="institution" href="tel:+74964643629">+7 (496) 464-36-29</a><small>Отделение Бюро СМЭ Московской области</small>
+            <div class="actions"><a href="../../../baza-znaniy/adresa/morgi/sme-59/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.5739396%2C38.2163102&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="55.605273" data-lng="36.4566103" data-name="Рузское судебно-медицинское отделение" data-city="Тучково" data-region="mo" data-query="Рузское судебно-медицинское отделение Тучково, ул. Парковая, д. 25 Тучково Московская область sme-60  Морг Морги судебно-медицинское отделение смэ">
+            <button type="button" class="locate" aria-label="Показать на карте — Рузское судебно-медицинское отделение">31</button>
+            <div><p class="kicker">Морг  ·  Тучково</p>
+            <h3><a href="../../../baza-znaniy/adresa/morgi/sme-60/">Рузское судебно-медицинское отделение</a></h3>
+            <p>Тучково, ул. Парковая, д. 25</p>
+            <a class="direct" data-action="institution" href="tel:+74962732023">+7 (496) 273-20-23</a><small>Отделение Бюро СМЭ Московской области</small>
+            <div class="actions"><a href="../../../baza-znaniy/adresa/morgi/sme-60/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.605273%2C36.4566103&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="56.3065674" data-lng="38.1100411" data-name="Сергиево-Посадское судебно-медицинское отделение" data-city="Сергиев Посад" data-region="mo" data-query="Сергиево-Посадское судебно-медицинское отделение Сергиев Посад, ул. Кирова, д. 89 Сергиев Посад Московская область sme-61  Морг Морги судебно-медицинское отделение смэ">
+            <button type="button" class="locate" aria-label="Показать на карте — Сергиево-Посадское судебно-медицинское отделение">32</button>
+            <div><p class="kicker">Морг  ·  Сергиев Посад</p>
+            <h3><a href="../../../baza-znaniy/adresa/morgi/sme-61/">Сергиево-Посадское судебно-медицинское отделение</a></h3>
+            <p>Сергиев Посад, ул. Кирова, д. 89</p>
+            <a class="direct" data-action="institution" href="tel:+74965406144">+7 (496) 540-61-44</a><small>Отделение Бюро СМЭ Московской области</small>
+            <div class="actions"><a href="../../../baza-znaniy/adresa/morgi/sme-61/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~56.3065674%2C38.1100411&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="54.8834121" data-lng="38.0808349" data-name="Ступинское судебно-медицинское отделение" data-city="Ступино" data-region="mo" data-query="Ступинское судебно-медицинское отделение Ступино, ул. Чайковского, влад. 7, корпус 11 Ступино Московская область sme-64  Морг Морги судебно-медицинское отделение смэ">
+            <button type="button" class="locate" aria-label="Показать на карте — Ступинское судебно-медицинское отделение">33</button>
+            <div><p class="kicker">Морг  ·  Ступино</p>
+            <h3><a href="../../../baza-znaniy/adresa/morgi/sme-64/">Ступинское судебно-медицинское отделение</a></h3>
+            <p>Ступино, ул. Чайковского, влад. 7, корпус 11</p>
+            <a class="direct" data-action="institution" href="tel:+74966423146">+7 (496) 642-31-46</a><small>Отделение Бюро СМЭ Московской области</small>
+            <div class="actions"><a href="../../../baza-znaniy/adresa/morgi/sme-64/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~54.8834121%2C38.0808349&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="55.8823273" data-lng="37.4126444" data-name="Химкинское судебно-медицинское отделение" data-city="Химки" data-region="mo" data-query="Химкинское судебно-медицинское отделение Химки, Куркинское шоссе, д. 11, стр. 6 Химки Московская область sme-65  Морг Морги судебно-медицинское отделение смэ">
+            <button type="button" class="locate" aria-label="Показать на карте — Химкинское судебно-медицинское отделение">34</button>
+            <div><p class="kicker">Морг  ·  Химки</p>
+            <h3><a href="../../../baza-znaniy/adresa/morgi/sme-65/">Химкинское судебно-медицинское отделение</a></h3>
+            <p>Химки, Куркинское шоссе, д. 11, стр. 6</p>
+            <a class="direct" data-action="institution" href="tel:+74955741589">+7 (495) 574-15-89</a><small>Отделение Бюро СМЭ Московской области</small>
+            <div class="actions"><a href="../../../baza-znaniy/adresa/morgi/sme-65/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.8823273%2C37.4126444&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="55.1630145" data-lng="37.4300074" data-name="Чеховское судебно-медицинское отделение" data-city="Чехов" data-region="mo" data-query="Чеховское судебно-медицинское отделение Чехов, ул. Гагарина, д. 37 Чехов Московская область sme-67  Морг Морги судебно-медицинское отделение смэ">
+            <button type="button" class="locate" aria-label="Показать на карте — Чеховское судебно-медицинское отделение">35</button>
+            <div><p class="kicker">Морг  ·  Чехов</p>
+            <h3><a href="../../../baza-znaniy/adresa/morgi/sme-67/">Чеховское судебно-медицинское отделение</a></h3>
+            <p>Чехов, ул. Гагарина, д. 37</p>
+            <a class="direct" data-action="institution" href="tel:+74955679016">+7 (495) 567-90-16</a><small>Отделение Бюро СМЭ Московской области</small>
+            <div class="actions"><a href="../../../baza-znaniy/adresa/morgi/sme-67/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.1630145%2C37.4300074&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="55.95723" data-lng="38.0548925" data-name="Щёлковское судебно-медицинское отделение" data-city="Фрязино" data-region="mo" data-query="Щёлковское судебно-медицинское отделение Фрязино, ул. Московская, д. 7, стр. 9 Фрязино Московская область sme-69  Морг Морги судебно-медицинское отделение смэ">
+            <button type="button" class="locate" aria-label="Показать на карте — Щёлковское судебно-медицинское отделение">36</button>
+            <div><p class="kicker">Морг  ·  Фрязино</p>
+            <h3><a href="../../../baza-znaniy/adresa/morgi/sme-69/">Щёлковское судебно-медицинское отделение</a></h3>
+            <p>Фрязино, ул. Московская, д. 7, стр. 9</p>
+            <a class="direct" data-action="institution" href="tel:+74965672498">+7 (496) 567-24-98</a><small>Отделение Бюро СМЭ Московской области</small>
+            <div class="actions"><a href="../../../baza-znaniy/adresa/morgi/sme-69/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.95723%2C38.0548925&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="55.7929068" data-lng="38.435489" data-name="Электростальское судебно-медицинское отделение" data-city="Электросталь" data-region="mo" data-query="Электростальское судебно-медицинское отделение Электросталь, ул. Пушкина, д. 3 Электросталь Московская область sme-71  Морг Морги судебно-медицинское отделение смэ">
+            <button type="button" class="locate" aria-label="Показать на карте — Электростальское судебно-медицинское отделение">37</button>
+            <div><p class="kicker">Морг  ·  Электросталь</p>
+            <h3><a href="../../../baza-znaniy/adresa/morgi/sme-71/">Электростальское судебно-медицинское отделение</a></h3>
+            <p>Электросталь, ул. Пушкина, д. 3</p>
+            <a class="direct" data-action="institution" href="tel:+74965747155">+7 (496) 574-71-55</a><small>Отделение Бюро СМЭ Московской области</small>
+            <div class="actions"><a href="../../../baza-znaniy/adresa/morgi/sme-71/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.7929068%2C38.435489&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="54.7588789" data-lng="38.887362" data-name="Зарайское судебно-медицинское отделение" data-city="Зарайск" data-region="mo" data-query="Зарайское судебно-медицинское отделение Зарайск, ул. Октябрьская, д. 13 Зарайск Московская область sme-37  Морг Морги судебно-медицинское отделение смэ">
+            <button type="button" class="locate" aria-label="Показать на карте — Зарайское судебно-медицинское отделение">38</button>
+            <div><p class="kicker">Морг  ·  Зарайск</p>
+            <h3><a href="../../../baza-znaniy/adresa/morgi/sme-37/">Зарайское судебно-медицинское отделение</a></h3>
+            <p>Зарайск, ул. Октябрьская, д. 13</p>
+            <a class="direct" data-action="institution" href="tel:+74966624498">+7 (496) 662-44-98</a><small>Отделение Бюро СМЭ Московской области</small>
+            <div class="actions"><a href="../../../baza-znaniy/adresa/morgi/sme-37/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~54.7588789%2C38.887362&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="55.566145" data-lng="37.465065" data-name="Патологоанатомический корпус ММКЦ «Коммунарка»" data-city="Москва" data-region="msk" data-query="Патологоанатомический корпус ММКЦ «Коммунарка» Москва, Коммунарка, ул. Сосенский Стан, 8, стр. 8 Москва Москва kommunarka  Морг Морги морг">
+            <button type="button" class="locate" aria-label="Показать на карте — Патологоанатомический корпус ММКЦ «Коммунарка»">39</button>
+            <div><p class="kicker">Морг  ·  Москва</p>
+            <h3><a href="../../../baza-znaniy/adresa/morgi/kommunarka/">Патологоанатомический корпус ММКЦ «Коммунарка»</a></h3>
+            <p>Москва, Коммунарка, ул. Сосенский Стан, 8, стр. 8</p>
+            <a class="direct" data-action="institution" href="tel:+74957440703">+7 (495) 744-07-03</a><small>Справочная по вопросам об умерших</small>
+            <div class="actions"><a href="../../../baza-znaniy/adresa/morgi/kommunarka/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.566145%2C37.465065&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
             </div></article>
         </div>
       </div>
@@ -73,5 +442,14 @@
     <aside class="block wrap help"><div><p class="kicker">Помощь агентства</p><h2>Центр Достойного Прощания</h2><p>Уже знаете время выдачи? Поможем согласовать подачу машины и дорогу до места прощания.</p>
     <a href="../../../uslugi/perevozka/" class="under">Перевозка умершего <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
     <div><a class="btn" data-action="agent" href="tel:+74951577629"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h3l2 5-2 2c1 3 3 5 6 6l2-2 5 2v3q0 2-2 2C11 20 4 13 3 5q0-2 2-2Z"/></svg> Позвонить агенту</a><p>+7 (495) 157-76-29  ·  24/7</p></div></aside></main>
-<footer><div class="wrap end"><a href="../../../">Центр Достойного Прощания</a><a href="../../../struktura/">Структура сайта</a><a href="../../../#contacts">Контакты <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></footer>
+<footer><nav class="footlinks wrap" aria-label="Разделы в подвале"><a href="../../../pervye-shagi/">Первые шаги</a><a href="../../../smeta/">Смета</a><a href="../../../baza-znaniy/adresa/">Справочник</a><a href="../../../baza-znaniy/pamyatki/">Памятки</a><a href="../../../poisk/">Поиск</a><a href="../../../karta-sayta/">Все разделы</a><a href="../../../privacy/">Данные сайта</a></nav><div class="wrap end"><a href="../../../">Центр Достойного Прощания</a><a href="../../../kontakty/">Контакты <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a href="tel:+74951577629" data-action="agent">+7 (495) 157-76-29</a></div></footer>
+<dialog id="city-dialog" aria-labelledby="city-title">
+  <button class="circle close" data-close aria-label="Закрыть"><svg aria-hidden="true"><use href="#cross"/></svg></button>
+  <h2 id="city-title">Выберите <em>город</em></h2>
+  <p>Работаем по Москве и всей Московской области.</p>
+  <input id="city-search" type="search" autocomplete="off" placeholder="Начните вводить название" aria-label="Поиск по городу" autofocus>
+  <div id="city-list"></div>
+  <p id="city-empty" hidden>Город не найден. Для других населённых пунктов выберите область.</p>
+  <button id="city-other">Другой населённый пункт Московской области</button>
+</dialog>
 </body></html>

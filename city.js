@@ -57,6 +57,7 @@
     current = city;
     try { localStorage.setItem(cityKey, current); } catch {}
     updateLabels();
+    document.dispatchEvent(new CustomEvent("citychange", {detail: current}));
     dismiss();
     dialog.close();
   }

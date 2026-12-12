@@ -7,32 +7,105 @@
   <meta name="theme-color" content="#101114">
   <title>Кладбища Москвы и Московской области | Центр Достойного Прощания</title>
   <meta name="description" content="Найти учреждение по городу, названию или адресу. Контакты и маршруты на карте.">
+  <meta property="og:title" content="Кладбища Москвы и Московской области">
+  <meta property="og:description" content="Найти учреждение по городу, названию или адресу. Контакты и маршруты на карте.">
+  <meta property="og:image" content="https://mailrubtsov.github.io/centr-proshchaniya/assets/candle.webp">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Кладбища Москвы и Московской области","headline":"Кладбища Москвы и Московской области","description":"Найти учреждение по городу, названию или адресу. Контакты и маршруты на карте.","inLanguage":"ru","publisher":{"@type":"Organization","name":"Центр Достойного Прощания"}}</script>
   <link rel="icon" href="../../../assets/mark.svg">
-  <link rel="stylesheet" href="../../../base.css?v=3">
+  <link rel="stylesheet" href="../../../base.css?v=6">
   <link rel="stylesheet" href="../../../assets/vendor/leaflet/leaflet.css">
   <script defer src="../../../assets/vendor/leaflet/leaflet.js"></script>
-  <link rel="stylesheet" href="../../../assets/inside.css?v=4">
-  <script defer src="../../../assets/inside.js?v=4"></script>
+  <link rel="stylesheet" href="../../../assets/inside.css?v=6">
+  <link rel="stylesheet" href="../../../header.css?v=6">
+  <link rel="stylesheet" href="../../../assets/shared.css?v=6">
+  <script defer src="../../../city.js?v=6"></script>
+  <script defer src="../../../main.js?v=6"></script>
+  <script defer src="../../../assets/matching.js?v=6"></script>
+  <script defer src="../../../assets/shared.js?v=6"></script>
+  <script defer src="../../../assets/inside.js?v=6"></script>
+
 </head>
-<body>
+<body class="inside" id="top">
 <a class="skip" href="#content">Перейти к содержанию</a>
-<header><div class="wrap bar">
-  <a class="logo" href="../../../"><img width="44" height="46" src="../../../assets/mark.svg" alt=""> <span>Центр Достойного<br>Прощания</span></a>
-  <nav aria-label="Основное меню"><a href="../../../#first">Если умер близкий</a>
-    <a href="../../../uslugi/">Услуги и цены</a>
-    <a href="../../../baza-znaniy/">База знаний</a>
-    <a href="../../../baza-znaniy/adresa/">Адреса и карта</a>
-    <a href="../../../baza-znaniy/pamyatki/">Памятки</a>
-    <a href="../../../#contacts">Контакты</a></nav>
-  <a class="hot" data-action="agent" href="tel:+74951577629">+7 (495) 157-76-29<small>Агент  ·  Круглосуточно</small></a>
-</div></header>
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+  <symbol id="phone" viewBox="0 0 24 24"><path d="M7.5 3H4.4A1.7 1.7 0 0 0 2.7 5c.9 8.4 7.9 15.4 16.3 16.3a1.7 1.7 0 0 0 2-1.7v-3.1a1.6 1.6 0 0 0-1.1-1.5l-3.5-1.2a1.6 1.6 0 0 0-1.7.4l-1.6 1.6a15 15 0 0 1-4.9-4.9l1.6-1.6a1.6 1.6 0 0 0 .4-1.7L9 4.1A1.6 1.6 0 0 0 7.5 3Z"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+  <symbol id="cross" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  <symbol id="duplicate" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M5 16a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2"/></symbol>
+  <symbol id="chevron" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+  <symbol id="print" viewBox="0 0 24 24"><path d="M6 8V3h12v5M6 18H2V8h20v10h-4M6 14h12v7H6zM17 11h1"/></symbol>
+</svg><header class="mast">
+  <div class="wrap mast-top">
+    <div class="place">
+      <button class="city" data-city-open aria-haspopup="dialog" title="Выбрать город" aria-label="Выбрать город, Москва"><svg aria-hidden="true"><use href="#pin"/></svg><span data-city-name>Москва</span><svg aria-hidden="true"><use href="#chevron"/></svg></button>
+      <a class="address" href="https://yandex.ru/maps/org/tsentr_dostoynogo_proshchaniya/50511127882/">Офис в Мытищах <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      <div id="city-prompt" hidden>
+        <span>Ваш город — <b>Москва</b>?</span>
+        <button data-city-yes>Да</button><button data-city-open>Изменить</button>
+        <button data-city-dismiss aria-label="Скрыть вопрос о городе"><svg aria-hidden="true"><use href="#cross"/></svg></button>
+      </div>
+    </div>
+    <a class="brand" href="../../../" aria-label="Центр Достойного Прощания">
+      <img width="50" height="52" src="../../../assets/mark.svg" alt=""><span>Центр Достойного<br>Прощания</span>
+    </a>
+    <div class="hotline">
+      <a class="contact" href="tel:+74951577629">
+        <span>+7 (495) 157-76-29</span><small>Агентство · 24/7</small>
+      </a>
+      <button class="copy-tel" aria-label="Скопировать телефон агентства" title="Скопировать номер"><svg aria-hidden="true"><use href="#duplicate"/></svg></button>
+      <span class="copy-feedback" role="status"></span>
+    </div>
+    <button class="menu" aria-controls="navigation" aria-expanded="false" aria-label="Меню">
+      <span class="bars" aria-hidden="true"></span><span>Меню</span>
+    </button>
+  </div>
+  <nav class="wrap" id="navigation" aria-label="Основное меню">
+ <a href="../../../pervye-shagi/" class="nav-start">Если умер близкий <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+ <div class="nav-group">
+  <button class="nav-trigger" aria-expanded="false" aria-controls="nav-services">Услуги<svg aria-hidden="true"><use href="#chevron"/></svg></button>
+  <div class="mega" id="nav-services" hidden>
+    <div><p class="kicker">Организация</p><a href="../../../uslugi/pohorony/">Похороны</a><a href="../../../uslugi/kremaciya/">Кремация</a><a href="../../../uslugi/perevozka/">Перевозка</a><a href="../../../uslugi/agent/">Выезд агента</a></div><div><p class="kicker">Стоимость</p><a href="../../../ceny/">Как узнать цену</a><a href="../../../smeta/">Составить смету</a><a href="../../../uslugi/dokumenty/">Помощь с документами</a><a href="../../../uslugi/">Все услуги</a></div>
+    <a class="mega-photo" href="../../../uslugi/"><img width="380" height="158" src="../../../assets/service-0.webp" loading="lazy" alt=""><span>Услуги <svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
+  </div></div>
+<div class="nav-group">
+  <button class="nav-trigger" aria-expanded="false" aria-controls="nav-goods">Товары<svg aria-hidden="true"><use href="#chevron"/></svg></button>
+  <div class="mega" id="nav-goods" hidden>
+    <div><p class="kicker">Принадлежности</p><a href="../../../katalog/groby/">Гробы</a><a href="../../../katalog/kresty/">Кресты</a><a href="../../../katalog/urny/">Урны</a><a href="../../../katalog/prinadlezhnosti/">Текстиль и одежда</a></div><div><p class="kicker">Оформление</p><a href="../../../katalog/venki/">Венки</a><a href="../../../katalog/korziny/">Корзины с цветами</a><a href="../../../katalog/">Все категории</a></div>
+    <a class="mega-photo" href="../../../katalog/"><img width="380" height="158" src="../../../assets/goods-4.webp" loading="lazy" alt=""><span>Товары <svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
+  </div></div>
+<div class="nav-group">
+  <button class="nav-trigger" aria-expanded="false" aria-controls="nav-map">Адреса и карта<svg aria-hidden="true"><use href="#chevron"/></svg></button>
+  <div class="mega" id="nav-map" hidden>
+    <div><p class="kicker">Где найти</p><a href="../../../baza-znaniy/adresa/morgi/">Морги</a><a href="../../../baza-znaniy/adresa/krematorii/">Крематории</a><a href="../../../baza-znaniy/adresa/kladbishcha/">Кладбища</a><a href="../../../baza-znaniy/adresa/hramy/">Храмы</a></div><div><p class="kicker">Перед поездкой</p><a href="../../../baza-znaniy/adresa/zaly/">Залы прощания</a><a href="../../../baza-znaniy/adresa/kolumbarii/">Колумбарии</a><a href="../../../baza-znaniy/adresa/">Все адреса на карте</a><a href="../../../baza-znaniy/pamyatki/v-morg/">Что взять в морг</a></div>
+    <a class="mega-photo" href="../../../baza-znaniy/adresa/"><img width="380" height="158" src="../../../assets/hall.webp" loading="lazy" alt=""><span>Адреса и карта <svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
+  </div></div>
+<div class="nav-group">
+  <button class="nav-trigger" aria-expanded="false" aria-controls="nav-help">База знаний<svg aria-hidden="true"><use href="#chevron"/></svg></button>
+  <div class="mega" id="nav-help" hidden>
+    <div><p class="kicker">С чего начать</p><a href="../../../pervye-shagi/">Первые действия</a><a href="../../../baza-znaniy/pamyatki/registraciya/">Регистрация смерти</a><a href="../../../baza-znaniy/pamyatki/posobie/">Пособие</a><a href="../../../baza-znaniy/pamyatki/zashchita/">Как избежать навязывания</a></div><div><p class="kicker">Планирование</p><a href="../../../baza-znaniy/pamyatki/vybor/">Похороны или кремация</a><a href="../../../baza-znaniy/pamyatki/tradicii/">Традиции</a><a href="../../../baza-znaniy/pamyatki/">Все памятки</a><a href="../../../baza-znaniy/">База знаний</a></div>
+    <a class="mega-photo" href="../../../baza-znaniy/"><img width="380" height="158" src="../../../assets/memory.webp" loading="lazy" alt=""><span>База знаний <svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
+  </div></div>
+<div class="nav-group">
+  <button class="nav-trigger" aria-expanded="false" aria-controls="nav-about">Агентство<svg aria-hidden="true"><use href="#chevron"/></svg></button>
+  <div class="mega" id="nav-about" hidden>
+    <div><p class="kicker">Наш центр</p><a href="../../../o-centre/">О нас</a><a href="../../../geografiya/">Где мы работаем</a><a href="../../../#memory">Пожелания семьи</a></div><div><p class="kicker">Контакты</p><a href="../../../kontakty/">Офис в Мытищах</a><a href="../../../kontakty/ispravlenie/">Сообщить об ошибке</a><a href="../../../kontakty/">Контакты агентства</a></div>
+    <a class="mega-photo" href="../../../o-centre/"><img width="380" height="158" src="../../../assets/agency.webp" loading="lazy" alt=""><span>Агентство <svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
+  </div></div>
+  <a href="../../../kontakty/">Контакты</a>
+  <a class="site-search" href="../../../poisk/" aria-label="Поиск по сайту"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Поиск</span></a>
+  <div class="mobile-links"><a href="tel:+74951577629">Позвонить агенту</a><button class="copy-tel">Скопировать номер</button><span class="copy-feedback" role="status"></span></div>
+ </nav><noscript><a class="fallback-nav" href="../../../karta-sayta/">Все разделы сайта</a></noscript>
+</header>
 <main id="content">
     <div class="wrap atlas-head"><nav class="crumbs" aria-label="Путь по сайту"><a href="../../../">Главная</a><a href="../../../baza-znaniy/">База знаний</a><a href="../../../baza-znaniy/adresa/">Адреса и карта</a><span aria-current="page">Кладбища</span></nav>
       <h1>Кладбища <em>на карте</em></h1>
       <p class="sub">Москва и Московская область · Справочник пополняется.</p>
       <nav class="tabs" aria-label="Вид учреждения">
         <a href="../../../baza-znaniy/adresa/" >Все адреса</a>
-        <a href="../../../baza-znaniy/adresa/morgi/" >Морги</a><a href="../../../baza-znaniy/adresa/krematorii/" >Крематории</a><a href="../../../baza-znaniy/adresa/kladbishcha/" aria-current="page">Кладбища</a><a href="../../../baza-znaniy/adresa/hramy/" >Храмы</a>
+        <a href="../../../baza-znaniy/adresa/morgi/" >Морги</a><a href="../../../baza-znaniy/adresa/krematorii/" >Крематории</a><a href="../../../baza-znaniy/adresa/kladbishcha/" aria-current="page">Кладбища</a><a href="../../../baza-znaniy/adresa/hramy/" >Храмы</a><a href="../../../baza-znaniy/adresa/zaly/" >Залы прощания</a><a href="../../../baza-znaniy/adresa/kolumbarii/" >Колумбарии</a>
       </nav>
     </div>
     <section class="paper directory"><div class="wrap">
@@ -41,16 +114,16 @@
         <select id="area" aria-label="Регион"><option value="">Весь регион</option><option value="msk">Москва</option><option value="mo">Московская область</option></select>
         <button id="clear" class="under">Сбросить</button>
         <button id="fit" type="button" class="under">Вся карта</button>
-        <span id="count" role="status">Найдено · 2</span>
+        <span id="count" role="status">Найдено · 52</span>
       </div>
-      <div class="directory-grid">
+      <p class="area-note" role="status" hidden></p><button class="under map-toggle" aria-expanded="false" aria-controls="map" hidden>Показать карту</button><div class="directory-grid">
         <div class="map-box"><div id="map" aria-label="Интерактивная карта учреждений" role="region"></div>
     <p id="map-note" hidden>Подложка недоступна. Адрес и маршрут на Яндекс Картах есть в карточке.</p>
     <noscript>Для интерактивной карты включите JavaScript. Адреса и телефоны доступны без него.</noscript>
   </div>
         <div class="results" tabindex="0" role="region" aria-label="Список учреждений">
-          <div class="empty" hidden><h3>Совпадений пока нет</h3><p>Попробуйте другое название или снимите ограничение по региону.</p><a href="../../../baza-znaniy/adresa/" class="under">Все адреса <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
-          <article data-lat="55.768309" data-lng="37.548914" data-name="Ваганьковское кладбище" data-region="msk" data-query="Ваганьковское кладбище Москва, ул. Сергея Макеева, вл. 15 Москва Кладбище Кладбища ">
+          <div class="empty" hidden><h3>Совпадений пока нет</h3><p>Попробуйте другое название или снимите ограничение по региону.</p><a href="../../../baza-znaniy/adresa/?area=all" class="under">Все адреса <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+          <article data-lat="55.768309" data-lng="37.548914" data-name="Ваганьковское кладбище" data-city="Москва" data-region="msk" data-query="Ваганьковское кладбище Москва, ул. Сергея Макеева, вл. 15 Москва Москва vagankovskoe  Кладбище Кладбища ">
             <button type="button" class="locate" aria-label="Показать на карте — Ваганьковское кладбище">01</button>
             <div><p class="kicker">Кладбище  ·  Москва</p>
             <h3><a href="../../../baza-znaniy/adresa/kladbishcha/vagankovskoe/">Ваганьковское кладбище</a></h3>
@@ -58,13 +131,413 @@
             <a class="direct" data-action="institution" href="tel:+74996100000">+7 (499) 610-00-00</a><small>Единая круглосуточная линия ГБУ «Ритуал»</small>
             <div class="actions"><a href="../../../baza-znaniy/adresa/kladbishcha/vagankovskoe/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.768309%2C37.548914&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
             </div></article>
-          <article data-lat="55.724758" data-lng="37.554268" data-name="Новодевичье кладбище" data-region="msk" data-query="Новодевичье кладбище Москва, Лужнецкий проезд, вл. 2 Москва Кладбище Кладбища ">
+          <article data-lat="55.724758" data-lng="37.554268" data-name="Новодевичье кладбище" data-city="Москва" data-region="msk" data-query="Новодевичье кладбище Москва, Лужнецкий проезд, вл. 2 Москва Москва novodeviche  Кладбище Кладбища ">
             <button type="button" class="locate" aria-label="Показать на карте — Новодевичье кладбище">02</button>
             <div><p class="kicker">Кладбище  ·  Москва</p>
             <h3><a href="../../../baza-znaniy/adresa/kladbishcha/novodeviche/">Новодевичье кладбище</a></h3>
             <p>Москва, Лужнецкий проезд, вл. 2</p>
             <a class="direct" data-action="institution" href="tel:+74996100000">+7 (499) 610-00-00</a><small>Единая круглосуточная линия ГБУ «Ритуал»</small>
             <div class="actions"><a href="../../../baza-znaniy/adresa/kladbishcha/novodeviche/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.724758%2C37.554268&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="55.768861" data-lng="37.707611" data-name="Введенское кладбище" data-city="Москва" data-region="msk" data-query="Введенское кладбище Москва, ул. Наличная, вл. 1 Москва Москва vvedenskoe  Кладбище Кладбища ">
+            <button type="button" class="locate" aria-label="Показать на карте — Введенское кладбище">03</button>
+            <div><p class="kicker">Кладбище  ·  Москва</p>
+            <h3><a href="../../../baza-znaniy/adresa/kladbishcha/vvedenskoe/">Введенское кладбище</a></h3>
+            <p>Москва, ул. Наличная, вл. 1</p>
+            <a class="direct" data-action="institution" href="tel:+74996100000">+7 (499) 610-00-00</a><small>Единая круглосуточная линия ГБУ «Ритуал»</small>
+            <div class="actions"><a href="../../../baza-znaniy/adresa/kladbishcha/vvedenskoe/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.768861%2C37.707611&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="55.658769" data-lng="37.443946" data-name="Востряковское (Центральное) кладбище" data-city="Москва" data-region="msk" data-query="Востряковское (Центральное) кладбище Москва, ул. Озёрная, вл. 47, корп. 3–8 Москва Москва vostryakovskoe  Кладбище Кладбища ">
+            <button type="button" class="locate" aria-label="Показать на карте — Востряковское (Центральное) кладбище">04</button>
+            <div><p class="kicker">Кладбище  ·  Москва</p>
+            <h3><a href="../../../baza-znaniy/adresa/kladbishcha/vostryakovskoe/">Востряковское (Центральное) кладбище</a></h3>
+            <p>Москва, ул. Озёрная, вл. 47, корп. 3–8</p>
+            <a class="direct" data-action="institution" href="tel:+74996100000">+7 (499) 610-00-00</a><small>Единая круглосуточная линия ГБУ «Ритуал»</small>
+            <div class="actions"><a href="../../../baza-znaniy/adresa/kladbishcha/vostryakovskoe/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.658769%2C37.443946&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="55.839719" data-lng="37.500728" data-name="Головинское кладбище" data-city="Москва" data-region="msk" data-query="Головинское кладбище Москва, Головинское ш., вл. 13 Москва Москва golovinskoe  Кладбище Кладбища ">
+            <button type="button" class="locate" aria-label="Показать на карте — Головинское кладбище">05</button>
+            <div><p class="kicker">Кладбище  ·  Москва</p>
+            <h3><a href="../../../baza-znaniy/adresa/kladbishcha/golovinskoe/">Головинское кладбище</a></h3>
+            <p>Москва, Головинское ш., вл. 13</p>
+            <a class="direct" data-action="institution" href="tel:+74996100000">+7 (499) 610-00-00</a><small>Единая круглосуточная линия ГБУ «Ритуал»</small>
+            <div class="actions"><a href="../../../baza-znaniy/adresa/kladbishcha/golovinskoe/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.839719%2C37.500728&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="55.704007" data-lng="37.609029" data-name="Даниловское (Центральное) кладбище" data-city="Москва" data-region="msk" data-query="Даниловское (Центральное) кладбище Москва, 4-й Рощинский проезд, вл. 30 Москва Москва danilovskoe  Кладбище Кладбища ">
+            <button type="button" class="locate" aria-label="Показать на карте — Даниловское (Центральное) кладбище">06</button>
+            <div><p class="kicker">Кладбище  ·  Москва</p>
+            <h3><a href="../../../baza-znaniy/adresa/kladbishcha/danilovskoe/">Даниловское (Центральное) кладбище</a></h3>
+            <p>Москва, 4-й Рощинский проезд, вл. 30</p>
+            <a class="direct" data-action="institution" href="tel:+74996100000">+7 (499) 610-00-00</a><small>Единая круглосуточная линия ГБУ «Ритуал»</small>
+            <div class="actions"><a href="../../../baza-znaniy/adresa/kladbishcha/danilovskoe/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.704007%2C37.609029&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="55.916487" data-lng="37.51043" data-name="Долгопрудненское (Центральное) кладбище" data-city="Долгопрудный" data-region="mo" data-query="Долгопрудненское (Центральное) кладбище Московская область, г. Долгопрудный, Лихачевский проезд Долгопрудный Московская область dolgoprudnenskoe  Кладбище Кладбища ">
+            <button type="button" class="locate" aria-label="Показать на карте — Долгопрудненское (Центральное) кладбище">07</button>
+            <div><p class="kicker">Кладбище  ·  Долгопрудный</p>
+            <h3><a href="../../../baza-znaniy/adresa/kladbishcha/dolgoprudnenskoe/">Долгопрудненское (Центральное) кладбище</a></h3>
+            <p>Московская область, г. Долгопрудный, Лихачевский проезд</p>
+            <a class="direct" data-action="institution" href="tel:+74996100000">+7 (499) 610-00-00</a><small>Единая круглосуточная линия ГБУ «Ритуал»</small>
+            <div class="actions"><a href="../../../baza-znaniy/adresa/kladbishcha/dolgoprudnenskoe/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.916487%2C37.51043&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="55.459665" data-lng="37.896023" data-name="Домодедовское кладбище" data-city="Домодедово" data-region="mo" data-query="Домодедовское кладбище Московская область, г. Домодедово, вблизи д. Истомиха Домодедово Московская область domodedovskoe  Кладбище Кладбища ">
+            <button type="button" class="locate" aria-label="Показать на карте — Домодедовское кладбище">08</button>
+            <div><p class="kicker">Кладбище  ·  Домодедово</p>
+            <h3><a href="../../../baza-znaniy/adresa/kladbishcha/domodedovskoe/">Домодедовское кладбище</a></h3>
+            <p>Московская область, г. Домодедово, вблизи д. Истомиха</p>
+            <a class="direct" data-action="institution" href="tel:+74996100000">+7 (499) 610-00-00</a><small>Единая круглосуточная линия ГБУ «Ритуал»</small>
+            <div class="actions"><a href="../../../baza-znaniy/adresa/kladbishcha/domodedovskoe/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.459665%2C37.896023&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="55.712168" data-lng="37.602831" data-name="Донское кладбище" data-city="Москва" data-region="msk" data-query="Донское кладбище Москва, Донская площадь, вл. 1 Москва Москва donskoe  Кладбище Кладбища ">
+            <button type="button" class="locate" aria-label="Показать на карте — Донское кладбище">09</button>
+            <div><p class="kicker">Кладбище  ·  Москва</p>
+            <h3><a href="../../../baza-znaniy/adresa/kladbishcha/donskoe/">Донское кладбище</a></h3>
+            <p>Москва, Донская площадь, вл. 1</p>
+            <a class="direct" data-action="institution" href="tel:+74996100000">+7 (499) 610-00-00</a><small>Единая круглосуточная линия ГБУ «Ритуал»</small>
+            <div class="actions"><a href="../../../baza-znaniy/adresa/kladbishcha/donskoe/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.712168%2C37.602831&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="55.70283" data-lng="37.801745" data-name="Кузьминское кладбище" data-city="Москва" data-region="msk" data-query="Кузьминское кладбище Москва, ул. Академика Скрябина, вл. 19, корп. 4а Москва Москва kuzminskoe  Кладбище Кладбища ">
+            <button type="button" class="locate" aria-label="Показать на карте — Кузьминское кладбище">10</button>
+            <div><p class="kicker">Кладбище  ·  Москва</p>
+            <h3><a href="../../../baza-znaniy/adresa/kladbishcha/kuzminskoe/">Кузьминское кладбище</a></h3>
+            <p>Москва, ул. Академика Скрябина, вл. 19, корп. 4а</p>
+            <a class="direct" data-action="institution" href="tel:+74996100000">+7 (499) 610-00-00</a><small>Единая круглосуточная линия ГБУ «Ритуал»</small>
+            <div class="actions"><a href="../../../baza-znaniy/adresa/kladbishcha/kuzminskoe/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.70283%2C37.801745&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="55.707517" data-lng="37.417688" data-name="Кунцевское кладбище" data-city="Москва" data-region="msk" data-query="Кунцевское кладбище Москва, ул. Рябиновая, вл. 20 Москва Москва kuntsevskoe  Кладбище Кладбища ">
+            <button type="button" class="locate" aria-label="Показать на карте — Кунцевское кладбище">11</button>
+            <div><p class="kicker">Кладбище  ·  Москва</p>
+            <h3><a href="../../../baza-znaniy/adresa/kladbishcha/kuntsevskoe/">Кунцевское кладбище</a></h3>
+            <p>Москва, ул. Рябиновая, вл. 20</p>
+            <a class="direct" data-action="institution" href="tel:+74996100000">+7 (499) 610-00-00</a><small>Единая круглосуточная линия ГБУ «Ритуал»</small>
+            <div class="actions"><a href="../../../baza-znaniy/adresa/kladbishcha/kuntsevskoe/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.707517%2C37.417688&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="55.681782824094" data-lng="37.784017164001" data-name="Люблинское кладбище" data-city="Москва" data-region="msk" data-query="Люблинское кладбище Москва, ул. Ставропольская, вл. 74а Москва Москва lyublinskoe  Кладбище Кладбища ">
+            <button type="button" class="locate" aria-label="Показать на карте — Люблинское кладбище">12</button>
+            <div><p class="kicker">Кладбище  ·  Москва</p>
+            <h3><a href="../../../baza-znaniy/adresa/kladbishcha/lyublinskoe/">Люблинское кладбище</a></h3>
+            <p>Москва, ул. Ставропольская, вл. 74а</p>
+            <a class="direct" data-action="institution" href="tel:+74996100000">+7 (499) 610-00-00</a><small>Единая круглосуточная линия ГБУ «Ритуал»</small>
+            <div class="actions"><a href="../../../baza-znaniy/adresa/kladbishcha/lyublinskoe/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.681782824094%2C37.784017164001&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="55.877162" data-lng="37.347045" data-name="Митинское кладбище" data-city="Митино" data-region="mo" data-query="Митинское кладбище Московская область, Пятницкое ш., 6 км Митино Московская область mitinskoe  Кладбище Кладбища ">
+            <button type="button" class="locate" aria-label="Показать на карте — Митинское кладбище">13</button>
+            <div><p class="kicker">Кладбище  ·  Митино</p>
+            <h3><a href="../../../baza-znaniy/adresa/kladbishcha/mitinskoe/">Митинское кладбище</a></h3>
+            <p>Московская область, Пятницкое ш., 6 км</p>
+            <a class="direct" data-action="institution" href="tel:+74996100000">+7 (499) 610-00-00</a><small>Единая круглосуточная линия ГБУ «Ритуал»</small>
+            <div class="actions"><a href="../../../baza-znaniy/adresa/kladbishcha/mitinskoe/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.877162%2C37.347045&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="55.741034" data-lng="37.898341" data-name="Николо-Архангельское кладбище" data-city="Балашиха" data-region="mo" data-query="Николо-Архангельское кладбище Московская область, Балашиха, Никольско-Архангельское Балашиха Московская область nikolo-arkhangelskoe  Кладбище Кладбища ">
+            <button type="button" class="locate" aria-label="Показать на карте — Николо-Архангельское кладбище">14</button>
+            <div><p class="kicker">Кладбище  ·  Балашиха</p>
+            <h3><a href="../../../baza-znaniy/adresa/kladbishcha/nikolo-arkhangelskoe/">Николо-Архангельское кладбище</a></h3>
+            <p>Московская область, Балашиха, Никольско-Архангельское</p>
+            <a class="direct" data-action="institution" href="tel:+74996100000">+7 (499) 610-00-00</a><small>Единая круглосуточная линия ГБУ «Ритуал»</small>
+            <div class="actions"><a href="../../../baza-znaniy/adresa/kladbishcha/nikolo-arkhangelskoe/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.741034%2C37.898341&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="56.006462" data-lng="37.387065" data-name="Перепечинское кладбище" data-city="Перепечино" data-region="mo" data-query="Перепечинское кладбище Московская область, деревня Перепечино Перепечино Московская область perepechinskoe  Кладбище Кладбища ">
+            <button type="button" class="locate" aria-label="Показать на карте — Перепечинское кладбище">15</button>
+            <div><p class="kicker">Кладбище  ·  Перепечино</p>
+            <h3><a href="../../../baza-znaniy/adresa/kladbishcha/perepechinskoe/">Перепечинское кладбище</a></h3>
+            <p>Московская область, деревня Перепечино</p>
+            <a class="direct" data-action="institution" href="tel:+74996100000">+7 (499) 610-00-00</a><small>Единая круглосуточная линия ГБУ «Ритуал»</small>
+            <div class="actions"><a href="../../../baza-znaniy/adresa/kladbishcha/perepechinskoe/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~56.006462%2C37.387065&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="55.872439161281" data-lng="37.66017" data-name="Раевское кладбище" data-city="Москва" data-region="msk" data-query="Раевское кладбище Москва, Олонецкий проезд, вл. 2 Москва Москва raevskoe  Кладбище Кладбища ">
+            <button type="button" class="locate" aria-label="Показать на карте — Раевское кладбище">16</button>
+            <div><p class="kicker">Кладбище  ·  Москва</p>
+            <h3><a href="../../../baza-znaniy/adresa/kladbishcha/raevskoe/">Раевское кладбище</a></h3>
+            <p>Москва, Олонецкий проезд, вл. 2</p>
+            <a class="direct" data-action="institution" href="tel:+74996100000">+7 (499) 610-00-00</a><small>Единая круглосуточная линия ГБУ «Ритуал»</small>
+            <div class="actions"><a href="../../../baza-znaniy/adresa/kladbishcha/raevskoe/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.872439161281%2C37.66017&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="55.697265" data-lng="37.411589" data-name="Троекуровское кладбище" data-city="Москва" data-region="msk" data-query="Троекуровское кладбище Москва, ул. Рябиновая, вл. 24 Москва Москва troekurovskoe  Кладбище Кладбища ">
+            <button type="button" class="locate" aria-label="Показать на карте — Троекуровское кладбище">17</button>
+            <div><p class="kicker">Кладбище  ·  Москва</p>
+            <h3><a href="../../../baza-znaniy/adresa/kladbishcha/troekurovskoe/">Троекуровское кладбище</a></h3>
+            <p>Москва, ул. Рябиновая, вл. 24</p>
+            <a class="direct" data-action="institution" href="tel:+74996100000">+7 (499) 610-00-00</a><small>Единая круглосуточная линия ГБУ «Ритуал»</small>
+            <div class="actions"><a href="../../../baza-znaniy/adresa/kladbishcha/troekurovskoe/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.697265%2C37.411589&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="55.915225" data-lng="37.378333" data-name="Химкинское кладбище" data-city="Химки" data-region="mo" data-query="Химкинское кладбище Московская область, Новосходненское шоссе, вл. 1 Химки Московская область khimkinskoe  Кладбище Кладбища ">
+            <button type="button" class="locate" aria-label="Показать на карте — Химкинское кладбище">18</button>
+            <div><p class="kicker">Кладбище  ·  Химки</p>
+            <h3><a href="../../../baza-znaniy/adresa/kladbishcha/khimkinskoe/">Химкинское кладбище</a></h3>
+            <p>Московская область, Новосходненское шоссе, вл. 1</p>
+            <a class="direct" data-action="institution" href="tel:+74996100000">+7 (499) 610-00-00</a><small>Единая круглосуточная линия ГБУ «Ритуал»</small>
+            <div class="actions"><a href="../../../baza-znaniy/adresa/kladbishcha/khimkinskoe/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.915225%2C37.378333&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="55.508473" data-lng="37.618632" data-name="Щербинское кладбище" data-city="Подольск" data-region="mo" data-query="Щербинское кладбище Московская область, 29-й км автодороги М-2 «Крым», Щербинский проезд Подольск Московская область shcherbinskoe  Кладбище Кладбища ">
+            <button type="button" class="locate" aria-label="Показать на карте — Щербинское кладбище">19</button>
+            <div><p class="kicker">Кладбище  ·  Подольск</p>
+            <h3><a href="../../../baza-znaniy/adresa/kladbishcha/shcherbinskoe/">Щербинское кладбище</a></h3>
+            <p>Московская область, 29-й км автодороги М-2 «Крым», Щербинский проезд</p>
+            <a class="direct" data-action="institution" href="tel:+74996100000">+7 (499) 610-00-00</a><small>Единая круглосуточная линия ГБУ «Ритуал»</small>
+            <div class="actions"><a href="../../../baza-znaniy/adresa/kladbishcha/shcherbinskoe/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.508473%2C37.618632&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="56.015022" data-lng="37.138663" data-name="Алабушевское кладбище" data-city="Зеленоград" data-region="msk" data-query="Алабушевское кладбище Москва, Зеленоград, промзона «Алабушево» Зеленоград Москва alabushevskoe  Кладбище Кладбища ">
+            <button type="button" class="locate" aria-label="Показать на карте — Алабушевское кладбище">20</button>
+            <div><p class="kicker">Кладбище  ·  Зеленоград</p>
+            <h3><a href="../../../baza-znaniy/adresa/kladbishcha/alabushevskoe/">Алабушевское кладбище</a></h3>
+            <p>Москва, Зеленоград, промзона «Алабушево»</p>
+            <a class="direct" data-action="institution" href="tel:+74996100000">+7 (499) 610-00-00</a><small>Единая круглосуточная линия ГБУ «Ритуал»</small>
+            <div class="actions"><a href="../../../baza-znaniy/adresa/kladbishcha/alabushevskoe/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~56.015022%2C37.138663&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="55.817881" data-lng="37.645231" data-name="Алексеевское кладбище" data-city="Москва" data-region="msk" data-query="Алексеевское кладбище Москва, Проспект Мира, влад. 132 Москва Москва alekseevskoe  Кладбище Кладбища ">
+            <button type="button" class="locate" aria-label="Показать на карте — Алексеевское кладбище">21</button>
+            <div><p class="kicker">Кладбище  ·  Москва</p>
+            <h3><a href="../../../baza-znaniy/adresa/kladbishcha/alekseevskoe/">Алексеевское кладбище</a></h3>
+            <p>Москва, Проспект Мира, влад. 132</p>
+            <a class="direct" data-action="institution" href="tel:+74996100000">+7 (499) 610-00-00</a><small>Единая круглосуточная линия ГБУ «Ритуал»</small>
+            <div class="actions"><a href="../../../baza-znaniy/adresa/kladbishcha/alekseevskoe/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.817881%2C37.645231&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="55.907047" data-lng="37.59418" data-name="Алтуфьевское кладбище" data-city="Москва" data-region="msk" data-query="Алтуфьевское кладбище Москва, 85-й км МКАД Москва Москва altufevskoe  Кладбище Кладбища ">
+            <button type="button" class="locate" aria-label="Показать на карте — Алтуфьевское кладбище">22</button>
+            <div><p class="kicker">Кладбище  ·  Москва</p>
+            <h3><a href="../../../baza-znaniy/adresa/kladbishcha/altufevskoe/">Алтуфьевское кладбище</a></h3>
+            <p>Москва, 85-й км МКАД</p>
+            <a class="direct" data-action="institution" href="tel:+74996100000">+7 (499) 610-00-00</a><small>Единая круглосуточная линия ГБУ «Ритуал»</small>
+            <div class="actions"><a href="../../../baza-znaniy/adresa/kladbishcha/altufevskoe/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.907047%2C37.59418&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="55.634624" data-lng="37.734776" data-name="Борисовское кладбище" data-city="Москва" data-region="msk" data-query="Борисовское кладбище Москва, ул. Борисовские пруды, вл. 4 Москва Москва borisovskoe  Кладбище Кладбища ">
+            <button type="button" class="locate" aria-label="Показать на карте — Борисовское кладбище">23</button>
+            <div><p class="kicker">Кладбище  ·  Москва</p>
+            <h3><a href="../../../baza-znaniy/adresa/kladbishcha/borisovskoe/">Борисовское кладбище</a></h3>
+            <p>Москва, ул. Борисовские пруды, вл. 4</p>
+            <a class="direct" data-action="institution" href="tel:+74996100000">+7 (499) 610-00-00</a><small>Единая круглосуточная линия ГБУ «Ритуал»</small>
+            <div class="actions"><a href="../../../baza-znaniy/adresa/kladbishcha/borisovskoe/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.634624%2C37.734776&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="55.845254" data-lng="37.591351" data-name="Владыкинское кладбище" data-city="Москва" data-region="msk" data-query="Владыкинское кладбище Москва, ул. Станционная, вл. 8а Москва Москва vladykinskoe  Кладбище Кладбища ">
+            <button type="button" class="locate" aria-label="Показать на карте — Владыкинское кладбище">24</button>
+            <div><p class="kicker">Кладбище  ·  Москва</p>
+            <h3><a href="../../../baza-znaniy/adresa/kladbishcha/vladykinskoe/">Владыкинское кладбище</a></h3>
+            <p>Москва, ул. Станционная, вл. 8а</p>
+            <a class="direct" data-action="institution" href="tel:+74996100000">+7 (499) 610-00-00</a><small>Единая круглосуточная линия ГБУ «Ритуал»</small>
+            <div class="actions"><a href="../../../baza-znaniy/adresa/kladbishcha/vladykinskoe/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.845254%2C37.591351&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="55.983444" data-lng="37.256566" data-name="Зеленоградское (Центральное) кладбище" data-city="Зеленоград" data-region="msk" data-query="Зеленоградское (Центральное) кладбище Москва, Зеленоград, проезд 4921, д. 3, стр. 1–2 Зеленоград Москва zelenogradskoe-tsentralnoe  Кладбище Кладбища ">
+            <button type="button" class="locate" aria-label="Показать на карте — Зеленоградское (Центральное) кладбище">25</button>
+            <div><p class="kicker">Кладбище  ·  Зеленоград</p>
+            <h3><a href="../../../baza-znaniy/adresa/kladbishcha/zelenogradskoe-tsentralnoe/">Зеленоградское (Центральное) кладбище</a></h3>
+            <p>Москва, Зеленоград, проезд 4921, д. 3, стр. 1–2</p>
+            <a class="direct" data-action="institution" href="tel:+74996100000">+7 (499) 610-00-00</a><small>Единая круглосуточная линия ГБУ «Ритуал»</small>
+            <div class="actions"><a href="../../../baza-znaniy/adresa/kladbishcha/zelenogradskoe-tsentralnoe/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.983444%2C37.256566&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="55.732028" data-lng="37.691046" data-name="Калитниковское кладбище" data-city="Москва" data-region="msk" data-query="Калитниковское кладбище Москва, Большой Калитниковский проезд, д. 11 Москва Москва kalitnikovskoe  Кладбище Кладбища ">
+            <button type="button" class="locate" aria-label="Показать на карте — Калитниковское кладбище">26</button>
+            <div><p class="kicker">Кладбище  ·  Москва</p>
+            <h3><a href="../../../baza-znaniy/adresa/kladbishcha/kalitnikovskoe/">Калитниковское кладбище</a></h3>
+            <p>Москва, Большой Калитниковский проезд, д. 11</p>
+            <a class="direct" data-action="institution" href="tel:+74996100000">+7 (499) 610-00-00</a><small>Единая круглосуточная линия ГБУ «Ритуал»</small>
+            <div class="actions"><a href="../../../baza-znaniy/adresa/kladbishcha/kalitnikovskoe/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.732028%2C37.691046&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="55.571164" data-lng="37.581487" data-name="Качаловское кладбище" data-city="Москва" data-region="msk" data-query="Качаловское кладбище Москва, Северное Бутово, МКР-5, ул. Старокачаловская, вл. 8а Москва Москва kachalovskoe  Кладбище Кладбища ">
+            <button type="button" class="locate" aria-label="Показать на карте — Качаловское кладбище">27</button>
+            <div><p class="kicker">Кладбище  ·  Москва</p>
+            <h3><a href="../../../baza-znaniy/adresa/kladbishcha/kachalovskoe/">Качаловское кладбище</a></h3>
+            <p>Москва, Северное Бутово, МКР-5, ул. Старокачаловская, вл. 8а</p>
+            <a class="direct" data-action="institution" href="tel:+74996100000">+7 (499) 610-00-00</a><small>Единая круглосуточная линия ГБУ «Ритуал»</small>
+            <div class="actions"><a href="../../../baza-znaniy/adresa/kladbishcha/kachalovskoe/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.571164%2C37.581487&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="55.619813" data-lng="37.638503" data-name="Котляковское кладбище" data-city="Москва" data-region="msk" data-query="Котляковское кладбище Москва, ул. Деловая, вл. 21 Москва Москва kotlyakovskoe  Кладбище Кладбища ">
+            <button type="button" class="locate" aria-label="Показать на карте — Котляковское кладбище">28</button>
+            <div><p class="kicker">Кладбище  ·  Москва</p>
+            <h3><a href="../../../baza-znaniy/adresa/kladbishcha/kotlyakovskoe/">Котляковское кладбище</a></h3>
+            <p>Москва, ул. Деловая, вл. 21</p>
+            <a class="direct" data-action="institution" href="tel:+74996100000">+7 (499) 610-00-00</a><small>Единая круглосуточная линия ГБУ «Ритуал»</small>
+            <div class="actions"><a href="../../../baza-znaniy/adresa/kladbishcha/kotlyakovskoe/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.619813%2C37.638503&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="55.79387" data-lng="37.598097" data-name="Миусское кладбище" data-city="Москва" data-region="msk" data-query="Миусское кладбище Москва, ул. Сущёвский Вал, вл. 19 Москва Москва miusskoe  Кладбище Кладбища ">
+            <button type="button" class="locate" aria-label="Показать на карте — Миусское кладбище">29</button>
+            <div><p class="kicker">Кладбище  ·  Москва</p>
+            <h3><a href="../../../baza-znaniy/adresa/kladbishcha/miusskoe/">Миусское кладбище</a></h3>
+            <p>Москва, ул. Сущёвский Вал, вл. 19</p>
+            <a class="direct" data-action="institution" href="tel:+74996100000">+7 (499) 610-00-00</a><small>Единая круглосуточная линия ГБУ «Ритуал»</small>
+            <div class="actions"><a href="../../../baza-znaniy/adresa/kladbishcha/miusskoe/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.79387%2C37.598097&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="55.816465" data-lng="37.612955" data-name="Останкинское кладбище" data-city="Москва" data-region="msk" data-query="Останкинское кладбище Москва, Прудовый пр., вл. 11 Москва Москва ostankinskoe  Кладбище Кладбища ">
+            <button type="button" class="locate" aria-label="Показать на карте — Останкинское кладбище">30</button>
+            <div><p class="kicker">Кладбище  ·  Москва</p>
+            <h3><a href="../../../baza-znaniy/adresa/kladbishcha/ostankinskoe/">Останкинское кладбище</a></h3>
+            <p>Москва, Прудовый пр., вл. 11</p>
+            <a class="direct" data-action="institution" href="tel:+74996100000">+7 (499) 610-00-00</a><small>Единая круглосуточная линия ГБУ «Ритуал»</small>
+            <div class="actions"><a href="../../../baza-znaniy/adresa/kladbishcha/ostankinskoe/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.816465%2C37.612955&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="55.741865" data-lng="37.83854" data-name="Перовское кладбище" data-city="Москва" data-region="msk" data-query="Перовское кладбище Москва, ул. Кетчерская, вл. 20 Москва Москва perovskoe  Кладбище Кладбища ">
+            <button type="button" class="locate" aria-label="Показать на карте — Перовское кладбище">31</button>
+            <div><p class="kicker">Кладбище  ·  Москва</p>
+            <h3><a href="../../../baza-znaniy/adresa/kladbishcha/perovskoe/">Перовское кладбище</a></h3>
+            <p>Москва, ул. Кетчерская, вл. 20</p>
+            <a class="direct" data-action="institution" href="tel:+74996100000">+7 (499) 610-00-00</a><small>Единая круглосуточная линия ГБУ «Ритуал»</small>
+            <div class="actions"><a href="../../../baza-znaniy/adresa/kladbishcha/perovskoe/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.741865%2C37.83854&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="55.595282" data-lng="37.63235" data-name="Покровское кладбище" data-city="Москва" data-region="msk" data-query="Покровское кладбище Москва, ул. Подольских курсантов, вл. 24 Москва Москва pokrovskoe  Кладбище Кладбища ">
+            <button type="button" class="locate" aria-label="Показать на карте — Покровское кладбище">32</button>
+            <div><p class="kicker">Кладбище  ·  Москва</p>
+            <h3><a href="../../../baza-znaniy/adresa/kladbishcha/pokrovskoe/">Покровское кладбище</a></h3>
+            <p>Москва, ул. Подольских курсантов, вл. 24</p>
+            <a class="direct" data-action="institution" href="tel:+74996100000">+7 (499) 610-00-00</a><small>Единая круглосуточная линия ГБУ «Ритуал»</small>
+            <div class="actions"><a href="../../../baza-znaniy/adresa/kladbishcha/pokrovskoe/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.595282%2C37.63235&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="55.790327" data-lng="37.721355" data-name="Преображенское кладбище" data-city="Москва" data-region="msk" data-query="Преображенское кладбище Москва, Преображенский Вал, вл. 17А Москва Москва preobrazhenskoe  Кладбище Кладбища ">
+            <button type="button" class="locate" aria-label="Показать на карте — Преображенское кладбище">33</button>
+            <div><p class="kicker">Кладбище  ·  Москва</p>
+            <h3><a href="../../../baza-znaniy/adresa/kladbishcha/preobrazhenskoe/">Преображенское кладбище</a></h3>
+            <p>Москва, Преображенский Вал, вл. 17А</p>
+            <a class="direct" data-action="institution" href="tel:+74996100000">+7 (499) 610-00-00</a><small>Единая круглосуточная линия ГБУ «Ритуал»</small>
+            <div class="actions"><a href="../../../baza-znaniy/adresa/kladbishcha/preobrazhenskoe/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.790327%2C37.721355&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="55.799846" data-lng="37.641863" data-name="Пятницкое кладбище" data-city="Москва" data-region="msk" data-query="Пятницкое кладбище Москва, Дроболитейный пер., вл. 3, стр. 5, 9 Москва Москва pyatnitskoe  Кладбище Кладбища ">
+            <button type="button" class="locate" aria-label="Показать на карте — Пятницкое кладбище">34</button>
+            <div><p class="kicker">Кладбище  ·  Москва</p>
+            <h3><a href="../../../baza-znaniy/adresa/kladbishcha/pyatnitskoe/">Пятницкое кладбище</a></h3>
+            <p>Москва, Дроболитейный пер., вл. 3, стр. 5, 9</p>
+            <a class="direct" data-action="institution" href="tel:+74996100000">+7 (499) 610-00-00</a><small>Единая круглосуточная линия ГБУ «Ритуал»</small>
+            <div class="actions"><a href="../../../baza-znaniy/adresa/kladbishcha/pyatnitskoe/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.799846%2C37.641863&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="55.742174" data-lng="37.702984" data-name="Рогожское кладбище" data-city="Москва" data-region="msk" data-query="Рогожское кладбище Москва, ул. Старообрядческая, вл. 31А Москва Москва rogozhskoe  Кладбище Кладбища ">
+            <button type="button" class="locate" aria-label="Показать на карте — Рогожское кладбище">35</button>
+            <div><p class="kicker">Кладбище  ·  Москва</p>
+            <h3><a href="../../../baza-znaniy/adresa/kladbishcha/rogozhskoe/">Рогожское кладбище</a></h3>
+            <p>Москва, ул. Старообрядческая, вл. 31А</p>
+            <a class="direct" data-action="institution" href="tel:+74996100000">+7 (499) 610-00-00</a><small>Единая круглосуточная линия ГБУ «Ритуал»</small>
+            <div class="actions"><a href="../../../baza-znaniy/adresa/kladbishcha/rogozhskoe/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.742174%2C37.702984&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="55.79179" data-lng="37.398931" data-name="Троице-Лыковское кладбище" data-city="Москва" data-region="msk" data-query="Троице-Лыковское кладбище Москва, ул. Твардовского, вл. 12 Москва Москва troitse-lykovskoe  Кладбище Кладбища ">
+            <button type="button" class="locate" aria-label="Показать на карте — Троице-Лыковское кладбище">36</button>
+            <div><p class="kicker">Кладбище  ·  Москва</p>
+            <h3><a href="../../../baza-znaniy/adresa/kladbishcha/troitse-lykovskoe/">Троице-Лыковское кладбище</a></h3>
+            <p>Москва, ул. Твардовского, вл. 12</p>
+            <a class="direct" data-action="institution" href="tel:+74996100000">+7 (499) 610-00-00</a><small>Единая круглосуточная линия ГБУ «Ритуал»</small>
+            <div class="actions"><a href="../../../baza-znaniy/adresa/kladbishcha/troitse-lykovskoe/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.79179%2C37.398931&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="55.600633" data-lng="37.552301" data-name="Ясеневское кладбище" data-city="Москва" data-region="msk" data-query="Ясеневское кладбище Москва, Новоясеневский проспект, вл. 42 Москва Москва yasenevskoe  Кладбище Кладбища ">
+            <button type="button" class="locate" aria-label="Показать на карте — Ясеневское кладбище">37</button>
+            <div><p class="kicker">Кладбище  ·  Москва</p>
+            <h3><a href="../../../baza-znaniy/adresa/kladbishcha/yasenevskoe/">Ясеневское кладбище</a></h3>
+            <p>Москва, Новоясеневский проспект, вл. 42</p>
+            <a class="direct" data-action="institution" href="tel:+74996100000">+7 (499) 610-00-00</a><small>Единая круглосуточная линия ГБУ «Ритуал»</small>
+            <div class="actions"><a href="../../../baza-znaniy/adresa/kladbishcha/yasenevskoe/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.600633%2C37.552301&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="55.88824" data-lng="37.496165" data-name="Бусиновское кладбище" data-city="Москва" data-region="msk" data-query="Бусиновское кладбище Москва, ул. Краснополянская, вл. 18 Москва Москва businovskoe  Кладбище Кладбища ">
+            <button type="button" class="locate" aria-label="Показать на карте — Бусиновское кладбище">38</button>
+            <div><p class="kicker">Кладбище  ·  Москва</p>
+            <h3><a href="../../../baza-znaniy/adresa/kladbishcha/businovskoe/">Бусиновское кладбище</a></h3>
+            <p>Москва, ул. Краснополянская, вл. 18</p>
+            <a class="direct" data-action="institution" href="tel:+74996100000">+7 (499) 610-00-00</a><small>Единая круглосуточная линия ГБУ «Ритуал»</small>
+            <div class="actions"><a href="../../../baza-znaniy/adresa/kladbishcha/businovskoe/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.88824%2C37.496165&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="55.499712152993" data-lng="37.322312301513" data-name="Ватутинское кладбище" data-city="Москва" data-region="msk" data-query="Ватутинское кладбище Москва, поселение Десеновское, д. Ватутинки Москва Москва vatutinskoe  Кладбище Кладбища ">
+            <button type="button" class="locate" aria-label="Показать на карте — Ватутинское кладбище">39</button>
+            <div><p class="kicker">Кладбище  ·  Москва</p>
+            <h3><a href="../../../baza-znaniy/adresa/kladbishcha/vatutinskoe/">Ватутинское кладбище</a></h3>
+            <p>Москва, поселение Десеновское, д. Ватутинки</p>
+            <a class="direct" data-action="institution" href="tel:+74996100000">+7 (499) 610-00-00</a><small>Единая круглосуточная линия ГБУ «Ритуал»</small>
+            <div class="actions"><a href="../../../baza-znaniy/adresa/kladbishcha/vatutinskoe/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.499712152993%2C37.322312301513&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="55.723759" data-lng="37.798915" data-name="Вешняковское кладбище" data-city="Москва" data-region="msk" data-query="Вешняковское кладбище Москва, ул. Юности, д. 17 Москва Москва veshnyakovskoe  Кладбище Кладбища ">
+            <button type="button" class="locate" aria-label="Показать на карте — Вешняковское кладбище">40</button>
+            <div><p class="kicker">Кладбище  ·  Москва</p>
+            <h3><a href="../../../baza-znaniy/adresa/kladbishcha/veshnyakovskoe/">Вешняковское кладбище</a></h3>
+            <p>Москва, ул. Юности, д. 17</p>
+            <a class="direct" data-action="institution" href="tel:+74996100000">+7 (499) 610-00-00</a><small>Единая круглосуточная линия ГБУ «Ритуал»</small>
+            <div class="actions"><a href="../../../baza-znaniy/adresa/kladbishcha/veshnyakovskoe/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.723759%2C37.798915&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="55.495384" data-lng="37.596417" data-name="Захарьинское кладбище" data-city="Москва" data-region="msk" data-query="Захарьинское кладбище Москва, д. Захарьино, ул. Николая Сироткина, стр.1 Москва Москва zakharinskoe  Кладбище Кладбища ">
+            <button type="button" class="locate" aria-label="Показать на карте — Захарьинское кладбище">41</button>
+            <div><p class="kicker">Кладбище  ·  Москва</p>
+            <h3><a href="../../../baza-znaniy/adresa/kladbishcha/zakharinskoe/">Захарьинское кладбище</a></h3>
+            <p>Москва, д. Захарьино, ул. Николая Сироткина, стр.1</p>
+            <a class="direct" data-action="institution" href="tel:+74996100000">+7 (499) 610-00-00</a><small>Единая круглосуточная линия ГБУ «Ритуал»</small>
+            <div class="actions"><a href="../../../baza-znaniy/adresa/kladbishcha/zakharinskoe/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.495384%2C37.596417&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="55.62575" data-lng="37.263097" data-name="Изваринское кладбище" data-city="Москва" data-region="msk" data-query="Изваринское кладбище Москва, поселение Внуковское, дер. Изварино Москва Москва izvarinskoe  Кладбище Кладбища ">
+            <button type="button" class="locate" aria-label="Показать на карте — Изваринское кладбище">42</button>
+            <div><p class="kicker">Кладбище  ·  Москва</p>
+            <h3><a href="../../../baza-znaniy/adresa/kladbishcha/izvarinskoe/">Изваринское кладбище</a></h3>
+            <p>Москва, поселение Внуковское, дер. Изварино</p>
+            <a class="direct" data-action="institution" href="tel:+74996100000">+7 (499) 610-00-00</a><small>Единая круглосуточная линия ГБУ «Ритуал»</small>
+            <div class="actions"><a href="../../../baza-znaniy/adresa/kladbishcha/izvarinskoe/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.62575%2C37.263097&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="55.562827139659" data-lng="37.406572544922" data-name="Летовское кладбище" data-city="Москва" data-region="msk" data-query="Летовское кладбище Москва, поселение Сосенское, дер. Летово Москва Москва letovskoe  Кладбище Кладбища ">
+            <button type="button" class="locate" aria-label="Показать на карте — Летовское кладбище">43</button>
+            <div><p class="kicker">Кладбище  ·  Москва</p>
+            <h3><a href="../../../baza-znaniy/adresa/kladbishcha/letovskoe/">Летовское кладбище</a></h3>
+            <p>Москва, поселение Сосенское, дер. Летово</p>
+            <a class="direct" data-action="institution" href="tel:+74996100000">+7 (499) 610-00-00</a><small>Единая круглосуточная линия ГБУ «Ритуал»</small>
+            <div class="actions"><a href="../../../baza-znaniy/adresa/kladbishcha/letovskoe/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.562827139659%2C37.406572544922&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="55.608641033508" data-lng="37.44188539685" data-name="Николо-Хованское кладбище" data-city="Москва" data-region="msk" data-query="Николо-Хованское кладбище Москва, поселение Сосенское, в районе Николо-Хованского кл., уч.27 Москва Москва nikolo-khovanskoe  Кладбище Кладбища ">
+            <button type="button" class="locate" aria-label="Показать на карте — Николо-Хованское кладбище">44</button>
+            <div><p class="kicker">Кладбище  ·  Москва</p>
+            <h3><a href="../../../baza-znaniy/adresa/kladbishcha/nikolo-khovanskoe/">Николо-Хованское кладбище</a></h3>
+            <p>Москва, поселение Сосенское, в районе Николо-Хованского кл., уч.27</p>
+            <a class="direct" data-action="institution" href="tel:+74996100000">+7 (499) 610-00-00</a><small>Единая круглосуточная линия ГБУ «Ритуал»</small>
+            <div class="actions"><a href="../../../baza-znaniy/adresa/kladbishcha/nikolo-khovanskoe/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.608641033508%2C37.44188539685&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="55.606934" data-lng="37.695025" data-name="Ореховское кладбище" data-city="Москва" data-region="msk" data-query="Ореховское кладбище Москва, Шипиловский проезд, вл. 20 Москва Москва orekhovskoe  Кладбище Кладбища ">
+            <button type="button" class="locate" aria-label="Показать на карте — Ореховское кладбище">45</button>
+            <div><p class="kicker">Кладбище  ·  Москва</p>
+            <h3><a href="../../../baza-znaniy/adresa/kladbishcha/orekhovskoe/">Ореховское кладбище</a></h3>
+            <p>Москва, Шипиловский проезд, вл. 20</p>
+            <a class="direct" data-action="institution" href="tel:+74996100000">+7 (499) 610-00-00</a><small>Единая круглосуточная линия ГБУ «Ритуал»</small>
+            <div class="actions"><a href="../../../baza-znaniy/adresa/kladbishcha/orekhovskoe/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.606934%2C37.695025&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="55.631574" data-lng="37.378099" data-name="Орловское кладбище" data-city="Москва" data-region="msk" data-query="Орловское кладбище Москва, ул. Староорловская Москва Москва orlovskoe  Кладбище Кладбища ">
+            <button type="button" class="locate" aria-label="Показать на карте — Орловское кладбище">46</button>
+            <div><p class="kicker">Кладбище  ·  Москва</p>
+            <h3><a href="../../../baza-znaniy/adresa/kladbishcha/orlovskoe/">Орловское кладбище</a></h3>
+            <p>Москва, ул. Староорловская</p>
+            <a class="direct" data-action="institution" href="tel:+74996100000">+7 (499) 610-00-00</a><small>Единая круглосуточная линия ГБУ «Ритуал»</small>
+            <div class="actions"><a href="../../../baza-znaniy/adresa/kladbishcha/orlovskoe/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.631574%2C37.378099&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="55.656595" data-lng="37.34355" data-name="Переделкинское кладбище" data-city="Москва" data-region="msk" data-query="Переделкинское кладбище Москва, поселение Внуковское, ДСК &quot;Мичуринец&quot; Москва Москва peredelkinskoe  Кладбище Кладбища ">
+            <button type="button" class="locate" aria-label="Показать на карте — Переделкинское кладбище">47</button>
+            <div><p class="kicker">Кладбище  ·  Москва</p>
+            <h3><a href="../../../baza-znaniy/adresa/kladbishcha/peredelkinskoe/">Переделкинское кладбище</a></h3>
+            <p>Москва, поселение Внуковское, ДСК "Мичуринец"</p>
+            <a class="direct" data-action="institution" href="tel:+74996100000">+7 (499) 610-00-00</a><small>Единая круглосуточная линия ГБУ «Ритуал»</small>
+            <div class="actions"><a href="../../../baza-znaniy/adresa/kladbishcha/peredelkinskoe/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.656595%2C37.34355&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="55.586466" data-lng="37.376797" data-name="Передельцевское кладбище" data-city="Москва" data-region="msk" data-query="Передельцевское кладбище Москва, поселение Московский, г. Московский Москва Москва peredeltsevskoe  Кладбище Кладбища ">
+            <button type="button" class="locate" aria-label="Показать на карте — Передельцевское кладбище">48</button>
+            <div><p class="kicker">Кладбище  ·  Москва</p>
+            <h3><a href="../../../baza-znaniy/adresa/kladbishcha/peredeltsevskoe/">Передельцевское кладбище</a></h3>
+            <p>Москва, поселение Московский, г. Московский</p>
+            <a class="direct" data-action="institution" href="tel:+74996100000">+7 (499) 610-00-00</a><small>Единая круглосуточная линия ГБУ «Ритуал»</small>
+            <div class="actions"><a href="../../../baza-znaniy/adresa/kladbishcha/peredeltsevskoe/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.586466%2C37.376797&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="55.559964713183" data-lng="37.451883532254" data-name="Сосенское кладбище" data-city="Москва" data-region="msk" data-query="Сосенское кладбище Москва, поселение Сосенское, д. Сосенки Москва Москва sosenskoe  Кладбище Кладбища ">
+            <button type="button" class="locate" aria-label="Показать на карте — Сосенское кладбище">49</button>
+            <div><p class="kicker">Кладбище  ·  Москва</p>
+            <h3><a href="../../../baza-znaniy/adresa/kladbishcha/sosenskoe/">Сосенское кладбище</a></h3>
+            <p>Москва, поселение Сосенское, д. Сосенки</p>
+            <a class="direct" data-action="institution" href="tel:+74996100000">+7 (499) 610-00-00</a><small>Единая круглосуточная линия ГБУ «Ритуал»</small>
+            <div class="actions"><a href="../../../baza-znaniy/adresa/kladbishcha/sosenskoe/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.559964713183%2C37.451883532254&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="55.6133" data-lng="37.62448" data-name="Старо-Покровское кладбище" data-city="Москва" data-region="msk" data-query="Старо-Покровское кладбище Москва, 1-й Дорожный проезд, вл. 10 Москва Москва staro-pokrovskoe  Кладбище Кладбища ">
+            <button type="button" class="locate" aria-label="Показать на карте — Старо-Покровское кладбище">50</button>
+            <div><p class="kicker">Кладбище  ·  Москва</p>
+            <h3><a href="../../../baza-znaniy/adresa/kladbishcha/staro-pokrovskoe/">Старо-Покровское кладбище</a></h3>
+            <p>Москва, 1-й Дорожный проезд, вл. 10</p>
+            <a class="direct" data-action="institution" href="tel:+74996100000">+7 (499) 610-00-00</a><small>Единая круглосуточная линия ГБУ «Ритуал»</small>
+            <div class="actions"><a href="../../../baza-znaniy/adresa/kladbishcha/staro-pokrovskoe/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.6133%2C37.62448&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="55.559746" data-lng="37.34885" data-name="Филимонковское кладбище" data-city="Москва" data-region="msk" data-query="Филимонковское кладбище Москва, поселение Филимонковское, п. Филимонки Москва Москва filimonkovskoe  Кладбище Кладбища ">
+            <button type="button" class="locate" aria-label="Показать на карте — Филимонковское кладбище">51</button>
+            <div><p class="kicker">Кладбище  ·  Москва</p>
+            <h3><a href="../../../baza-znaniy/adresa/kladbishcha/filimonkovskoe/">Филимонковское кладбище</a></h3>
+            <p>Москва, поселение Филимонковское, п. Филимонки</p>
+            <a class="direct" data-action="institution" href="tel:+74996100000">+7 (499) 610-00-00</a><small>Единая круглосуточная линия ГБУ «Ритуал»</small>
+            <div class="actions"><a href="../../../baza-znaniy/adresa/kladbishcha/filimonkovskoe/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.559746%2C37.34885&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="55.671842523415" data-lng="36.750658835876" data-name="Ястребковское кладбище" data-city="Ястребки" data-region="mo" data-query="Ястребковское кладбище Московская область, Одинцовский район, рядом с дер. Ястребки Ястребки Московская область yastrebkovskoe  Кладбище Кладбища ">
+            <button type="button" class="locate" aria-label="Показать на карте — Ястребковское кладбище">52</button>
+            <div><p class="kicker">Кладбище  ·  Ястребки</p>
+            <h3><a href="../../../baza-znaniy/adresa/kladbishcha/yastrebkovskoe/">Ястребковское кладбище</a></h3>
+            <p>Московская область, Одинцовский район, рядом с дер. Ястребки</p>
+            <a class="direct" data-action="institution" href="tel:+74996100000">+7 (499) 610-00-00</a><small>Единая круглосуточная линия ГБУ «Ритуал»</small>
+            <div class="actions"><a href="../../../baza-znaniy/adresa/kladbishcha/yastrebkovskoe/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.671842523415%2C36.750658835876&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
             </div></article>
         </div>
       </div>
@@ -73,5 +546,14 @@
     <aside class="block wrap help"><div><p class="kicker">Помощь агентства</p><h2>Центр Достойного Прощания</h2><p>Поможем спланировать дорогу от места прощания до кладбища с остановкой у храма, если она нужна.</p>
     <a href="../../../uslugi/pohorony/" class="under">Организация похорон <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
     <div><a class="btn" data-action="agent" href="tel:+74951577629"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h3l2 5-2 2c1 3 3 5 6 6l2-2 5 2v3q0 2-2 2C11 20 4 13 3 5q0-2 2-2Z"/></svg> Позвонить агенту</a><p>+7 (495) 157-76-29  ·  24/7</p></div></aside></main>
-<footer><div class="wrap end"><a href="../../../">Центр Достойного Прощания</a><a href="../../../struktura/">Структура сайта</a><a href="../../../#contacts">Контакты <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></footer>
+<footer><nav class="footlinks wrap" aria-label="Разделы в подвале"><a href="../../../pervye-shagi/">Первые шаги</a><a href="../../../smeta/">Смета</a><a href="../../../baza-znaniy/adresa/">Справочник</a><a href="../../../baza-znaniy/pamyatki/">Памятки</a><a href="../../../poisk/">Поиск</a><a href="../../../karta-sayta/">Все разделы</a><a href="../../../privacy/">Данные сайта</a></nav><div class="wrap end"><a href="../../../">Центр Достойного Прощания</a><a href="../../../kontakty/">Контакты <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a href="tel:+74951577629" data-action="agent">+7 (495) 157-76-29</a></div></footer>
+<dialog id="city-dialog" aria-labelledby="city-title">
+  <button class="circle close" data-close aria-label="Закрыть"><svg aria-hidden="true"><use href="#cross"/></svg></button>
+  <h2 id="city-title">Выберите <em>город</em></h2>
+  <p>Работаем по Москве и всей Московской области.</p>
+  <input id="city-search" type="search" autocomplete="off" placeholder="Начните вводить название" aria-label="Поиск по городу" autofocus>
+  <div id="city-list"></div>
+  <p id="city-empty" hidden>Город не найден. Для других населённых пунктов выберите область.</p>
+  <button id="city-other">Другой населённый пункт Московской области</button>
+</dialog>
 </body></html>

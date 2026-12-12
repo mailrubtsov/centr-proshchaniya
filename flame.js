@@ -68,9 +68,20 @@
     ctx.putImageData(frame, 0, 0);
   }
 
+  let paused = false;
+  const toggle = document.querySelector('.pause-fire');
+  toggle.addEventListener('click', () => {
+    paused = !paused;
+    document.documentElement.classList.toggle('still-mode', paused);
+    toggle.setAttribute('aria-pressed',String(paused));
+    toggle.setAttribute('aria-label', paused ? 'Возобновить движение' : 'Приостановить движение');
+    toggle.firstElementChild.textContent = paused ? '▷' : 'Ⅱ';
+    sync();
+  });
   function sync() {
+    toggle.hidden = reduced.matches;
     cancelAnimationFrame(timer);
-    canvas.hidden = reduced.matches || !visible || document.hidden;
+    canvas.hidden = paused || reduced.matches || !visible || document.hidden;
     if (canvas.hidden || !photo.naturalWidth) return;
     try {
       backdrop ||= sample();

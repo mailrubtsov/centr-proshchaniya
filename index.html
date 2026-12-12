@@ -16,14 +16,16 @@
   <link rel="icon" href="assets/mark.svg">
   <link rel="preload" href="assets/fonts/cormorant-garamond-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/cormorant-italic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="base.css?v=3">
-  <link rel="stylesheet" href="chapters.css?v=3">
-  <link rel="stylesheet" href="header.css?v=3">
-  <link rel="stylesheet" href="motion.css?v=3">
-  <script defer src="motion.js?v=3"></script>
-  <script defer src="flame.js?v=3"></script>
-  <script defer src="city.js?v=3"></script>
-  <script defer src="main.js?v=3"></script>
+  <link rel="stylesheet" href="base.css?v=6">
+  <link rel="stylesheet" href="chapters.css?v=6">
+  <link rel="stylesheet" href="header.css?v=6">
+  <link rel="stylesheet" href="motion.css?v=6">
+  <link rel="stylesheet" href="assets/shared.css?v=6">
+  <script defer src="assets/shared.js?v=6"></script>
+  <script defer src="motion.js?v=6"></script>
+  <script defer src="flame.js?v=6"></script>
+  <script defer src="city.js?v=6"></script>
+  <script defer src="main.js?v=6"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -78,9 +80,9 @@
     </a>
     <div class="hotline">
       <a class="contact" href="tel:+74951577629">
-        <span>+7 (495) 157-76-29</span><small>Круглосуточно <span>· 24/7</span></small>
+        <span>+7 (495) 157-76-29</span><small>Агентство · 24/7</small>
       </a>
-      <button class="copy-tel" aria-label="Скопировать номер телефона" title="Скопировать номер"><svg aria-hidden="true"><use href="#duplicate"/></svg></button>
+      <button class="copy-tel" aria-label="Скопировать телефон агентства" title="Скопировать номер"><svg aria-hidden="true"><use href="#duplicate"/></svg></button>
       <span class="copy-feedback" role="status"></span>
     </div>
     <button class="menu" aria-controls="navigation" aria-expanded="false" aria-label="Меню">
@@ -88,79 +90,41 @@
     </button>
   </div>
   <nav class="wrap" id="navigation" aria-label="Основное меню">
-    <a href="#first" class="nav-start">Если умер близкий <svg aria-hidden="true"><use href="#arrow"/></svg></a>
-    <div class="nav-group">
-      <button class="nav-trigger" aria-expanded="false" aria-controls="nav-services">Услуги и цены <svg aria-hidden="true"><use href="#chevron"/></svg></button>
-      <div class="mega" id="nav-services" hidden>
-        <div><p class="kicker">Чем мы поможем</p>
-          <button data-dialog="funeral" aria-haspopup="dialog">Организация похорон</button>
-          <button data-dialog="cremation" aria-haspopup="dialog">Кремация</button>
-          <button data-dialog="transport" aria-haspopup="dialog">Перевозка умершего</button>
-        </div>
-        <div><p class="kicker">Стоимость</p>
-          <a href="#services">Цены на услуги</a>
-          <a href="#budget">Как проверить смету</a>
-          <a href="#allowance">Пособие на погребение</a>
-        </div>
-        <a class="mega-photo" href="#services"><img width="380" height="158" src="assets/service-0.webp" loading="lazy" alt=""><span>Услуги и цены <svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
-      </div>
-    </div>
-    <div class="nav-group">
-      <button class="nav-trigger" aria-expanded="false" aria-controls="nav-goods">Ритуальные товары <svg aria-hidden="true"><use href="#chevron"/></svg></button>
-      <div class="mega" id="nav-goods" hidden>
-        <div><p class="kicker">Принадлежности</p>
-          <button data-dialog="coffins" aria-haspopup="dialog">Гробы</button>
-          <button data-dialog="crosses" aria-haspopup="dialog">Кресты</button>
-          <a href="#goods">Все категории</a>
-        </div>
-        <div><p class="kicker">Цветы и оформление</p>
-          <button data-dialog="flowers" aria-haspopup="dialog">Венки</button>
-          <button data-dialog="baskets" aria-haspopup="dialog">Корзины с цветами</button>
-          <a href="#memory">Детали церемонии</a>
-        </div>
-        <a class="mega-photo" href="#goods"><img width="380" height="158" src="assets/goods-4.webp" loading="lazy" alt=""><span>Ритуальные товары <svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
-      </div>
-    </div>
-    <div class="nav-group">
-      <button class="nav-trigger" aria-expanded="false" aria-controls="nav-help">Полезная информация <svg aria-hidden="true"><use href="#chevron"/></svg></button>
-      <div class="mega" id="nav-help" hidden>
-        <div><p class="kicker">Если умер близкий</p>
-          <a href="#first">Первые шаги</a>
-          <a href="#documents">Какие документы нужны</a>
-          <a href="#away">Прощание в другом городе</a>
-        </div>
-        <div><p class="kicker">Вопросы и ответы</p>
-          <a href="#talk">Первый звонок агенту</a>
-          <a href="#budget">Смета на похороны</a>
-          <a href="#allowance">Пособие на погребение</a>
-        </div>
-        <a class="all-answers" href="#help">Все вопросы и ответы</a>
-        <a class="mega-photo" href="#help"><img width="380" height="158" src="assets/service-1.webp" loading="lazy" alt=""><span>Полезная информация <svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
-      </div>
-    </div>
-    <div class="nav-group">
-      <button class="nav-trigger" aria-expanded="false" aria-controls="nav-about">Об агентстве <svg aria-hidden="true"><use href="#chevron"/></svg></button>
-      <div class="mega" id="nav-about" hidden>
-        <div><p class="kicker">Наш центр</p>
-          <a href="#about">О нас</a>
-          <a href="#memory">Как учесть пожелания семьи</a>
-          <a href="https://yandex.ru/maps/org/tsentr_dostoynogo_proshchaniya/50511127882/">Фото и отзывы на Яндексе ↗</a>
-        </div>
-        <div><p class="kicker">Связаться с нами</p>
-          <a href="tel:+74951577629">+7 (495) 157-76-29</a>
-          <a href="https://yandex.ru/maps/org/tsentr_dostoynogo_proshchaniya/50511127882/">Мытищи, ул. Матросова, 13 ↗</a>
-          <a href="#contacts">Контакты</a>
-        </div>
-        <a class="mega-photo" href="#about"><img width="380" height="158" src="assets/hall.webp" loading="lazy" alt=""><span>Об агентстве <svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
-      </div>
-    </div>
-    <a href="#contacts">Контакты</a>
-    <div class="mobile-links">
-      <a href="tel:+74951577629"><svg aria-hidden="true"><use href="#phone"/></svg> Позвонить агенту</a>
-      <a href="https://yandex.ru/maps/org/tsentr_dostoynogo_proshchaniya/50511127882/"><svg aria-hidden="true"><use href="#pin"/></svg> Мытищи, ул. Матросова, 13</a>
-      <button class="copy-tel"><svg aria-hidden="true"><use href="#duplicate"/></svg> Скопировать номер</button><span class="copy-feedback" role="status"></span>
-    </div>
-  </nav>
+ <a href="pervye-shagi/" class="nav-start">Если умер близкий <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+ <div class="nav-group">
+  <button class="nav-trigger" aria-expanded="false" aria-controls="nav-services">Услуги<svg aria-hidden="true"><use href="#chevron"/></svg></button>
+  <div class="mega" id="nav-services" hidden>
+    <div><p class="kicker">Организация</p><a href="uslugi/pohorony/">Похороны</a><a href="uslugi/kremaciya/">Кремация</a><a href="uslugi/perevozka/">Перевозка</a><a href="uslugi/agent/">Выезд агента</a></div><div><p class="kicker">Стоимость</p><a href="ceny/">Как узнать цену</a><a href="smeta/">Составить смету</a><a href="uslugi/dokumenty/">Помощь с документами</a><a href="uslugi/">Все услуги</a></div>
+    <a class="mega-photo" href="uslugi/"><img width="380" height="158" src="assets/service-0.webp" loading="lazy" alt=""><span>Услуги <svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
+  </div></div>
+<div class="nav-group">
+  <button class="nav-trigger" aria-expanded="false" aria-controls="nav-goods">Товары<svg aria-hidden="true"><use href="#chevron"/></svg></button>
+  <div class="mega" id="nav-goods" hidden>
+    <div><p class="kicker">Принадлежности</p><a href="katalog/groby/">Гробы</a><a href="katalog/kresty/">Кресты</a><a href="katalog/urny/">Урны</a><a href="katalog/prinadlezhnosti/">Текстиль и одежда</a></div><div><p class="kicker">Оформление</p><a href="katalog/venki/">Венки</a><a href="katalog/korziny/">Корзины с цветами</a><a href="katalog/">Все категории</a></div>
+    <a class="mega-photo" href="katalog/"><img width="380" height="158" src="assets/goods-4.webp" loading="lazy" alt=""><span>Товары <svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
+  </div></div>
+<div class="nav-group">
+  <button class="nav-trigger" aria-expanded="false" aria-controls="nav-map">Адреса и карта<svg aria-hidden="true"><use href="#chevron"/></svg></button>
+  <div class="mega" id="nav-map" hidden>
+    <div><p class="kicker">Где найти</p><a href="baza-znaniy/adresa/morgi/">Морги</a><a href="baza-znaniy/adresa/krematorii/">Крематории</a><a href="baza-znaniy/adresa/kladbishcha/">Кладбища</a><a href="baza-znaniy/adresa/hramy/">Храмы</a></div><div><p class="kicker">Перед поездкой</p><a href="baza-znaniy/adresa/zaly/">Залы прощания</a><a href="baza-znaniy/adresa/kolumbarii/">Колумбарии</a><a href="baza-znaniy/adresa/">Все адреса на карте</a><a href="baza-znaniy/pamyatki/v-morg/">Что взять в морг</a></div>
+    <a class="mega-photo" href="baza-znaniy/adresa/"><img width="380" height="158" src="assets/hall.webp" loading="lazy" alt=""><span>Адреса и карта <svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
+  </div></div>
+<div class="nav-group">
+  <button class="nav-trigger" aria-expanded="false" aria-controls="nav-help">База знаний<svg aria-hidden="true"><use href="#chevron"/></svg></button>
+  <div class="mega" id="nav-help" hidden>
+    <div><p class="kicker">С чего начать</p><a href="pervye-shagi/">Первые действия</a><a href="baza-znaniy/pamyatki/registraciya/">Регистрация смерти</a><a href="baza-znaniy/pamyatki/posobie/">Пособие</a><a href="baza-znaniy/pamyatki/zashchita/">Как избежать навязывания</a></div><div><p class="kicker">Планирование</p><a href="baza-znaniy/pamyatki/vybor/">Похороны или кремация</a><a href="baza-znaniy/pamyatki/tradicii/">Традиции</a><a href="baza-znaniy/pamyatki/">Все памятки</a><a href="baza-znaniy/">База знаний</a></div>
+    <a class="mega-photo" href="baza-znaniy/"><img width="380" height="158" src="assets/memory.webp" loading="lazy" alt=""><span>База знаний <svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
+  </div></div>
+<div class="nav-group">
+  <button class="nav-trigger" aria-expanded="false" aria-controls="nav-about">Агентство<svg aria-hidden="true"><use href="#chevron"/></svg></button>
+  <div class="mega" id="nav-about" hidden>
+    <div><p class="kicker">Наш центр</p><a href="o-centre/">О нас</a><a href="geografiya/">Где мы работаем</a><a href="#memory">Пожелания семьи</a></div><div><p class="kicker">Контакты</p><a href="kontakty/">Офис в Мытищах</a><a href="kontakty/ispravlenie/">Сообщить об ошибке</a><a href="kontakty/">Контакты агентства</a></div>
+    <a class="mega-photo" href="o-centre/"><img width="380" height="158" src="assets/agency.webp" loading="lazy" alt=""><span>Агентство <svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
+  </div></div>
+  <a href="kontakty/">Контакты</a>
+  <a class="site-search" href="poisk/" aria-label="Поиск по сайту"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Поиск</span></a>
+  <div class="mobile-links"><a href="tel:+74951577629">Позвонить агенту</a><button class="copy-tel">Скопировать номер</button><span class="copy-feedback" role="status"></span></div>
+ </nav><noscript><a class="fallback-nav" href="karta-sayta/">Все разделы сайта</a></noscript>
 </header>
 
 <main id="main">
@@ -184,6 +148,7 @@
         <span><small>Если умер близкий</small>С чего начать?</span>
         <span class="circle"><svg aria-hidden="true"><use href="#arrow"/></svg></span>
       </a>
+      <button class="pause-fire" aria-label="Приостановить движение" aria-pressed="false" hidden><span aria-hidden="true">Ⅱ</span></button>
       <a class="down circle" href="#services" aria-label="Перейти к услугам и ценам"><svg aria-hidden="true"><use href="#arrow"/></svg></a>
     </div>
   </section>
@@ -257,7 +222,7 @@
       </div>
       <div class="guide-foot">
         <a class="link-arrow" href="tel:+74951577629"><svg aria-hidden="true"><use href="#phone"/></svg> Позвонить агенту</a>
-        <a href="https://ritual.mos.ru/procedure">Памятка города Москвы <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a href="pervye-shagi/">Все четыре ситуации <svg aria-hidden="true"><use href="#arrow"/></svg></a>
         <a href="https://50.mchs.gov.ru/deyatelnost/press-centr/novosti/5715315">Рекомендации МЧС <svg aria-hidden="true"><use href="#arrow"/></svg></a>
         <button id="print-guide"><svg aria-hidden="true"><use href="#print"/></svg> Распечатать</button>
       </div>
@@ -271,21 +236,21 @@
         <p class="kicker" data-reveal>Услуги и цены</p>
         <h2 data-reveal>Как мы <em>поможем</em></h2>
         <div class="rows" data-reveal>
-          <button class="row is-current" data-dialog="funeral" commandfor="funeral" command="show-modal" data-service="0" aria-haspopup="dialog">
+          <a href="uslugi/pohorony/" class="row is-current" data-service="0">
             <img width="860" height="484" alt="" loading="lazy" src="assets/service-0.webp">
-            <span class="name">Организация похорон</span><span class="price">от 35 000 ₽</span><svg aria-hidden="true"><use href="#arrow"/></svg>
-          </button>
-          <button class="row" data-dialog="cremation" commandfor="cremation" command="show-modal" data-service="1" aria-haspopup="dialog">
+            <span class="name">Организация похорон</span><span class="price">Подробнее</span><svg aria-hidden="true"><use href="#arrow"/></svg>
+          </a>
+          <a href="uslugi/kremaciya/" class="row" data-service="1">
             <img width="860" height="484" alt="" loading="lazy" src="assets/service-1.webp">
-            <span class="name">Кремация</span><span class="price">от 25 000 ₽</span><svg aria-hidden="true"><use href="#arrow"/></svg>
-          </button>
-          <button class="row" data-dialog="transport" commandfor="transport" command="show-modal" data-service="2" aria-haspopup="dialog">
+            <span class="name">Кремация</span><span class="price">Подробнее</span><svg aria-hidden="true"><use href="#arrow"/></svg>
+          </a>
+          <a href="uslugi/perevozka/" class="row" data-service="2">
             <img width="860" height="484" alt="" loading="lazy" src="assets/service-2.webp">
-            <span class="name">Перевозка умершего</span><span class="price">от 20 000 ₽</span><svg aria-hidden="true"><use href="#arrow"/></svg>
-          </button>
+            <span class="name">Перевозка умершего</span><span class="price">Подробнее</span><svg aria-hidden="true"><use href="#arrow"/></svg>
+          </a>
         </div>
-        <p class="note">Итоговую стоимость рассчитаем с вами. На неё влияют место прощания, маршрут и выбранные принадлежности.</p>
-        <a class="link-arrow" href="tel:+74951577629">Обсудить смету с агентом <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <p class="note"><a href="ceny/">Ориентиры стоимости</a> помогут подготовиться к звонку. Итог зависит от места прощания, маршрута и выбранных принадлежностей.</p>
+        <a class="link-arrow" href="smeta/">Составить смету расходов <svg aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
       <div class="illustrations" data-reveal="photo">
         <figure data-illustration="0" class="is-current" aria-hidden="false">
@@ -304,11 +269,25 @@
     </div>
   </section>
 
+  <section id="directory-home" class="chapter">
+    <div class="wrap atlas-teaser">
+      <div>
+        <p class="kicker">Справочник Москвы и области</p>
+        <h2>Адреса <em>и телефоны</em></h2>
+        <p>Уточните время приёма в учреждении и сохраните маршрут для близких.</p>
+        <a class="btn" href="baza-znaniy/adresa/">Открыть карту <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+      <div class="atlas-preview" data-reveal="photo">
+        <a href="baza-znaniy/adresa/morgi/"><small>01</small>Морги <span>39</span><svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="baza-znaniy/adresa/krematorii/"><small>02</small>Крематории <span>3</span><svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="baza-znaniy/adresa/kladbishcha/"><small>03</small>Кладбища <span>52</span><svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="baza-znaniy/adresa/hramy/"><small>04</small>Храмы <span>23</span><svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="baza-znaniy/adresa/zaly/"><small>05</small>Залы прощания <span>3</span><svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="baza-znaniy/adresa/kolumbarii/"><small>06</small>Колумбарии <span>26</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    </div>
+  </section>
   <section class="paper chapter" id="help">
     <div class="wrap help-layout">
       <div class="guide-title">
         <p class="kicker" data-reveal>Памятки для семьи</p>
         <h2 data-reveal>Полезная<br><em>информация</em></h2>
+        <a class="link-arrow" href="baza-znaniy/pamyatki/">Все памятки для семьи <svg aria-hidden="true"><use href="#arrow"/></svg></a>
         <img loading="lazy" src="assets/calla.webp" width="800" height="800" alt="" data-reveal>
       </div>
       <div class="answers">
@@ -318,7 +297,7 @@
       </details>
       <details id="talk">
         <summary>О чём спросить агента при первом звонке?</summary>
-        <div><p>Начните с трёх вопросов. Что нужно сделать сегодня? Когда можно встретиться? Какие расходы уже можно посчитать? Запишите имя агента и время следующего звонка.</p><p>Если встреча нужна дома, назовите район и удобное время. По Московской области выезд бесплатный. Условия выезда по Москве уточните при звонке.</p></div>
+        <div><p>Начните с трёх вопросов. Что нужно сделать сегодня? Когда можно встретиться? Какие расходы уже можно посчитать? Запишите имя агента и время следующего звонка.</p><p>Если встреча нужна дома, назовите район и удобное время. Уточните у агента условия выезда и стоимость до встречи.</p></div>
       </details>
       <details id="budget">
         <summary>Как проверить смету на похороны?</summary>
@@ -385,22 +364,22 @@
         <p>Подберём всё для церемонии.<br>Наличие и цены уточняйте <a href="tel:+74951577629">по телефону</a>.</p>
       </div>
       <div class="products">
-        <button data-dialog="coffins" commandfor="coffins" command="show-modal" aria-haspopup="dialog" data-reveal style="--order:0">
+        <a href="katalog/groby/" data-reveal style="--order:0">
           <span class="frame"><img src="assets/goods-13.webp" width="560" height="420" alt="" loading="lazy"></span>
           <span class="name">Гробы<svg aria-hidden="true"><use href="#arrow"/></svg></span>
-        </button>
-        <button data-dialog="flowers" commandfor="flowers" command="show-modal" aria-haspopup="dialog" data-reveal style="--order:1">
+        </a>
+        <a href="katalog/venki/" data-reveal style="--order:1">
           <span class="frame"><img src="assets/goods-4.webp" width="560" height="420" alt="" loading="lazy"></span>
           <span class="name">Венки<svg aria-hidden="true"><use href="#arrow"/></svg></span>
-        </button>
-        <button data-dialog="baskets" commandfor="baskets" command="show-modal" aria-haspopup="dialog" data-reveal style="--order:2">
+        </a>
+        <a href="katalog/korziny/" data-reveal style="--order:2">
           <span class="frame"><img src="assets/goods-16.webp" width="560" height="420" alt="" loading="lazy"></span>
           <span class="name">Корзины с цветами<svg aria-hidden="true"><use href="#arrow"/></svg></span>
-        </button>
-        <button data-dialog="crosses" commandfor="crosses" command="show-modal" aria-haspopup="dialog" data-reveal style="--order:3">
+        </a>
+        <a href="katalog/kresty/" data-reveal style="--order:3">
           <span class="frame"><img src="assets/goods-12.webp" width="560" height="420" alt="" loading="lazy"></span>
           <span class="name">Кресты<svg aria-hidden="true"><use href="#arrow"/></svg></span>
-        </button>
+        </a>
       </div>
     </div>
   </section>
@@ -413,6 +392,7 @@
     <a class="number" href="tel:+74951577629" data-reveal>+7 (495) 157-76-29</a>
     <a href="https://yandex.ru/maps/org/tsentr_dostoynogo_proshchaniya/50511127882/" class="link-arrow"><svg aria-hidden="true"><use href="#pin"/></svg>Мытищи, ул. Матросова, 13 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
     <div class="location">Место выезда <button data-city-open aria-haspopup="dialog"><span data-city-name>Москва</span><svg aria-hidden="true"><use href="#chevron"/></svg></button></div>
+    <nav class="footlinks wrap" aria-label="Разделы в подвале"><a href="pervye-shagi/">Первые шаги</a><a href="smeta/">Смета</a><a href="baza-znaniy/adresa/">Справочник</a><a href="baza-znaniy/pamyatki/">Памятки</a><a href="poisk/">Поиск</a><a href="karta-sayta/">Все разделы</a><a href="privacy/">Данные сайта</a></nav>
     <div class="end">© Центр Достойного Прощания<a href="#top">Наверх <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
   </div>
 </footer>
@@ -427,64 +407,5 @@
   <button id="city-other">Другой населённый пункт Московской области</button>
 </dialog>
 
-<dialog id="funeral" aria-labelledby="funeral-title">
-  <button class="circle close" data-close commandfor="funeral" command="close" aria-label="Закрыть"><svg aria-hidden="true"><use href="#cross"/></svg></button>
-  <img class="detail service-img" width="860" height="484" alt="" loading="lazy" src="assets/service-0.webp">
-  <h2 id="funeral-title">Организация похорон</h2>
-  <strong>от 35 000 ₽</strong>
-  <p>Вместе с семьёй определим порядок прощания, подберём зал, гроб и цветы. Согласуем время подачи транспорта и маршрут до кладбища.</p>
-  <p>На стоимость влияют выбранные ритуальные принадлежности, место прощания и маршрут.</p>
-  <a class="btn" href="tel:+74951577629"><svg aria-hidden="true"><use href="#phone"/></svg>Позвонить агенту</a>
-</dialog>
-<dialog id="cremation" aria-labelledby="cremation-title">
-  <button class="circle close" data-close commandfor="cremation" command="close" aria-label="Закрыть"><svg aria-hidden="true"><use href="#cross"/></svg></button>
-  <img class="detail service-img" width="860" height="484" alt="" loading="lazy" src="assets/service-1.webp">
-  <h2 id="cremation-title">Кремация</h2>
-  <strong>от 25 000 ₽</strong>
-  <p>Поможем подготовить документы для крематория. Обсудим, нужна ли церемония в зале, подберём урну и согласуем перевозку.</p>
-  <p>Уточните у агента, какие расходы на зал, крематорий и транспорт входят в расчёт.</p>
-  <a class="btn" href="tel:+74951577629"><svg aria-hidden="true"><use href="#phone"/></svg>Позвонить агенту</a>
-</dialog>
-<dialog id="transport" aria-labelledby="transport-title">
-  <button class="circle close" data-close commandfor="transport" command="close" aria-label="Закрыть"><svg aria-hidden="true"><use href="#cross"/></svg></button>
-  <img class="detail service-img" width="860" height="484" alt="" loading="lazy" src="assets/service-2.webp">
-  <h2 id="transport-title">Перевозка умершего</h2>
-  <strong>от 20 000 ₽</strong>
-  <p>Организуем перевозку умершего в другой город («Груз 200»). Подскажем, какие документы понадобятся, и согласуем маршрут и время передачи с принимающей стороной.</p>
-  <p>Для расчёта сообщите агенту города отправления и назначения и желаемую дату.</p>
-  <a class="btn" href="tel:+74951577629"><svg aria-hidden="true"><use href="#phone"/></svg>Позвонить агенту</a>
-</dialog>
-<dialog id="coffins" aria-labelledby="coffins-title">
-  <button class="circle close" data-close commandfor="coffins" command="close" aria-label="Закрыть"><svg aria-hidden="true"><use href="#cross"/></svg></button>
-  <h2 id="coffins-title">Гробы</h2>
-  <img class="detail" loading="lazy" width="560" height="420" alt="Гробы" src="assets/goods-13.webp">
-  <p>Подберём гроб по размеру, материалу и бюджету. Можно выбрать тканевую обивку или полированное дерево.</p>
-  <p>Агент уточнит размеры и расскажет, что входит в комплект.</p>
-  <a class="btn" href="tel:+74951577629"><svg aria-hidden="true"><use href="#phone"/></svg>Позвонить агенту</a>
-</dialog>
-<dialog id="flowers" aria-labelledby="flowers-title">
-  <button class="circle close" data-close commandfor="flowers" command="close" aria-label="Закрыть"><svg aria-hidden="true"><use href="#cross"/></svg></button>
-  <h2 id="flowers-title">Венки</h2>
-  <img class="detail" loading="lazy" width="560" height="420" alt="Венки" src="assets/goods-4.webp">
-  <p>Поможем выбрать размер, форму и цветовую гамму венка, подобрать цветы и составить надпись на ленте.</p>
-  <p>При звонке назовите дату и место прощания.</p>
-  <a class="btn" href="tel:+74951577629"><svg aria-hidden="true"><use href="#phone"/></svg>Позвонить агенту</a>
-</dialog>
-<dialog id="baskets" aria-labelledby="baskets-title">
-  <button class="circle close" data-close commandfor="baskets" command="close" aria-label="Закрыть"><svg aria-hidden="true"><use href="#cross"/></svg></button>
-  <h2 id="baskets-title">Корзины с цветами</h2>
-  <img class="detail" loading="lazy" width="560" height="420" alt="Корзины с цветами" src="assets/goods-16.webp">
-  <p>Подберём корзину из живых или искусственных цветов для зала прощания или возложения.</p>
-  <p>Расскажите агенту о предпочтениях по цвету и размеру композиции.</p>
-  <a class="btn" href="tel:+74951577629"><svg aria-hidden="true"><use href="#phone"/></svg>Позвонить агенту</a>
-</dialog>
-<dialog id="crosses" aria-labelledby="crosses-title">
-  <button class="circle close" data-close commandfor="crosses" command="close" aria-label="Закрыть"><svg aria-hidden="true"><use href="#cross"/></svg></button>
-  <h2 id="crosses-title">Кресты</h2>
-  <img class="detail" loading="lazy" width="560" height="420" alt="Кресты" src="assets/goods-12.webp">
-  <p>Поможем выбрать крест для захоронения и уточнить, как оформить памятную табличку.</p>
-  <p>Агент подскажет доступные варианты и стоимость.</p>
-  <a class="btn" href="tel:+74951577629"><svg aria-hidden="true"><use href="#phone"/></svg>Позвонить агенту</a>
-</dialog>
 </body>
 </html>

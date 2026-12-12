@@ -210,3 +210,5 @@ footer{padding:0}
  .tabs{font-size:14px}
  .map-box{height:345px}
 }
+
+#map .point.cluster{background:#86562e;border:4px double #fff4e3;font-size:15px}#map .point.cluster:hover{background:#553616}

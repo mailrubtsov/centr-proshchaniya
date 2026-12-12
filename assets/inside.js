@@ -13,8 +13,8 @@
 
   $('#share')?.addEventListener('click', async () => {
     const title = $('h1').textContent;
-    const url = location.href.split('?')[0];
-    const text = [title, $('.address').textContent, $('dt').textContent, $('.tel').textContent].join(' · ');
+    const url = location.origin + location.pathname;
+    const text = [title, $('.place-address').textContent, $('dt').textContent, $('.tel').textContent,$('.place-hours').textContent, $('.place-info').textContent, 'Уточните точку входа у учреждения.',...Array.from(document.querySelectorAll('.checklist li'),el=>el.textContent)].join(' · ');
     try {
       if (navigator.share) return await navigator.share({ title, text, url });
       await navigator.clipboard.writeText(text + ' ' + url);
@@ -37,46 +37,96 @@
   let filtered = points;
   let map, layer, selected, good = false;
   const note = $('#map-note');
-  const clean = s => s.toLowerCase().replace(/ё/g,'е').replace(/[^а-яa-z0-9]+/g,' ').trim();
-  const prepare = () => {
-    const params = new URLSearchParams(location.search);
-    if (['msk','mo'].includes(params.get('area'))) area.value = params.get('area');
-    else area.value = '';
-    input.value = '';
-  };
+  const mobile = matchMedia('(max-width:800px)');
+  const toggle = $('.map-toggle');
+  const grid = $('.directory-grid');
+  function openMap(open) {
+    if (!grid) return;
+    grid.classList.toggle('collapsed', mobile.matches && !open);
+    toggle.hidden = !mobile.matches || !window.L;
+    toggle.textContent = open ? 'Скрыть карту' : 'Показать карту';
+    toggle.setAttribute('aria-expanded', String(open));
+    $('#fit').hidden = !open || !window.L || !filtered.length;
+    if(open && map) map.invalidateSize();
+  }
+  if (results) {
+    openMap(!mobile.matches);
+    toggle.addEventListener('click',()=>openMap(grid.classList.contains('collapsed')));
+    mobile.addEventListener('change',()=>openMap(!mobile.matches));
+  }
+  let city = '';
+  const old = history.state?.directory;
+  let rememberTimer;
+  function remember() {
+    const directory = {query: input.value, region:area.value, city, top:results.scrollTop};
+    try { history.replaceState({...history.state, directory},''); } catch {}
+  }
   function filter() {
-    const terms = clean(input.value).split(' ');
+    const term = input.value.trim().toLowerCase();
+    const matches = el=>window.cdpMatch ? cdpMatch(el.dataset.query,term) : el.dataset.query.toLowerCase().includes(term);
     filtered = points.filter(({el}) => {
-      const row = clean(el.dataset.query);
-      el.hidden = Boolean(area.value && el.dataset.region !== area.value) || !terms.every(t => row.includes(t));
+      el.hidden = Boolean(area.value && el.dataset.region !== area.value) || !matches(el);
       el.classList.remove('current');
       return !el.hidden;
     });
+    const priority = city && city !== 'Москва' && city !== 'Московская область';
+    const local = p => priority && p.el.dataset.city === city;
+    filtered.sort((a,b)=>Number(local(b))-Number(local(a)));
+    for (const item of filtered) results.append(item.el);
+    const message = $('.area-note');
+    message.hidden = !priority;
+    if(priority) message.textContent = filtered.some(local) ?
+      'Сначала показаны учреждения вашего города · ' + city :
+      'В городе «'+city+'» совпадений пока нет. Ниже показаны результаты по области.';
     selected = null;
     map?.closePopup();
     results.scrollTop = 0;
     $('.empty').hidden = filtered.length !== 0;
     $('#count').textContent = 'Найдено · ' + filtered.length;
-    $('#fit').hidden = !window.L || !filtered.length;
+    $('#fit').hidden = !window.L || !filtered.length || (mobile.matches && grid.classList.contains('collapsed'));
     for (const link of document.querySelectorAll('.tabs a')) {
-      link.search = area.value ? '?area=' + area.value : '';
+      link.search = !city ? '?area=' + (area.value || 'all') : '';
     }
     if (map) fit();
+    clearTimeout(rememberTimer);
+    rememberTimer = setTimeout(remember, 160);
   }
   if (results) {
-    prepare();
+    const param = new URLSearchParams(location.search).get('area');
+    const useCity = value => {
+      city = value || '';
+      area.value = city ? (city === 'Москва' ? 'msk' : 'mo') : '';
+    };
+    if(old) {
+      area.value=old.region;
+      input.value=old.query;
+      city=old.city;
+    } else if (['msk','mo','all'].includes(param)) area.value = param === 'all' ? '' : param;
+    else {
+      try { useCity(localStorage.getItem('cdp:city')); } catch {}
+    }
     input.addEventListener('input', filter);
+    document.addEventListener('citychange',event=>{
+      history.replaceState(null,'',location.pathname);
+      useCity(event.detail);
+      filter();
+    });
     area.addEventListener('change', () => {
-      history.replaceState(null,'',location.pathname+(area.value?'?area='+area.value:''));
+      city = '';
+      history.replaceState(null,'',location.pathname+'?area='+(area.value||'all'));
       filter();
     });
     $('#clear').addEventListener('click', () => {
-      history.replaceState(null,'',location.pathname);
-      prepare();
+      useCity('');
+      input.value='';
+      history.replaceState(null,'',location.pathname+'?area=all');
       filter();
       input.focus();
     });
     filter();
+    if(old) results.scrollTop=old.top;
+    window.addEventListener('pagehide',remember);
+    results.addEventListener('click',remember);
   }
   if (!window.L) {
     note.hidden = false;
@@ -95,11 +145,14 @@
   const tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom:19, attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
   });
+  tiles.on('loading', () => { good=false; });
+  tiles.on('tileerror', () => { note.hidden = false; });
   tiles.on('tileload', () => { good=true; note.hidden = true; });
   tiles.on('load', () => { note.hidden = good; });
   tiles.addTo(map);
   layer = L.layerGroup().addTo(map);
   function fit() {
+    selected=null;
     map.closePopup();
     if (filtered.length === 1) map.setView(filtered[0].latlng,15,{animate:false});
     else if (filtered.length) map.fitBounds(filtered.map(p => p.latlng),{padding:[44,51],maxZoom:13,animate:false});
@@ -112,6 +165,7 @@
     const el = point.el;
     for (const card of cards) card.classList.toggle('current',card === el);
     if (fromList) {
+      openMap(true);
       map.setView(point.latlng,15,{animate:false});
       if (matchMedia('(max-width:800px)').matches) $('.map-box').scrollIntoView({block:'center',behavior:reduce.matches?'instant':'smooth'});
     } else {
@@ -129,9 +183,27 @@
   }
   function draw() {
     layer.clearLayers();
+    // До масштаба квартала показываем группы, вблизи — отдельные объекты.
+    const groups = [];
+    const clustered = map.getZoom() < 14 && !selected;
+    for (const point of filtered) {
+      const px = map.latLngToLayerPoint(point.latlng);
+      const group = clustered && groups.find(g=>g.px.distanceTo(px)<51);
+      if (group) group.items.push(point);
+      else groups.push({px, items:[point]});
+    }
     // Если точки близко, выносим номер в сторону и соединяем его с адресом.
     const labels = [];
-    for (const point of filtered) {
+    for (const {items} of groups) {
+      const point = items[0];
+      if (items.length>1) {
+        const title = 'Приблизить группу учреждений, всего ' + items.length;
+        const icon = L.divIcon({className:'point cluster', html:String(items.length), iconSize:[42,42]});
+        const marker=L.marker(point.latlng,{icon,title}).addTo(layer);
+        marker.getElement().setAttribute('aria-label',title);
+        marker.on('click',()=>map.setView(point.latlng,Math.min(14,map.getZoom()+2),{animate:!reduce.matches}));
+        continue;
+      }
       const origin = map.latLngToLayerPoint(point.latlng);
       let label = origin;
       for (let k=0; k<40 && labels.some(l => l.distanceTo(label)<39); k++) {
@@ -152,13 +224,13 @@
     $('#fit').addEventListener('click',fit);
   }
   fit();
-  map.on('zoomend',draw);
+  map.on('zoomend',()=>{if(map.getZoom()<14)selected=null;draw();});
   map.on('popupopen', event => {
     const close = event.popup.getElement().querySelector('.leaflet-popup-close-button');
     close?.setAttribute('aria-label','Закрыть');
     close?.setAttribute('title','Закрыть');
   });
   if ('ResizeObserver' in window) {
-    new ResizeObserver(() => { map.invalidateSize(); fit(); }).observe($('#map'));
+    new ResizeObserver(() => { map.invalidateSize(); if(!selected) fit(); }).observe($('#map'));
   }
 })();

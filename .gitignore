@@ -1,3 +1,5 @@
 .DS_Store
 review/
 node_modules/
+
+dist/

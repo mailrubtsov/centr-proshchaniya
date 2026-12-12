@@ -25,7 +25,9 @@
     page.classList.add('intro-skipped');
     intro?.remove();
   }
-  if (!intro || !glow || reduced.matches || scrollY > 0 || (location.hash && location.hash !== '#top')) {
+  let seen = false;
+  try { seen = sessionStorage.getItem("cdp:intro") === "1"; if (intro) sessionStorage.setItem("cdp:intro","1"); } catch {}
+  if (seen || !intro || !glow || reduced.matches || scrollY > 0 || (location.hash && location.hash !== '#top')) {
     skipIntro();
   } else {
     alignFlame();

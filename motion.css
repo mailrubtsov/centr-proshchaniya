@@ -17,7 +17,7 @@
 
   @media (scripting: enabled) {
     .intro-mark {
-      --time: 2.3s;
+      --time: 2.65s;
       --flight: glide var(--time) cubic-bezier(.44, 0, .22, 1) both;
       --flame-height: .65em;
       position: fixed;
@@ -27,9 +27,9 @@
       grid-template: 100% / 100%;
       place-items: center;
       font-size: clamp(80px, 7.5vw, 118px);
-      background: #0c0d0e;
+      background: radial-gradient(ellipse at center,#0c0d0e 0%,#0c0d0ef7 25%,#0c0d0e00 78%);
       overflow: hidden;
-      pointer-events: auto;
+      pointer-events: none;
       opacity: 0;
       visibility: hidden;
       animation: veil var(--time) ease-in-out;
@@ -93,7 +93,7 @@
     }
 
     .intro-mark ~ .mast .brand { animation: soften .68s ease 1.55s backwards; }
-    .intro-mark ~ main :is(.region, .guide, .down, .assist .btn) {
+    .intro-mark ~ main :is(.region, .down) {
       animation: soften .7s ease 1.7s backwards;
     }
     [data-intro] { animation: words .9s var(--ease-light) 1.68s backwards; }

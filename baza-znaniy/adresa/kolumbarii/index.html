@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#101114">
+  <title>Колумбарии Москвы и Московской области | Центр Достойного Прощания</title>
+  <meta name="description" content="Найти учреждение по городу, названию или адресу. Контакты и маршруты на карте.">
+  <meta property="og:title" content="Колумбарии Москвы и Московской области">
+  <meta property="og:description" content="Найти учреждение по городу, названию или адресу. Контакты и маршруты на карте.">
+  <meta property="og:image" content="https://mailrubtsov.github.io/centr-proshchaniya/assets/candle.webp">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Колумбарии Москвы и Московской области","headline":"Колумбарии Москвы и Московской области","description":"Найти учреждение по городу, названию или адресу. Контакты и маршруты на карте.","inLanguage":"ru","publisher":{"@type":"Organization","name":"Центр Достойного Прощания"}}</script>
+  <link rel="icon" href="../../../assets/mark.svg">
+  <link rel="stylesheet" href="../../../base.css?v=6">
+  <link rel="stylesheet" href="../../../assets/vendor/leaflet/leaflet.css">
+  <script defer src="../../../assets/vendor/leaflet/leaflet.js"></script>
+  <link rel="stylesheet" href="../../../assets/inside.css?v=6">
+  <link rel="stylesheet" href="../../../header.css?v=6">
+  <link rel="stylesheet" href="../../../assets/shared.css?v=6">
+  <script defer src="../../../city.js?v=6"></script>
+  <script defer src="../../../main.js?v=6"></script>
+  <script defer src="../../../assets/matching.js?v=6"></script>
+  <script defer src="../../../assets/shared.js?v=6"></script>
+  <script defer src="../../../assets/inside.js?v=6"></script>
+
+</head>
+<body class="inside" id="top">
+<a class="skip" href="#content">Перейти к содержанию</a>
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+  <symbol id="phone" viewBox="0 0 24 24"><path d="M7.5 3H4.4A1.7 1.7 0 0 0 2.7 5c.9 8.4 7.9 15.4 16.3 16.3a1.7 1.7 0 0 0 2-1.7v-3.1a1.6 1.6 0 0 0-1.1-1.5l-3.5-1.2a1.6 1.6 0 0 0-1.7.4l-1.6 1.6a15 15 0 0 1-4.9-4.9l1.6-1.6a1.6 1.6 0 0 0 .4-1.7L9 4.1A1.6 1.6 0 0 0 7.5 3Z"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+  <symbol id="cross" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  <symbol id="duplicate" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M5 16a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2"/></symbol>
+  <symbol id="chevron" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+  <symbol id="print" viewBox="0 0 24 24"><path d="M6 8V3h12v5M6 18H2V8h20v10h-4M6 14h12v7H6zM17 11h1"/></symbol>
+</svg><header class="mast">
+  <div class="wrap mast-top">
+    <div class="place">
+      <button class="city" data-city-open aria-haspopup="dialog" title="Выбрать город" aria-label="Выбрать город, Москва"><svg aria-hidden="true"><use href="#pin"/></svg><span data-city-name>Москва</span><svg aria-hidden="true"><use href="#chevron"/></svg></button>
+      <a class="address" href="https://yandex.ru/maps/org/tsentr_dostoynogo_proshchaniya/50511127882/">Офис в Мытищах <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      <div id="city-prompt" hidden>
+        <span>Ваш город — <b>Москва</b>?</span>
+        <button data-city-yes>Да</button><button data-city-open>Изменить</button>
+        <button data-city-dismiss aria-label="Скрыть вопрос о городе"><svg aria-hidden="true"><use href="#cross"/></svg></button>
+      </div>
+    </div>
+    <a class="brand" href="../../../" aria-label="Центр Достойного Прощания">
+      <img width="50" height="52" src="../../../assets/mark.svg" alt=""><span>Центр Достойного<br>Прощания</span>
+    </a>
+    <div class="hotline">
+      <a class="contact" href="tel:+74951577629">
+        <span>+7 (495) 157-76-29</span><small>Агентство · 24/7</small>
+      </a>
+      <button class="copy-tel" aria-label="Скопировать телефон агентства" title="Скопировать номер"><svg aria-hidden="true"><use href="#duplicate"/></svg></button>
+      <span class="copy-feedback" role="status"></span>
+    </div>
+    <button class="menu" aria-controls="navigation" aria-expanded="false" aria-label="Меню">
+      <span class="bars" aria-hidden="true"></span><span>Меню</span>
+    </button>
+  </div>
+  <nav class="wrap" id="navigation" aria-label="Основное меню">
+ <a href="../../../pervye-shagi/" class="nav-start">Если умер близкий <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+ <div class="nav-group">
+  <button class="nav-trigger" aria-expanded="false" aria-controls="nav-services">Услуги<svg aria-hidden="true"><use href="#chevron"/></svg></button>
+  <div class="mega" id="nav-services" hidden>
+    <div><p class="kicker">Организация</p><a href="../../../uslugi/pohorony/">Похороны</a><a href="../../../uslugi/kremaciya/">Кремация</a><a href="../../../uslugi/perevozka/">Перевозка</a><a href="../../../uslugi/agent/">Выезд агента</a></div><div><p class="kicker">Стоимость</p><a href="../../../ceny/">Как узнать цену</a><a href="../../../smeta/">Составить смету</a><a href="../../../uslugi/dokumenty/">Помощь с документами</a><a href="../../../uslugi/">Все услуги</a></div>
+    <a class="mega-photo" href="../../../uslugi/"><img width="380" height="158" src="../../../assets/service-0.webp" loading="lazy" alt=""><span>Услуги <svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
+  </div></div>
+<div class="nav-group">
+  <button class="nav-trigger" aria-expanded="false" aria-controls="nav-goods">Товары<svg aria-hidden="true"><use href="#chevron"/></svg></button>
+  <div class="mega" id="nav-goods" hidden>
+    <div><p class="kicker">Принадлежности</p><a href="../../../katalog/groby/">Гробы</a><a href="../../../katalog/kresty/">Кресты</a><a href="../../../katalog/urny/">Урны</a><a href="../../../katalog/prinadlezhnosti/">Текстиль и одежда</a></div><div><p class="kicker">Оформление</p><a href="../../../katalog/venki/">Венки</a><a href="../../../katalog/korziny/">Корзины с цветами</a><a href="../../../katalog/">Все категории</a></div>
+    <a class="mega-photo" href="../../../katalog/"><img width="380" height="158" src="../../../assets/goods-4.webp" loading="lazy" alt=""><span>Товары <svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
+  </div></div>
+<div class="nav-group">
+  <button class="nav-trigger" aria-expanded="false" aria-controls="nav-map">Адреса и карта<svg aria-hidden="true"><use href="#chevron"/></svg></button>
+  <div class="mega" id="nav-map" hidden>
+    <div><p class="kicker">Где найти</p><a href="../../../baza-znaniy/adresa/morgi/">Морги</a><a href="../../../baza-znaniy/adresa/krematorii/">Крематории</a><a href="../../../baza-znaniy/adresa/kladbishcha/">Кладбища</a><a href="../../../baza-znaniy/adresa/hramy/">Храмы</a></div><div><p class="kicker">Перед поездкой</p><a href="../../../baza-znaniy/adresa/zaly/">Залы прощания</a><a href="../../../baza-znaniy/adresa/kolumbarii/">Колумбарии</a><a href="../../../baza-znaniy/adresa/">Все адреса на карте</a><a href="../../../baza-znaniy/pamyatki/v-morg/">Что взять в морг</a></div>
+    <a class="mega-photo" href="../../../baza-znaniy/adresa/"><img width="380" height="158" src="../../../assets/hall.webp" loading="lazy" alt=""><span>Адреса и карта <svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
+  </div></div>
+<div class="nav-group">
+  <button class="nav-trigger" aria-expanded="false" aria-controls="nav-help">База знаний<svg aria-hidden="true"><use href="#chevron"/></svg></button>
+  <div class="mega" id="nav-help" hidden>
+    <div><p class="kicker">С чего начать</p><a href="../../../pervye-shagi/">Первые действия</a><a href="../../../baza-znaniy/pamyatki/registraciya/">Регистрация смерти</a><a href="../../../baza-znaniy/pamyatki/posobie/">Пособие</a><a href="../../../baza-znaniy/pamyatki/zashchita/">Как избежать навязывания</a></div><div><p class="kicker">Планирование</p><a href="../../../baza-znaniy/pamyatki/vybor/">Похороны или кремация</a><a href="../../../baza-znaniy/pamyatki/tradicii/">Традиции</a><a href="../../../baza-znaniy/pamyatki/">Все памятки</a><a href="../../../baza-znaniy/">База знаний</a></div>
+    <a class="mega-photo" href="../../../baza-znaniy/"><img width="380" height="158" src="../../../assets/memory.webp" loading="lazy" alt=""><span>База знаний <svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
+  </div></div>
+<div class="nav-group">
+  <button class="nav-trigger" aria-expanded="false" aria-controls="nav-about">Агентство<svg aria-hidden="true"><use href="#chevron"/></svg></button>
+  <div class="mega" id="nav-about" hidden>
+    <div><p class="kicker">Наш центр</p><a href="../../../o-centre/">О нас</a><a href="../../../geografiya/">Где мы работаем</a><a href="../../../#memory">Пожелания семьи</a></div><div><p class="kicker">Контакты</p><a href="../../../kontakty/">Офис в Мытищах</a><a href="../../../kontakty/ispravlenie/">Сообщить об ошибке</a><a href="../../../kontakty/">Контакты агентства</a></div>
+    <a class="mega-photo" href="../../../o-centre/"><img width="380" height="158" src="../../../assets/agency.webp" loading="lazy" alt=""><span>Агентство <svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
+  </div></div>
+  <a href="../../../kontakty/">Контакты</a>
+  <a class="site-search" href="../../../poisk/" aria-label="Поиск по сайту"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Поиск</span></a>
+  <div class="mobile-links"><a href="tel:+74951577629">Позвонить агенту</a><button class="copy-tel">Скопировать номер</button><span class="copy-feedback" role="status"></span></div>
+ </nav><noscript><a class="fallback-nav" href="../../../karta-sayta/">Все разделы сайта</a></noscript>
+</header>
+<main id="content">
+    <div class="wrap atlas-head"><nav class="crumbs" aria-label="Путь по сайту"><a href="../../../">Главная</a><a href="../../../baza-znaniy/">База знаний</a><a href="../../../baza-znaniy/adresa/">Адреса и карта</a><span aria-current="page">Колумбарии</span></nav>
+      <h1>Колумбарии <em>на карте</em></h1>
+      <p class="sub">Москва и Московская область · Справочник пополняется.</p>
+      <nav class="tabs" aria-label="Вид учреждения">
+        <a href="../../../baza-znaniy/adresa/" >Все адреса</a>
+        <a href="../../../baza-znaniy/adresa/morgi/" >Морги</a><a href="../../../baza-znaniy/adresa/krematorii/" >Крематории</a><a href="../../../baza-znaniy/adresa/kladbishcha/" >Кладбища</a><a href="../../../baza-znaniy/adresa/hramy/" >Храмы</a><a href="../../../baza-znaniy/adresa/zaly/" >Залы прощания</a><a href="../../../baza-znaniy/adresa/kolumbarii/" aria-current="page">Колумбарии</a>
+      </nav>
+    </div>
+    <section class="paper directory"><div class="wrap">
+      <div class="filters">
+        <label><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M18 10A8 8 0 1 1 2 10a8 8 0 1 1 16 0ZM16 16l6 6"/></svg><input type="search" aria-label="Поиск по названию, городу или адресу" placeholder="Название, город или адрес"></label>
+        <select id="area" aria-label="Регион"><option value="">Весь регион</option><option value="msk">Москва</option><option value="mo">Московская область</option></select>
+        <button id="clear" class="under">Сбросить</button>
+        <button id="fit" type="button" class="under">Вся карта</button>
+        <span id="count" role="status">Найдено · 26</span>
+      </div>
+      <p class="area-note" role="status" hidden></p><button class="under map-toggle" aria-expanded="false" aria-controls="map" hidden>Показать карту</button><div class="directory-grid">
+        <div class="map-box"><div id="map" aria-label="Интерактивная карта учреждений" role="region"></div>
+    <p id="map-note" hidden>Подложка недоступна. Адрес и маршрут на Яндекс Картах есть в карточке.</p>
+    <noscript>Для интерактивной карты включите JavaScript. Адреса и телефоны доступны без него.</noscript>
+  </div>
+        <div class="results" tabindex="0" role="region" aria-label="Список учреждений">
+          <div class="empty" hidden><h3>Совпадений пока нет</h3><p>Попробуйте другое название или снимите ограничение по региону.</p><a href="../../../baza-znaniy/adresa/?area=all" class="under">Все адреса <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+          <article data-lat="55.658769" data-lng="37.443946" data-name="Колумбарий на Востряковском кладбище" data-city="Москва" data-region="msk" data-query="Колумбарий на Востряковском кладбище Москва, ул. Озёрная, вл. 47, корп. 3–8 Москва Москва kolumbariy-vostryakovskoe  Колумбарий Колумбарии ">
+            <button type="button" class="locate" aria-label="Показать на карте — Колумбарий на Востряковском кладбище">01</button>
+            <div><p class="kicker">Колумбарий  ·  Москва</p>
+            <h3><a href="../../../baza-znaniy/adresa/kolumbarii/kolumbariy-vostryakovskoe/">Колумбарий на Востряковском кладбище</a></h3>
+            <p>Москва, ул. Озёрная, вл. 47, корп. 3–8</p>
+            <a class="direct" data-action="institution" href="tel:+74996100000">+7 (499) 610-00-00</a><small>Единая круглосуточная линия ГБУ «Ритуал»</small>
+            <div class="actions"><a href="../../../baza-znaniy/adresa/kolumbarii/kolumbariy-vostryakovskoe/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.658769%2C37.443946&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="55.704007" data-lng="37.609029" data-name="Колумбарий на Даниловском кладбище" data-city="Москва" data-region="msk" data-query="Колумбарий на Даниловском кладбище Москва, 4-й Рощинский проезд, вл. 30 Москва Москва kolumbariy-danilovskoe  Колумбарий Колумбарии ">
+            <button type="button" class="locate" aria-label="Показать на карте — Колумбарий на Даниловском кладбище">02</button>
+            <div><p class="kicker">Колумбарий  ·  Москва</p>
+            <h3><a href="../../../baza-znaniy/adresa/kolumbarii/kolumbariy-danilovskoe/">Колумбарий на Даниловском кладбище</a></h3>
+            <p>Москва, 4-й Рощинский проезд, вл. 30</p>
+            <a class="direct" data-action="institution" href="tel:+74996100000">+7 (499) 610-00-00</a><small>Единая круглосуточная линия ГБУ «Ритуал»</small>
+            <div class="actions"><a href="../../../baza-znaniy/adresa/kolumbarii/kolumbariy-danilovskoe/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.704007%2C37.609029&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="55.768309" data-lng="37.548914" data-name="Колумбарий на Ваганьковском кладбище" data-city="Москва" data-region="msk" data-query="Колумбарий на Ваганьковском кладбище Москва, ул. Сергея Макеева, вл. 15 Москва Москва kolumbariy-vagankovskoe  Колумбарий Колумбарии ">
+            <button type="button" class="locate" aria-label="Показать на карте — Колумбарий на Ваганьковском кладбище">03</button>
+            <div><p class="kicker">Колумбарий  ·  Москва</p>
+            <h3><a href="../../../baza-znaniy/adresa/kolumbarii/kolumbariy-vagankovskoe/">Колумбарий на Ваганьковском кладбище</a></h3>
+            <p>Москва, ул. Сергея Макеева, вл. 15</p>
+            <a class="direct" data-action="institution" href="tel:+74996100000">+7 (499) 610-00-00</a><small>Единая круглосуточная линия ГБУ «Ритуал»</small>
+            <div class="actions"><a href="../../../baza-znaniy/adresa/kolumbarii/kolumbariy-vagankovskoe/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.768309%2C37.548914&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="55.916487" data-lng="37.51043" data-name="Колумбарий на Долгопрудненском кладбище" data-city="Долгопрудный" data-region="mo" data-query="Колумбарий на Долгопрудненском кладбище Московская область, г. Долгопрудный, Лихачевский проезд Долгопрудный Московская область kolumbariy-dolgoprudnenskoe  Колумбарий Колумбарии ">
+            <button type="button" class="locate" aria-label="Показать на карте — Колумбарий на Долгопрудненском кладбище">04</button>
+            <div><p class="kicker">Колумбарий  ·  Долгопрудный</p>
+            <h3><a href="../../../baza-znaniy/adresa/kolumbarii/kolumbariy-dolgoprudnenskoe/">Колумбарий на Долгопрудненском кладбище</a></h3>
+            <p>Московская область, г. Долгопрудный, Лихачевский проезд</p>
+            <a class="direct" data-action="institution" href="tel:+74996100000">+7 (499) 610-00-00</a><small>Единая круглосуточная линия ГБУ «Ритуал»</small>
+            <div class="actions"><a href="../../../baza-znaniy/adresa/kolumbarii/kolumbariy-dolgoprudnenskoe/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.916487%2C37.51043&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="55.741034" data-lng="37.898341" data-name="Колумбарий на Николо-Архангельском кладбище" data-city="Балашиха" data-region="mo" data-query="Колумбарий на Николо-Архангельском кладбище Московская область, Балашиха, Никольско-Архангельское Балашиха Московская область kolumbariy-nikolo-arkhangelskoe  Колумбарий Колумбарии ">
+            <button type="button" class="locate" aria-label="Показать на карте — Колумбарий на Николо-Архангельском кладбище">05</button>
+            <div><p class="kicker">Колумбарий  ·  Балашиха</p>
+            <h3><a href="../../../baza-znaniy/adresa/kolumbarii/kolumbariy-nikolo-arkhangelskoe/">Колумбарий на Николо-Архангельском кладбище</a></h3>
+            <p>Московская область, Балашиха, Никольско-Архангельское</p>
+            <a class="direct" data-action="institution" href="tel:+74996100000">+7 (499) 610-00-00</a><small>Единая круглосуточная линия ГБУ «Ритуал»</small>
+            <div class="actions"><a href="../../../baza-znaniy/adresa/kolumbarii/kolumbariy-nikolo-arkhangelskoe/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.741034%2C37.898341&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="55.724758" data-lng="37.554268" data-name="Колумбарий на Новодевичьем кладбище" data-city="Москва" data-region="msk" data-query="Колумбарий на Новодевичьем кладбище Москва, Лужнецкий проезд, вл. 2 Москва Москва kolumbariy-novodeviche  Колумбарий Колумбарии ">
+            <button type="button" class="locate" aria-label="Показать на карте — Колумбарий на Новодевичьем кладбище">06</button>
+            <div><p class="kicker">Колумбарий  ·  Москва</p>
+            <h3><a href="../../../baza-znaniy/adresa/kolumbarii/kolumbariy-novodeviche/">Колумбарий на Новодевичьем кладбище</a></h3>
+            <p>Москва, Лужнецкий проезд, вл. 2</p>
+            <a class="direct" data-action="institution" href="tel:+74996100000">+7 (499) 610-00-00</a><small>Единая круглосуточная линия ГБУ «Ритуал»</small>
+            <div class="actions"><a href="../../../baza-znaniy/adresa/kolumbarii/kolumbariy-novodeviche/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.724758%2C37.554268&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="55.459665" data-lng="37.896023" data-name="Колумбарий на Домодедовском кладбище" data-city="Домодедово" data-region="mo" data-query="Колумбарий на Домодедовском кладбище Московская область, г. Домодедово, вблизи д. Истомиха Домодедово Московская область kolumbariy-domodedovskoe  Колумбарий Колумбарии ">
+            <button type="button" class="locate" aria-label="Показать на карте — Колумбарий на Домодедовском кладбище">07</button>
+            <div><p class="kicker">Колумбарий  ·  Домодедово</p>
+            <h3><a href="../../../baza-znaniy/adresa/kolumbarii/kolumbariy-domodedovskoe/">Колумбарий на Домодедовском кладбище</a></h3>
+            <p>Московская область, г. Домодедово, вблизи д. Истомиха</p>
+            <a class="direct" data-action="institution" href="tel:+74996100000">+7 (499) 610-00-00</a><small>Единая круглосуточная линия ГБУ «Ритуал»</small>
+            <div class="actions"><a href="../../../baza-znaniy/adresa/kolumbarii/kolumbariy-domodedovskoe/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.459665%2C37.896023&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="55.712168" data-lng="37.602831" data-name="Колумбарий на Донском кладбище" data-city="Москва" data-region="msk" data-query="Колумбарий на Донском кладбище Москва, Донская площадь, вл. 1 Москва Москва kolumbariy-donskoe  Колумбарий Колумбарии ">
+            <button type="button" class="locate" aria-label="Показать на карте — Колумбарий на Донском кладбище">08</button>
+            <div><p class="kicker">Колумбарий  ·  Москва</p>
+            <h3><a href="../../../baza-znaniy/adresa/kolumbarii/kolumbariy-donskoe/">Колумбарий на Донском кладбище</a></h3>
+            <p>Москва, Донская площадь, вл. 1</p>
+            <a class="direct" data-action="institution" href="tel:+74996100000">+7 (499) 610-00-00</a><small>Единая круглосуточная линия ГБУ «Ритуал»</small>
+            <div class="actions"><a href="../../../baza-znaniy/adresa/kolumbarii/kolumbariy-donskoe/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.712168%2C37.602831&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="55.707517" data-lng="37.417688" data-name="Колумбарий на Кунцевском кладбище" data-city="Москва" data-region="msk" data-query="Колумбарий на Кунцевском кладбище Москва, ул. Рябиновая, вл. 20 Москва Москва kolumbariy-kuntsevskoe  Колумбарий Колумбарии ">
+            <button type="button" class="locate" aria-label="Показать на карте — Колумбарий на Кунцевском кладбище">09</button>
+            <div><p class="kicker">Колумбарий  ·  Москва</p>
+            <h3><a href="../../../baza-znaniy/adresa/kolumbarii/kolumbariy-kuntsevskoe/">Колумбарий на Кунцевском кладбище</a></h3>
+            <p>Москва, ул. Рябиновая, вл. 20</p>
+            <a class="direct" data-action="institution" href="tel:+74996100000">+7 (499) 610-00-00</a><small>Единая круглосуточная линия ГБУ «Ритуал»</small>
+            <div class="actions"><a href="../../../baza-znaniy/adresa/kolumbarii/kolumbariy-kuntsevskoe/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.707517%2C37.417688&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="55.681782824094" data-lng="37.784017164001" data-name="Колумбарий на Люблинском кладбище" data-city="Москва" data-region="msk" data-query="Колумбарий на Люблинском кладбище Москва, ул. Ставропольская, вл. 74а Москва Москва kolumbariy-lyublinskoe  Колумбарий Колумбарии ">
+            <button type="button" class="locate" aria-label="Показать на карте — Колумбарий на Люблинском кладбище">10</button>
+            <div><p class="kicker">Колумбарий  ·  Москва</p>
+            <h3><a href="../../../baza-znaniy/adresa/kolumbarii/kolumbariy-lyublinskoe/">Колумбарий на Люблинском кладбище</a></h3>
+            <p>Москва, ул. Ставропольская, вл. 74а</p>
+            <a class="direct" data-action="institution" href="tel:+74996100000">+7 (499) 610-00-00</a><small>Единая круглосуточная линия ГБУ «Ритуал»</small>
+            <div class="actions"><a href="../../../baza-znaniy/adresa/kolumbarii/kolumbariy-lyublinskoe/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.681782824094%2C37.784017164001&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="56.006462" data-lng="37.387065" data-name="Колумбарий на Перепечинском кладбище" data-city="Перепечино" data-region="mo" data-query="Колумбарий на Перепечинском кладбище Московская область, деревня Перепечино Перепечино Московская область kolumbariy-perepechinskoe  Колумбарий Колумбарии ">
+            <button type="button" class="locate" aria-label="Показать на карте — Колумбарий на Перепечинском кладбище">11</button>
+            <div><p class="kicker">Колумбарий  ·  Перепечино</p>
+            <h3><a href="../../../baza-znaniy/adresa/kolumbarii/kolumbariy-perepechinskoe/">Колумбарий на Перепечинском кладбище</a></h3>
+            <p>Московская область, деревня Перепечино</p>
+            <a class="direct" data-action="institution" href="tel:+74996100000">+7 (499) 610-00-00</a><small>Единая круглосуточная линия ГБУ «Ритуал»</small>
+            <div class="actions"><a href="../../../baza-znaniy/adresa/kolumbarii/kolumbariy-perepechinskoe/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~56.006462%2C37.387065&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="55.872439161281" data-lng="37.66017" data-name="Колумбарий на Раевском кладбище" data-city="Москва" data-region="msk" data-query="Колумбарий на Раевском кладбище Москва, Олонецкий проезд, вл. 2 Москва Москва kolumbariy-raevskoe  Колумбарий Колумбарии ">
+            <button type="button" class="locate" aria-label="Показать на карте — Колумбарий на Раевском кладбище">12</button>
+            <div><p class="kicker">Колумбарий  ·  Москва</p>
+            <h3><a href="../../../baza-znaniy/adresa/kolumbarii/kolumbariy-raevskoe/">Колумбарий на Раевском кладбище</a></h3>
+            <p>Москва, Олонецкий проезд, вл. 2</p>
+            <a class="direct" data-action="institution" href="tel:+74996100000">+7 (499) 610-00-00</a><small>Единая круглосуточная линия ГБУ «Ритуал»</small>
+            <div class="actions"><a href="../../../baza-znaniy/adresa/kolumbarii/kolumbariy-raevskoe/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.872439161281%2C37.66017&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="55.697265" data-lng="37.411589" data-name="Колумбарий на Троекуровском кладбище" data-city="Москва" data-region="msk" data-query="Колумбарий на Троекуровском кладбище Москва, ул. Рябиновая, вл. 24 Москва Москва kolumbariy-troekurovskoe  Колумбарий Колумбарии ">
+            <button type="button" class="locate" aria-label="Показать на карте — Колумбарий на Троекуровском кладбище">13</button>
+            <div><p class="kicker">Колумбарий  ·  Москва</p>
+            <h3><a href="../../../baza-znaniy/adresa/kolumbarii/kolumbariy-troekurovskoe/">Колумбарий на Троекуровском кладбище</a></h3>
+            <p>Москва, ул. Рябиновая, вл. 24</p>
+            <a class="direct" data-action="institution" href="tel:+74996100000">+7 (499) 610-00-00</a><small>Единая круглосуточная линия ГБУ «Ритуал»</small>
+            <div class="actions"><a href="../../../baza-znaniy/adresa/kolumbarii/kolumbariy-troekurovskoe/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.697265%2C37.411589&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="55.915225" data-lng="37.378333" data-name="Колумбарий на Химкинском кладбище" data-city="Химки" data-region="mo" data-query="Колумбарий на Химкинском кладбище Московская область, Новосходненское шоссе, вл. 1 Химки Московская область kolumbariy-khimkinskoe  Колумбарий Колумбарии ">
+            <button type="button" class="locate" aria-label="Показать на карте — Колумбарий на Химкинском кладбище">14</button>
+            <div><p class="kicker">Колумбарий  ·  Химки</p>
+            <h3><a href="../../../baza-znaniy/adresa/kolumbarii/kolumbariy-khimkinskoe/">Колумбарий на Химкинском кладбище</a></h3>
+            <p>Московская область, Новосходненское шоссе, вл. 1</p>
+            <a class="direct" data-action="institution" href="tel:+74996100000">+7 (499) 610-00-00</a><small>Единая круглосуточная линия ГБУ «Ритуал»</small>
+            <div class="actions"><a href="../../../baza-znaniy/adresa/kolumbarii/kolumbariy-khimkinskoe/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.915225%2C37.378333&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="55.508473" data-lng="37.618632" data-name="Колумбарий на Щербинском кладбище" data-city="Подольск" data-region="mo" data-query="Колумбарий на Щербинском кладбище Московская область, 29-й км автодороги М-2 «Крым», Щербинский проезд Подольск Московская область kolumbariy-shcherbinskoe  Колумбарий Колумбарии ">
+            <button type="button" class="locate" aria-label="Показать на карте — Колумбарий на Щербинском кладбище">15</button>
+            <div><p class="kicker">Колумбарий  ·  Подольск</p>
+            <h3><a href="../../../baza-znaniy/adresa/kolumbarii/kolumbariy-shcherbinskoe/">Колумбарий на Щербинском кладбище</a></h3>
+            <p>Московская область, 29-й км автодороги М-2 «Крым», Щербинский проезд</p>
+            <a class="direct" data-action="institution" href="tel:+74996100000">+7 (499) 610-00-00</a><small>Единая круглосуточная линия ГБУ «Ритуал»</small>
+            <div class="actions"><a href="../../../baza-znaniy/adresa/kolumbarii/kolumbariy-shcherbinskoe/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.508473%2C37.618632&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="56.015022" data-lng="37.138663" data-name="Колумбарий на Алабушевском кладбище" data-city="Зеленоград" data-region="msk" data-query="Колумбарий на Алабушевском кладбище Москва, Зеленоград, промзона «Алабушево» Зеленоград Москва kolumbariy-alabushevskoe  Колумбарий Колумбарии ">
+            <button type="button" class="locate" aria-label="Показать на карте — Колумбарий на Алабушевском кладбище">16</button>
+            <div><p class="kicker">Колумбарий  ·  Зеленоград</p>
+            <h3><a href="../../../baza-znaniy/adresa/kolumbarii/kolumbariy-alabushevskoe/">Колумбарий на Алабушевском кладбище</a></h3>
+            <p>Москва, Зеленоград, промзона «Алабушево»</p>
+            <a class="direct" data-action="institution" href="tel:+74996100000">+7 (499) 610-00-00</a><small>Единая круглосуточная линия ГБУ «Ритуал»</small>
+            <div class="actions"><a href="../../../baza-znaniy/adresa/kolumbarii/kolumbariy-alabushevskoe/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~56.015022%2C37.138663&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="55.817881" data-lng="37.645231" data-name="Колумбарий на Алексеевском кладбище" data-city="Москва" data-region="msk" data-query="Колумбарий на Алексеевском кладбище Москва, Проспект Мира, влад. 132 Москва Москва kolumbariy-alekseevskoe  Колумбарий Колумбарии ">
+            <button type="button" class="locate" aria-label="Показать на карте — Колумбарий на Алексеевском кладбище">17</button>
+            <div><p class="kicker">Колумбарий  ·  Москва</p>
+            <h3><a href="../../../baza-znaniy/adresa/kolumbarii/kolumbariy-alekseevskoe/">Колумбарий на Алексеевском кладбище</a></h3>
+            <p>Москва, Проспект Мира, влад. 132</p>
+            <a class="direct" data-action="institution" href="tel:+74996100000">+7 (499) 610-00-00</a><small>Единая круглосуточная линия ГБУ «Ритуал»</small>
+            <div class="actions"><a href="../../../baza-znaniy/adresa/kolumbarii/kolumbariy-alekseevskoe/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.817881%2C37.645231&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="55.845254" data-lng="37.591351" data-name="Колумбарий на Владыкинском кладбище" data-city="Москва" data-region="msk" data-query="Колумбарий на Владыкинском кладбище Москва, ул. Станционная, вл. 8а Москва Москва kolumbariy-vladykinskoe  Колумбарий Колумбарии ">
+            <button type="button" class="locate" aria-label="Показать на карте — Колумбарий на Владыкинском кладбище">18</button>
+            <div><p class="kicker">Колумбарий  ·  Москва</p>
+            <h3><a href="../../../baza-znaniy/adresa/kolumbarii/kolumbariy-vladykinskoe/">Колумбарий на Владыкинском кладбище</a></h3>
+            <p>Москва, ул. Станционная, вл. 8а</p>
+            <a class="direct" data-action="institution" href="tel:+74996100000">+7 (499) 610-00-00</a><small>Единая круглосуточная линия ГБУ «Ритуал»</small>
+            <div class="actions"><a href="../../../baza-znaniy/adresa/kolumbarii/kolumbariy-vladykinskoe/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.845254%2C37.591351&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="55.732028" data-lng="37.691046" data-name="Колумбарий на Калитниковском кладбище" data-city="Москва" data-region="msk" data-query="Колумбарий на Калитниковском кладбище Москва, Большой Калитниковский проезд, д. 11 Москва Москва kolumbariy-kalitnikovskoe  Колумбарий Колумбарии ">
+            <button type="button" class="locate" aria-label="Показать на карте — Колумбарий на Калитниковском кладбище">19</button>
+            <div><p class="kicker">Колумбарий  ·  Москва</p>
+            <h3><a href="../../../baza-znaniy/adresa/kolumbarii/kolumbariy-kalitnikovskoe/">Колумбарий на Калитниковском кладбище</a></h3>
+            <p>Москва, Большой Калитниковский проезд, д. 11</p>
+            <a class="direct" data-action="institution" href="tel:+74996100000">+7 (499) 610-00-00</a><small>Единая круглосуточная линия ГБУ «Ритуал»</small>
+            <div class="actions"><a href="../../../baza-znaniy/adresa/kolumbarii/kolumbariy-kalitnikovskoe/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.732028%2C37.691046&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="55.619813" data-lng="37.638503" data-name="Колумбарий на Котляковском кладбище" data-city="Москва" data-region="msk" data-query="Колумбарий на Котляковском кладбище Москва, ул. Деловая, вл. 21 Москва Москва kolumbariy-kotlyakovskoe  Колумбарий Колумбарии ">
+            <button type="button" class="locate" aria-label="Показать на карте — Колумбарий на Котляковском кладбище">20</button>
+            <div><p class="kicker">Колумбарий  ·  Москва</p>
+            <h3><a href="../../../baza-znaniy/adresa/kolumbarii/kolumbariy-kotlyakovskoe/">Колумбарий на Котляковском кладбище</a></h3>
+            <p>Москва, ул. Деловая, вл. 21</p>
+            <a class="direct" data-action="institution" href="tel:+74996100000">+7 (499) 610-00-00</a><small>Единая круглосуточная линия ГБУ «Ритуал»</small>
+            <div class="actions"><a href="../../../baza-znaniy/adresa/kolumbarii/kolumbariy-kotlyakovskoe/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.619813%2C37.638503&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="55.816465" data-lng="37.612955" data-name="Колумбарий на Останкинском кладбище" data-city="Москва" data-region="msk" data-query="Колумбарий на Останкинском кладбище Москва, Прудовый пр., вл. 11 Москва Москва kolumbariy-ostankinskoe  Колумбарий Колумбарии ">
+            <button type="button" class="locate" aria-label="Показать на карте — Колумбарий на Останкинском кладбище">21</button>
+            <div><p class="kicker">Колумбарий  ·  Москва</p>
+            <h3><a href="../../../baza-znaniy/adresa/kolumbarii/kolumbariy-ostankinskoe/">Колумбарий на Останкинском кладбище</a></h3>
+            <p>Москва, Прудовый пр., вл. 11</p>
+            <a class="direct" data-action="institution" href="tel:+74996100000">+7 (499) 610-00-00</a><small>Единая круглосуточная линия ГБУ «Ритуал»</small>
+            <div class="actions"><a href="../../../baza-znaniy/adresa/kolumbarii/kolumbariy-ostankinskoe/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.816465%2C37.612955&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="55.595282" data-lng="37.63235" data-name="Колумбарий на Покровском кладбище" data-city="Москва" data-region="msk" data-query="Колумбарий на Покровском кладбище Москва, ул. Подольских курсантов, вл. 24 Москва Москва kolumbariy-pokrovskoe  Колумбарий Колумбарии ">
+            <button type="button" class="locate" aria-label="Показать на карте — Колумбарий на Покровском кладбище">22</button>
+            <div><p class="kicker">Колумбарий  ·  Москва</p>
+            <h3><a href="../../../baza-znaniy/adresa/kolumbarii/kolumbariy-pokrovskoe/">Колумбарий на Покровском кладбище</a></h3>
+            <p>Москва, ул. Подольских курсантов, вл. 24</p>
+            <a class="direct" data-action="institution" href="tel:+74996100000">+7 (499) 610-00-00</a><small>Единая круглосуточная линия ГБУ «Ритуал»</small>
+            <div class="actions"><a href="../../../baza-znaniy/adresa/kolumbarii/kolumbariy-pokrovskoe/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.595282%2C37.63235&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="55.790327" data-lng="37.721355" data-name="Колумбарий на Преображенском кладбище" data-city="Москва" data-region="msk" data-query="Колумбарий на Преображенском кладбище Москва, Преображенский Вал, вл. 17А Москва Москва kolumbariy-preobrazhenskoe  Колумбарий Колумбарии ">
+            <button type="button" class="locate" aria-label="Показать на карте — Колумбарий на Преображенском кладбище">23</button>
+            <div><p class="kicker">Колумбарий  ·  Москва</p>
+            <h3><a href="../../../baza-znaniy/adresa/kolumbarii/kolumbariy-preobrazhenskoe/">Колумбарий на Преображенском кладбище</a></h3>
+            <p>Москва, Преображенский Вал, вл. 17А</p>
+            <a class="direct" data-action="institution" href="tel:+74996100000">+7 (499) 610-00-00</a><small>Единая круглосуточная линия ГБУ «Ритуал»</small>
+            <div class="actions"><a href="../../../baza-znaniy/adresa/kolumbarii/kolumbariy-preobrazhenskoe/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.790327%2C37.721355&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="55.799846" data-lng="37.641863" data-name="Колумбарий на Пятницком кладбище" data-city="Москва" data-region="msk" data-query="Колумбарий на Пятницком кладбище Москва, Дроболитейный пер., вл. 3, стр. 5, 9 Москва Москва kolumbariy-pyatnitskoe  Колумбарий Колумбарии ">
+            <button type="button" class="locate" aria-label="Показать на карте — Колумбарий на Пятницком кладбище">24</button>
+            <div><p class="kicker">Колумбарий  ·  Москва</p>
+            <h3><a href="../../../baza-znaniy/adresa/kolumbarii/kolumbariy-pyatnitskoe/">Колумбарий на Пятницком кладбище</a></h3>
+            <p>Москва, Дроболитейный пер., вл. 3, стр. 5, 9</p>
+            <a class="direct" data-action="institution" href="tel:+74996100000">+7 (499) 610-00-00</a><small>Единая круглосуточная линия ГБУ «Ритуал»</small>
+            <div class="actions"><a href="../../../baza-znaniy/adresa/kolumbarii/kolumbariy-pyatnitskoe/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.799846%2C37.641863&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="55.742174" data-lng="37.702984" data-name="Колумбарий на Рогожском кладбище" data-city="Москва" data-region="msk" data-query="Колумбарий на Рогожском кладбище Москва, ул. Старообрядческая, вл. 31А Москва Москва kolumbariy-rogozhskoe  Колумбарий Колумбарии ">
+            <button type="button" class="locate" aria-label="Показать на карте — Колумбарий на Рогожском кладбище">25</button>
+            <div><p class="kicker">Колумбарий  ·  Москва</p>
+            <h3><a href="../../../baza-znaniy/adresa/kolumbarii/kolumbariy-rogozhskoe/">Колумбарий на Рогожском кладбище</a></h3>
+            <p>Москва, ул. Старообрядческая, вл. 31А</p>
+            <a class="direct" data-action="institution" href="tel:+74996100000">+7 (499) 610-00-00</a><small>Единая круглосуточная линия ГБУ «Ритуал»</small>
+            <div class="actions"><a href="../../../baza-znaniy/adresa/kolumbarii/kolumbariy-rogozhskoe/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.742174%2C37.702984&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+          <article data-lat="55.600633" data-lng="37.552301" data-name="Колумбарий на Ясеневском кладбище" data-city="Москва" data-region="msk" data-query="Колумбарий на Ясеневском кладбище Москва, Новоясеневский проспект, вл. 42 Москва Москва kolumbariy-yasenevskoe  Колумбарий Колумбарии ">
+            <button type="button" class="locate" aria-label="Показать на карте — Колумбарий на Ясеневском кладбище">26</button>
+            <div><p class="kicker">Колумбарий  ·  Москва</p>
+            <h3><a href="../../../baza-znaniy/adresa/kolumbarii/kolumbariy-yasenevskoe/">Колумбарий на Ясеневском кладбище</a></h3>
+            <p>Москва, Новоясеневский проспект, вл. 42</p>
+            <a class="direct" data-action="institution" href="tel:+74996100000">+7 (499) 610-00-00</a><small>Единая круглосуточная линия ГБУ «Ритуал»</small>
+            <div class="actions"><a href="../../../baza-znaniy/adresa/kolumbarii/kolumbariy-yasenevskoe/" class="under">Подробнее <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="external" href="https://yandex.ru/maps/?rtext=~55.600633%2C37.552301&amp;rtt=auto" data-action="route" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Маршрут</a></div>
+            </div></article>
+        </div>
+      </div>
+      <p class="caption">Точки показывают ориентировочное расположение. Регион определён по адресу учреждения. Для поездки проверьте нужный корпус или въезд.</p>
+    </div></section>
+    <aside class="block wrap help"><div><p class="kicker">Помощь агентства</p><h2>Центр Достойного Прощания</h2><p>Обсудим перевозку урны и пожелания к церемонии.</p>
+    <a href="../../../uslugi/kremaciya/" class="under">Кремация <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+    <div><a class="btn" data-action="agent" href="tel:+74951577629"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h3l2 5-2 2c1 3 3 5 6 6l2-2 5 2v3q0 2-2 2C11 20 4 13 3 5q0-2 2-2Z"/></svg> Позвонить агенту</a><p>+7 (495) 157-76-29  ·  24/7</p></div></aside></main>
+<footer><nav class="footlinks wrap" aria-label="Разделы в подвале"><a href="../../../pervye-shagi/">Первые шаги</a><a href="../../../smeta/">Смета</a><a href="../../../baza-znaniy/adresa/">Справочник</a><a href="../../../baza-znaniy/pamyatki/">Памятки</a><a href="../../../poisk/">Поиск</a><a href="../../../karta-sayta/">Все разделы</a><a href="../../../privacy/">Данные сайта</a></nav><div class="wrap end"><a href="../../../">Центр Достойного Прощания</a><a href="../../../kontakty/">Контакты <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a href="tel:+74951577629" data-action="agent">+7 (495) 157-76-29</a></div></footer>
+<dialog id="city-dialog" aria-labelledby="city-title">
+  <button class="circle close" data-close aria-label="Закрыть"><svg aria-hidden="true"><use href="#cross"/></svg></button>
+  <h2 id="city-title">Выберите <em>город</em></h2>
+  <p>Работаем по Москве и всей Московской области.</p>
+  <input id="city-search" type="search" autocomplete="off" placeholder="Начните вводить название" aria-label="Поиск по городу" autofocus>
+  <div id="city-list"></div>
+  <p id="city-empty" hidden>Город не найден. Для других населённых пунктов выберите область.</p>
+  <button id="city-other">Другой населённый пункт Московской области</button>
+</dialog>
+</body></html>

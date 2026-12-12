@@ -30,7 +30,7 @@
     }
   });
 
-  const services = document.querySelectorAll('button[data-service]');
+  const services = document.querySelectorAll('[data-service]');
   const illustrations = document.querySelectorAll('figure[data-illustration]');
   function selectService({ currentTarget }) {
     services.forEach(button => button.classList.toggle('is-current', button === currentTarget));
@@ -57,7 +57,7 @@
       });
     }));
   }
-  document.querySelector('#print-guide').addEventListener('click', () => window.print());
+  document.querySelector('#print-guide')?.addEventListener('click', () => window.print());
 })();
 
 (() => {
