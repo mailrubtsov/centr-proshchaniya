@@ -65,12 +65,12 @@ function page(path,title,description,render,map=false) {
   <script defer src="${vendor}leaflet.js"></script>`:''}
   <link rel="stylesheet" href="${a}inside.css?v=6">
   <link rel="stylesheet" href="${root}header.css?v=6">
-  <link rel="stylesheet" href="${a}shared.css?v=6">
+  <link rel="stylesheet" href="${a}shared.css?v=8">
   <script defer src="${root}city.js?v=6"></script>
-  <script defer src="${root}main.js?v=6"></script>
+  <script defer src="${root}main.js?v=8"></script>
   <script defer src="${a}matching.js?v=6"></script>
   <script defer src="${a}shared.js?v=6"></script>
-  <script defer src="${a}inside.js?v=6"></script>
+  <script defer src="${a}inside.js?v=8"></script>
   ${path==='smeta/'?`<link rel="stylesheet" href="${a}estimate.css?v=6"><script defer src="${a}estimate.js?v=6"></script>`:''}
 </head>
 <body class="inside" id="top">
@@ -242,7 +242,7 @@ page('struktura/', 'Структура сайта', 'Проект раздело
   <div class="paths">${[['Морг Боткинской больницы',placePath(places.find(p=>p.slug==='botkinskaya')),'perevozka'],['Хованский крематорий',placePath(places.find(p=>p.slug==='khovanskiy')),'kremaciya'],['Ваганьковское кладбище',placePath(places.find(p=>p.slug==='vagankovskoe')),'pohorony']].map(([label,url,id])=>`<div>${link(url,label)}${link('uslugi/'+id+'/',services[id][0])}<span>${id==='kremaciya'?'Уточнить стоимость у агента':services[id][9]+' с агентом'}</span></div>`).join('')}</div>
   </section>`);
 
-pages.set('',homepage(types,places));
+pages.set('',homepage(types,places,articles));
 for (const [path,html] of pages) {
   if(path) fs.mkdirSync(path,{recursive:true});
   fs.writeFileSync(path+'index.html',html.replace(/[ \t]+$/gm,''));

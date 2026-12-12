@@ -99,7 +99,9 @@
  .read-steps li:after{animation:draw-stem .65s ease-out}
  @keyframes draw-stem{from{transform:scaleY(0)}}
  @view-transition{navigation:auto}
- ::view-transition-old(root),::view-transition-new(root){animation-duration:.21s}
+ ::view-transition-old(root){animation:none;opacity:0}
+ ::view-transition-new(root){animation:page-arrival .24s ease-out}
+ @keyframes page-arrival{from{opacity:.83;transform:translateY(3px)}}
 }
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 @media print{

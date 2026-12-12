@@ -46,7 +46,7 @@
     button.addEventListener('click', selectService);
   });
 
-  for (const section of document.querySelectorAll('#memory, #first')) {
+  for (const section of document.querySelectorAll('#memory')) {
     const buttons = section.querySelectorAll('button[aria-controls]');
     buttons.forEach(button => button.addEventListener('click', () => {
       const selected = button.getAttribute('aria-controls');
@@ -57,7 +57,6 @@
       });
     }));
   }
-  document.querySelector('#print-guide')?.addEventListener('click', () => window.print());
 })();
 
 (() => {

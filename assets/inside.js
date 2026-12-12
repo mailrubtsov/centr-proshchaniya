@@ -40,6 +40,17 @@
   const mobile = matchMedia('(max-width:800px)');
   const toggle = $('.map-toggle');
   const grid = $('.directory-grid');
+  const old = history.state?.directory;
+  const mapRequested = new URLSearchParams(location.search).get('view') === 'map';
+  let mobileMap = old?.mobileMap ?? mapRequested;
+  function syncTabs() {
+    for (const link of document.querySelectorAll('.tabs a')) {
+      const params = new URLSearchParams();
+      if (!city) params.set('area',area.value || 'all');
+      if (mobileMap) params.set('view','map');
+      link.search = params.toString();
+    }
+  }
   function openMap(open) {
     if (!grid) return;
     grid.classList.toggle('collapsed', mobile.matches && !open);
@@ -49,17 +60,17 @@
     $('#fit').hidden = !open || !window.L || !filtered.length;
     if(open && map) map.invalidateSize();
   }
-  if (results) {
-    openMap(!mobile.matches);
-    toggle.addEventListener('click',()=>openMap(grid.classList.contains('collapsed')));
-    mobile.addEventListener('change',()=>openMap(!mobile.matches));
-  }
   let city = '';
-  const old = history.state?.directory;
   let rememberTimer;
   function remember() {
-    const directory = {query: input.value, region:area.value, city, top:results.scrollTop};
+    const directory = {query: input.value, region:area.value, city, top:results.scrollTop, mobileMap};
     try { history.replaceState({...history.state, directory},''); } catch {}
+  }
+  function setMobileMap(open) {
+    mobileMap = open;
+    openMap(!mobile.matches || open);
+    syncTabs();
+    remember();
   }
   function filter() {
     const term = input.value.trim().toLowerCase();
@@ -84,14 +95,16 @@
     $('.empty').hidden = filtered.length !== 0;
     $('#count').textContent = 'Найдено · ' + filtered.length;
     $('#fit').hidden = !window.L || !filtered.length || (mobile.matches && grid.classList.contains('collapsed'));
-    for (const link of document.querySelectorAll('.tabs a')) {
-      link.search = !city ? '?area=' + (area.value || 'all') : '';
-    }
+    syncTabs();
     if (map) fit();
     clearTimeout(rememberTimer);
     rememberTimer = setTimeout(remember, 160);
   }
   if (results) {
+    const updateLayout = () => openMap(!mobile.matches || (mobileMap && !!window.L));
+    updateLayout();
+    toggle.addEventListener('click',()=>setMobileMap(!mobileMap));
+    mobile.addEventListener('change',updateLayout);
     const param = new URLSearchParams(location.search).get('area');
     const useCity = value => {
       city = value || '';
@@ -125,6 +138,7 @@
     });
     filter();
     if(old) results.scrollTop=old.top;
+    else if (mapRequested) requestAnimationFrame(() => grid.scrollIntoView({block:'start',behavior:'instant'}));
     window.addEventListener('pagehide',remember);
     results.addEventListener('click',remember);
   }
@@ -165,7 +179,7 @@
     const el = point.el;
     for (const card of cards) card.classList.toggle('current',card === el);
     if (fromList) {
-      openMap(true);
+      if(mobile.matches) setMobileMap(true);
       map.setView(point.latlng,15,{animate:false});
       if (matchMedia('(max-width:800px)').matches) $('.map-box').scrollIntoView({block:'center',behavior:reduce.matches?'instant':'smooth'});
     } else {

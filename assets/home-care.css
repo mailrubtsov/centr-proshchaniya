@@ -1,0 +1,103 @@
+.care-agent,.care-guide { padding-block:clamp(64px,7vw,128px) }
+.care-agent { background:radial-gradient(ellipse at 24% 50%, #312921, transparent 53%),var(--graphite) }
+.care-agent .wrap { display:grid; grid-template-columns:42% 1fr; gap:9%; align-items:center }
+.care-agent figure { position:relative; margin:9px; border-radius:50% 50% 0 0 / 42% 42% 0 0 }
+.care-agent figure::after { content:""; position:absolute; inset:-9px; border-radius:inherit; border:1px solid #e8c89f66; pointer-events:none }
+.care-agent img { width:100%; height:auto; aspect-ratio:5/6; object-position:50% 40%; border-radius:inherit }
+.care-agent h2 em { display:block }
+.care-agent blockquote {
+  margin:clamp(24px,2.4vw,48px) 0 22px;
+  padding-left:clamp(16px,1.7vw,30px);
+  border-left:1px solid var(--gold);
+  font:500 clamp(26px,2.15vw,42px)/1.14 var(--serif);
+  text-wrap:pretty;
+}
+.care-agent blockquote + p { color:var(--soft); max-width:55ch }
+.care-agent blockquote + p,.care-guide p:not(.kicker) { font-size:clamp(16px,1.15vw,20px); line-height:1.65 }
+.care-actions { margin-top:32px; display:flex; flex-wrap:wrap; align-items:center; gap:14px 28px }
+.care-actions .link-arrow,.care-guide .link-arrow { margin:0; border-color:currentColor; min-height:44px }
+.care-tabs {
+  --disc:clamp(68px,6.1vw,108px);
+  display:grid;
+  grid-template-columns:repeat(6,1fr);
+  position:relative;
+  margin-block:clamp(32px,3.8vw,72px) 30px;
+}
+.care-tabs[hidden],.care-panel[hidden] { display:none }
+.care-tabs::before,.care-tabs::after {
+  content:"";
+  position:absolute;
+  inset:calc(var(--disc) / 2) calc(100% / 12) auto;
+  height:1px;
+  background:var(--rule);
+}
+.care-tabs::after { background:var(--gold); transform-origin:left; transform:scaleX(var(--care-progress,0)) }
+.care-tabs button {
+  position:relative;
+  z-index:1;
+  display:grid;
+  justify-items:center;
+  gap:12px;
+  font-size:clamp(15px,1.14vw,20px);
+  line-height:1.4;
+  font-weight:600;
+}
+.care-tabs svg {
+  background:var(--paper);
+  border-radius:50%;
+  border:1px solid var(--rule);
+  color:var(--gold);
+  width:var(--disc);
+  height:var(--disc);
+  padding:calc(var(--disc)*.23);
+}
+.care-tabs button[aria-selected="true"] { color:var(--gold) }
+.care-tabs button:is(:hover,[aria-selected="true"]) svg { border-color:currentColor }
+.care-tabs button[aria-selected="true"] svg { background:var(--gold); color:var(--paper); box-shadow:0 0 0 1px var(--gold) }
+.care-panel {
+  display:grid;
+  grid-template-columns:40% 1fr;
+  gap:6%;
+  padding:clamp(26px,3vw,56px);
+  background:#f8f5ef;
+  margin-top:16px;
+}
+.care-guide h3 { margin:0; font:550 clamp(30px,2.35vw,46px)/1.1 var(--serif); letter-spacing:-.025em }
+.care-panel h3 { display:flex; gap:18px }
+.care-panel h3 span { color:var(--gold); font-style:italic }
+.care-panel p { margin-bottom:12px; max-width:64ch }
+.care-trust { margin-top:clamp(48px,5vw,100px) }
+#care-trust { scroll-margin-top:96px }
+.care-actions .link-arrow svg:last-child { rotate:90deg }
+.care-trust > div { display:grid; grid-template-columns:repeat(3,1fr); gap:5%; margin-top:clamp(28px,3vw,58px) }
+.care-trust > div > div { border-top:1px solid var(--rule); padding-top:26px; display:flex; flex-direction:column; align-items:flex-start }
+.care-trust p { margin:14px 0 18px; flex:auto }
+@media (max-width:950px) {
+  .care-agent .wrap { gap:6% }
+  .care-tabs button { font-size:14px }
+  .care-trust > div { gap:3% }
+}
+@media (max-width:760px) {
+  .care-agent .wrap,.care-panel,.care-trust > div { grid-template-columns:1fr; gap:28px }
+  .care-agent figure { order:1; border-radius:46% 46% 0 0 / 38% 38% 0 0 }
+  .care-agent img { aspect-ratio:1.45 }
+  .care-tabs { --disc:54px; grid-template-columns:repeat(3,1fr); row-gap:20px }
+  .care-tabs button { font-size:clamp(12.5px,3.6vw,16px); gap:7px }
+  .care-tabs::after,.care-tabs::before { display:none }
+  .care-panel { padding:24px 18px; gap:16px }
+  .care-panel h3 { gap:10px }
+  .care-trust > div > div { padding-top:20px }
+  .care-trust p { margin:8px 0 }
+}
+@media screen and (prefers-reduced-motion:no-preference) {
+  :root:not(.still-mode) .care-tabs::after { transition:transform .75s ease }
+  :root:not(.still-mode) .care-tabs svg { transition:color .45s, background-color .45s, border-color .45s, box-shadow .45s }
+  :root:not(.still-mode) .care-panel[role="tabpanel"] { animation:care-appear .5s ease-out }
+  @keyframes care-appear { from { opacity:.5; transform:translateY(6px) } }
+}
+@media print {
+  .care-agent figure,.care-tabs { display:none }
+  .care-agent .wrap { grid-template-columns:1fr }
+  .care-guide .care-panel[hidden] { display:grid !important }
+  .care-panel { break-inside:avoid }
+}

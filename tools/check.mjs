@@ -153,6 +153,22 @@ for (const file of files) {
 }
 for (const [file, ref] of refs) checkReference(file, ref);
 const places = checkDirectory();
+
+// Проверяем переходы, которые создаются только после выбора на главной.
+const home = read('index.html');
+const directory = JSON.parse(home.match(/id="ha-data">([^<]+)<\/script>/)?.[1] || '[]');
+const targets = new Set(directory.map(([type, slug]) => 'baza-znaniy/adresa/' + type + '/' + slug + '/'));
+if (targets.size !== places || directory.length !== places) fail('index.html', 'Неполный список учреждений');
+for (const path of targets) checkReference('index.html', path);
+const estimate = read('smeta/index.html');
+for (const type of ['pohorony', 'kremaciya', 'perevozka']) {
+  if (!home.includes('href="smeta/?type=' + type + '"') || !estimate.includes('data-type="' + type + '"')) {
+    fail('index.html', 'Не найден вариант сметы ' + type);
+  }
+}
+for (const slug of ['doma','v-bolnice','v-drugom-gorode','v-obshchestvennom-meste']) {
+  if (!home.includes('href="pervye-shagi/' + slug + '/"')) fail('index.html', 'Нет памятки ' + slug);
+}
 if (errors.length) {
   console.error(errors.join('\n'));
   process.exitCode = 1;

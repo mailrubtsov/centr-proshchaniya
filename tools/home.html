@@ -20,12 +20,12 @@
   <link rel="stylesheet" href="chapters.css?v=6">
   <link rel="stylesheet" href="header.css?v=6">
   <link rel="stylesheet" href="motion.css?v=6">
-  <link rel="stylesheet" href="assets/shared.css?v=6">
+  <link rel="stylesheet" href="assets/shared.css?v=8">
   <script defer src="assets/shared.js?v=6"></script>
   <script defer src="motion.js?v=6"></script>
   <script defer src="flame.js?v=7"></script>
   <script defer src="city.js?v=6"></script>
-  <script defer src="main.js?v=6"></script>
+  <script defer src="main.js?v=8"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -43,13 +43,19 @@
       "addressCountry": "RU"
     },
     "geo": {"@type": "GeoCoordinates", "latitude": 55.911557, "longitude": 37.731488},
-    "openingHoursSpecification": {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-      "opens": "00:00", "closes": "23:59"
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "telephone": "+74951577629",
+      "contactType": "Консультация агентства",
+      "hoursAvailable": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+        "opens": "00:00", "closes": "23:59"
+      }
     }
   }
   </script>
+  <!-- chapter-assets -->
 </head>
 <body id="top">
 <div class="intro-mark" aria-hidden="true"><img width="50" height="52" src="assets/mark.svg" alt=""></div>
@@ -106,227 +112,31 @@
       <p class="kicker region">Ритуальные услуги <span>в Москве и Московской области</span></p>
       <h1 id="title"><span data-intro="1">Достойное</span> <em data-intro="2">прощание</em></h1>
       <div class="assist">
-        <p data-intro="3">Похороны и кремация.<br>Выезд агента на дом.</p>
+        <p data-intro="3">Поможем организовать прощание.<br>Можно начать с одного вопроса.</p>
         <a class="btn" href="tel:+74951577629"><svg aria-hidden="true"><use href="#phone"/></svg>Позвонить агенту</a>
       </div>
+      <div class="hero-options">
       <a class="guide" href="#first">
         <span><small>Если умер близкий</small>С чего начать?</span>
         <span class="circle"><svg aria-hidden="true"><use href="#arrow"/></svg></span>
       </a>
+      <a class="quick-cost" href="#cost">Узнать стоимость</a>
+      </div>
       <button class="pause-fire" aria-label="Приостановить движение" aria-pressed="false" hidden><span aria-hidden="true">Ⅱ</span></button>
       <a class="down circle" href="#services" aria-label="Перейти к услугам и ценам"><svg aria-hidden="true"><use href="#arrow"/></svg></a>
     </div>
   </section>
 
-  <section class="paper chapter" id="first" aria-labelledby="first-title">
-    <div class="wrap">
-      <p class="kicker" data-reveal>Первые шаги</p>
-      <h2 id="first-title" data-reveal>Если умер <em>близкий человек</em></h2>
-      <p class="urgent">Если человек не реагирует, сразу звоните <a href="tel:112">112</a>. Следуйте указаниям диспетчера.</p>
-      <div class="choices" role="group" aria-label="Где это произошло">
-        <button aria-pressed="true" aria-controls="steps-home">Дома</button>
-        <button aria-pressed="false" aria-controls="steps-hospital">В больнице</button>
-        <button aria-pressed="false" aria-controls="steps-other">В другом городе</button>
-      </div>
-      <div class="timeline" aria-live="polite">
-        <i data-reveal="line" aria-hidden="true"></i>
-        <ol id="steps-home" aria-label="Дома">
-          <li data-reveal style="--order:0">
-            <img src="assets/step-call.svg" alt="" width="96" height="96">
-            <div><h3>Наберите <a href="tel:112">112</a></h3><p>Сообщите, что произошло, и назовите точный адрес. Попросите направить скорую и полицию.</p></div>
-          </li>
-          <li data-reveal style="--order:1">
-            <img src="assets/step-notes.svg" alt="" width="96" height="96">
-            <div><h3>Запишите адрес</h3><p>После того как врач подтвердит смерть, уточните, куда перевезут близкого и как связаться с моргом.</p></div>
-          </li>
-          <li data-reveal style="--order:2">
-            <img src="assets/step-docs.svg" alt="" width="96" height="96">
-            <div><h3>Соберите документы</h3><p>Подготовьте свой паспорт, паспорт и полис умершего, если они у вас есть. Уточните, где получить медицинское свидетельство о смерти.</p></div>
-          </li>
-          <li data-reveal style="--order:3">
-            <img src="assets/step-care.svg" alt="" width="96" height="96">
-            <div><h3>Обсудите прощание</h3><p>Решите с семьёй, где провести церемонию. Агент поможет согласовать дату и рассчитать расходы.</p></div>
-          </li>
-        </ol>
-        <ol id="steps-hospital" aria-label="В больнице" hidden>
-          <li data-reveal style="--order:0">
-            <img src="assets/step-call.svg" alt="" width="96" height="96">
-            <div><h3>Уточните контакты</h3><p>Спросите имя сотрудника, название отделения и номер, по которому можно перезвонить.</p></div>
-          </li>
-          <li data-reveal style="--order:1">
-            <img src="assets/step-notes.svg" alt="" width="96" height="96">
-            <div><h3>Запишите адрес</h3><p>Узнайте, в какой морг перевезут близкого, в какое время можно приехать и где забрать личные вещи.</p></div>
-          </li>
-          <li data-reveal style="--order:2">
-            <img src="assets/step-docs.svg" alt="" width="96" height="96">
-            <div><h3>Уточните, что взять</h3><p>Спросите, где получить медицинское свидетельство о смерти и какие документы понадобятся.</p></div>
-          </li>
-          <li data-reveal style="--order:3">
-            <img src="assets/step-care.svg" alt="" width="96" height="96">
-            <div><h3>Выберите время</h3><p>Обсудите с близкими место и день прощания. Агент поможет согласовать время с залом и транспортом.</p></div>
-          </li>
-        </ol>
-        <ol id="steps-other" aria-label="В другом городе" hidden>
-          <li data-reveal style="--order:0">
-            <img src="assets/step-call.svg" alt="" width="96" height="96">
-            <div><h3>Уточните, кто на месте</h3><p>Если вы рядом и врача ещё нет, звоните <a href="tel:112">112</a>. Если вам сообщили о смерти, уточните контакты медицинской организации.</p></div>
-          </li>
-          <li data-reveal style="--order:1">
-            <img src="assets/step-notes.svg" alt="" width="96" height="96">
-            <div><h3>Запишите маршрут</h3><p>Узнайте адрес морга и часы работы. Решите, в каком городе будет прощание.</p></div>
-          </li>
-          <li data-reveal style="--order:2">
-            <img src="assets/step-docs.svg" alt="" width="96" height="96">
-            <div><h3>Уточните документы</h3><p>Спросите, кто сможет получить медицинское свидетельство о смерти и какие документы нужны для перевозки.</p></div>
-          </li>
-          <li data-reveal style="--order:3">
-            <img src="assets/step-care.svg" alt="" width="96" height="96">
-            <div><h3>Согласуйте перевозку</h3><p>Назовите агенту оба города. Уточните стоимость, время в пути и кто встретит машину на месте.</p></div>
-          </li>
-        </ol>
-      </div>
-      <div class="guide-foot">
-        <a class="link-arrow" href="tel:+74951577629"><svg aria-hidden="true"><use href="#phone"/></svg> Позвонить агенту</a>
-        <a href="pervye-shagi/">Все четыре ситуации <svg aria-hidden="true"><use href="#arrow"/></svg></a>
-        <a href="https://50.mchs.gov.ru/deyatelnost/press-centr/novosti/5715315">Рекомендации МЧС <svg aria-hidden="true"><use href="#arrow"/></svg></a>
-        <button id="print-guide"><svg aria-hidden="true"><use href="#print"/></svg> Распечатать</button>
-      </div>
-      <p class="on-paper">Центр Достойного Прощания · +7 (495) 157-76-29 · Круглосуточно</p>
-    </div>
-  </section>
-
-  <section id="services" class="chapter services">
-    <div class="wrap service-grid">
-      <div class="service-menu">
-        <p class="kicker" data-reveal>Услуги и цены</p>
-        <h2 data-reveal>Как мы <em>поможем</em></h2>
-        <div class="rows" data-reveal>
-          <a href="uslugi/pohorony/" class="row is-current" data-service="0">
-            <img width="860" height="484" alt="" loading="lazy" src="assets/service-0.webp">
-            <span class="name">Организация похорон</span><span class="price">Подробнее</span><svg aria-hidden="true"><use href="#arrow"/></svg>
-          </a>
-          <a href="uslugi/kremaciya/" class="row" data-service="1">
-            <img width="860" height="484" alt="" loading="lazy" src="assets/service-1.webp">
-            <span class="name">Кремация</span><span class="price">Подробнее</span><svg aria-hidden="true"><use href="#arrow"/></svg>
-          </a>
-          <a href="uslugi/perevozka/" class="row" data-service="2">
-            <img width="860" height="484" alt="" loading="lazy" src="assets/service-2.webp">
-            <span class="name">Перевозка умершего</span><span class="price">Подробнее</span><svg aria-hidden="true"><use href="#arrow"/></svg>
-          </a>
-        </div>
-        <p class="note"><a href="ceny/">Ориентиры стоимости</a> помогут подготовиться к звонку. Итог зависит от места прощания, маршрута и выбранных принадлежностей.</p>
-        <a class="link-arrow" href="smeta/">Составить смету расходов <svg aria-hidden="true"><use href="#arrow"/></svg></a>
-      </div>
-      <div class="illustrations" data-reveal="photo">
-        <figure data-illustration="0" class="is-current" aria-hidden="false">
-          <img alt="" src="assets/service-0.webp" width="860" height="484" loading="lazy">
-          <figcaption><span>01</span>Подберём зал, организуем перевозку и поможем провести церемонию с учётом традиций семьи.</figcaption>
-        </figure>
-        <figure data-illustration="1" aria-hidden="true">
-          <img alt="" src="assets/service-1.webp" width="860" height="484" loading="lazy">
-          <figcaption><span>02</span>Согласуем дату кремации, подготовим документы и поможем выбрать урну.</figcaption>
-        </figure>
-        <figure data-illustration="2" aria-hidden="true">
-          <img alt="" src="assets/service-2.webp" width="860" height="484" loading="lazy">
-          <figcaption><span>03</span>Организуем перевозку между городами. Для расчёта сообщите, откуда и куда нужно ехать.</figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
-
-  <section id="directory-home" class="chapter">
-    <div class="wrap atlas-teaser">
-      <div>
-        <p class="kicker">Справочник Москвы и области</p>
-        <h2>Адреса <em>и телефоны</em></h2>
-        <p>Уточните время приёма в учреждении и сохраните маршрут для близких.</p>
-        <a class="btn" href="baza-znaniy/adresa/">Открыть карту <svg aria-hidden="true"><use href="#arrow"/></svg></a>
-      </div>
-      <div class="atlas-preview" data-reveal="photo">
-        <!-- atlas-links -->
-      </div>
-    </div>
-  </section>
-  <section class="paper chapter" id="help">
-    <div class="wrap help-layout">
-      <div class="guide-title">
-        <p class="kicker" data-reveal>Памятки для семьи</p>
-        <h2 data-reveal>Полезная<br><em>информация</em></h2>
-        <a class="link-arrow" href="baza-znaniy/pamyatki/">Все памятки для семьи <svg aria-hidden="true"><use href="#arrow"/></svg></a>
-        <img loading="lazy" src="assets/calla.webp" width="800" height="800" alt="" data-reveal>
-      </div>
-      <div class="answers">
-      <details id="documents" open>
-        <summary>Какие документы подготовить?</summary>
-        <div><p>Уточните в медицинской организации, кто и где выдаёт медицинское свидетельство о смерти. Подготовьте свой паспорт и паспорт умершего, если он у вас есть.</p><p>Для захоронения в семейную могилу заранее спросите в администрации кладбища, какие документы о родстве и месте захоронения понадобятся.</p></div>
-      </details>
-      <details id="talk">
-        <summary>О чём спросить агента при первом звонке?</summary>
-        <div><p>Начните с трёх вопросов. Что нужно сделать сегодня? Когда можно встретиться? Какие расходы уже можно посчитать? Запишите имя агента и время следующего звонка.</p><p>Если встреча нужна дома, назовите район и удобное время. Уточните у агента условия выезда и стоимость до встречи.</p></div>
-      </details>
-      <details id="budget">
-        <summary>Как проверить смету на похороны?</summary>
-        <div><p>Попросите расписать стоимость по позициям. Отдельно проверьте транспорт и время ожидания, услуги бригады, аренду зала, стоимость гроба и цветов.</p><p>Уточните, что оплачивается напрямую кладбищу или крематорию. Сверьте итоговую сумму с договором до оплаты.</p></div>
-      </details>
-      <details id="allowance">
-        <summary>Где узнать о пособии на погребение?</summary>
-        <div><p>На сайте Социального фонда России можно проверить, кому положена выплата, куда обращаться и как подать заявление. Порядок зависит от обстоятельств семьи.</p><a class="link-arrow" href="https://sfr.gov.ru/grazhdanam/socialnaya_podderzhka/Novyj_mekhanizm_naznacheniya_i_vyplaty_socialnogo_posobiya_na_pogrebenie/">Открыть памятку СФР <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
-      </details>
-      <details id="away">
-        <summary>Можно ли организовать прощание из другого города?</summary>
-        <div><p>Да, начните с телефонного разговора. Сообщите, где сейчас находится умерший и в каком городе планируется прощание. Вместе с агентом определите, кто сможет встретить транспорт и какие вопросы потребуют личного участия.</p></div>
-      </details>
-
-      </div>
-    </div>
-  </section>
-
-  <section class="chapter about" id="about">
-    <div class="wrap team">
-      <div class="photos">
-        <figure data-reveal="photo"><img src="assets/agency.webp" loading="lazy" alt="Сотрудники агентства с венком из белых цветов" width="900" height="1200"></figure>
-        <figure data-reveal="photo" style="--order:2"><img src="assets/hall.webp" loading="lazy" alt="Зал прощания с панорамным окном" width="900" height="1200"></figure>
-      </div>
-      <div class="copy">
-        <p class="kicker" data-reveal>Об агентстве</p>
-        <h2 data-reveal>Центр Достойного<br><em>Прощания</em></h2>
-        <p data-reveal>В первые часы бывает трудно понять, за что браться. Расскажите нам, что произошло. Агент объяснит, что важно сделать сегодня и что можно решить позже.</p>
-        <p data-reveal>Работаем по Москве и всей Московской области. Встретимся в офисе в Мытищах или приедем к вам. Обсудим, как вы хотите проститься с близким человеком, выберем место и составим смету с учётом вашего бюджета.</p>
-        <a href="https://yandex.ru/maps/org/tsentr_dostoynogo_proshchaniya/50511127882/" class="link-arrow">Фото и отзывы на Яндекс Картах <svg aria-hidden="true"><use href="#arrow"/></svg></a>
-      </div>
-    </div>
-  </section>
-
-  <section class="memory" id="memory" aria-labelledby="memory-title">
-    <div class="wrap">
-      <div class="story">
-        <p class="kicker" data-reveal>Детали церемонии</p>
-        <h2 id="memory-title" data-reveal>Что важно <br><em>вашей семье?</em></h2>
-        <div class="choices" role="group" aria-label="Детали прощания">
-          <button aria-pressed="true" aria-controls="detail-0">Фотография</button>
-          <button aria-pressed="false" aria-controls="detail-1">Музыка</button>
-          <button aria-pressed="false" aria-controls="detail-2">Цветы</button>
-        </div>
-        <div class="hints" aria-live="polite">
-          <p id="detail-0">Выберите снимок, на котором вы узнаёте близкого с первого взгляда. Для печати лучше взять исходный файл или фотографию из семейного альбома.</p>
-          <p id="detail-1" hidden>Вспомните любимую песню близкого. Заранее обсудите с залом, когда её включить, и передайте запись организатору.</p>
-          <p id="detail-2" hidden>Любимые цветы или ветка сирени, как в семейном саду, могут напомнить о доме. Спросите у флориста, что будет в сезоне в день прощания.</p>
-        </div>
-      </div>
-      <div class="memory-photo" data-reveal="photo">
-        <img src="assets/memory.webp" width="1368" height="912" alt="Фотография летней веранды в деревянной рамке, пластинка и ветка белой сирени" loading="lazy">
-        <button aria-label="Фотография" aria-pressed="true" aria-controls="detail-0" style="left:28%;top:40%"></button>
-        <button aria-label="Музыка" aria-pressed="false" aria-controls="detail-1" style="left:80%;top:80%"></button>
-        <button aria-label="Цветы" aria-pressed="false" aria-controls="detail-2" style="left:72%;top:29%"></button>
-      </div>
-    </div>
-  </section>
-
+  <!-- first -->
+  <!-- services -->
+  <!-- costs -->
+  <!-- care -->
+  <!-- gallery -->
   <section class="goods chapter" id="goods">
     <div class="wrap">
       <div class="goods-head">
         <h2 data-reveal>Ритуальные <em>товары</em></h2>
-        <p>Подберём всё для церемонии.<br>Наличие и цены уточняйте <a href="tel:+74951577629">по телефону</a>.</p>
+        <p>Подскажем, как выбрать принадлежности.<br>Наличие и цены уточняйте <a href="tel:+74951577629">по телефону</a>.</p>
       </div>
       <div class="products">
         <a href="katalog/groby/" data-reveal style="--order:0">
@@ -346,16 +156,82 @@
           <span class="name">Кресты<svg aria-hidden="true"><use href="#arrow"/></svg></span>
         </a>
       </div>
+      <div class="goods-more"><a href="katalog/urny/">Урны ↗</a><a href="katalog/prinadlezhnosti/">Текстиль и одежда ↗</a><a class="link-arrow" href="katalog/">Все категории <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
     </div>
   </section>
+  <section class="memory" id="memory" aria-labelledby="memory-title">
+    <div class="wrap">
+      <div class="story">
+        <p class="kicker" data-reveal>Детали церемонии</p>
+        <h2 id="memory-title" data-reveal>Что важно <br><em>вашей семье?</em></h2>
+        <div class="choices" role="group" aria-label="Детали прощания">
+          <button aria-pressed="true" aria-controls="detail-0">Фотография</button>
+          <button aria-pressed="false" aria-controls="detail-1">Музыка</button>
+          <button aria-pressed="false" aria-controls="detail-2">Цветы</button>
+        </div>
+        <div class="hints" aria-live="polite">
+          <p id="detail-0">Выберите снимок, на котором вы узнаёте близкого с первого взгляда. Для печати лучше взять исходный файл или фотографию из семейного альбома.<a class="link-arrow" href="baza-znaniy/pamyatki/muzyka-i-foto/">Как выбрать фотографию ↗</a></p>
+          <p id="detail-1" hidden>Вспомните любимую песню близкого. Заранее обсудите с залом, когда её включить, и передайте запись организатору.<a class="link-arrow" href="baza-znaniy/pamyatki/muzyka-i-foto/">Как подготовить музыку ↗</a></p>
+          <p id="detail-2" hidden>Любимые цветы или ветка сирени, как в семейном саду, могут напомнить о доме. Спросите у флориста, что будет в сезоне в день прощания.<a class="link-arrow" href="baza-znaniy/pamyatki/cvety/">Как выбрать цветы ↗</a></p>
+        </div>
+        <div class="personal-links"><a href="baza-znaniy/pamyatki/slova-proshchaniya/">Слова прощания ↗</a><a href="baza-znaniy/pamyatki/v-morg/">Личные вещи ↗</a></div>
+      </div>
+      <div class="memory-photo" data-reveal="photo">
+        <img src="assets/memory.webp" width="1368" height="912" alt="Фотография летней веранды в деревянной рамке, пластинка и ветка белой сирени" loading="lazy">
+        <button aria-label="Фотография" aria-pressed="true" aria-controls="detail-0" style="left:28%;top:40%"></button>
+        <button aria-label="Музыка" aria-pressed="false" aria-controls="detail-1" style="left:80%;top:80%"></button>
+        <button aria-label="Цветы" aria-pressed="false" aria-controls="detail-2" style="left:72%;top:29%"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- atlas -->
+  <!-- library -->
+  <!-- feedback -->
+  <section class="paper chapter" id="help">
+    <div class="wrap help-layout">
+      <div class="guide-title">
+        <p class="kicker" data-reveal>Перед обращением</p>
+        <h2 data-reveal>Частые<br><em>вопросы</em></h2>
+        <a class="link-arrow" href="baza-znaniy/pamyatki/">Все памятки для семьи <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <img loading="lazy" src="assets/calla.webp" width="800" height="800" alt="" data-reveal>
+      </div>
+      <div class="answers">
+      <details id="documents">
+        <summary>Какие документы подготовить?</summary>
+        <div><p>Уточните в медицинской организации, кто и где выдаёт медицинское свидетельство о смерти. Подготовьте свой паспорт и паспорт умершего, если он у вас есть.</p><p>Для захоронения в семейную могилу заранее спросите в администрации кладбища, какие документы о родстве и месте захоронения понадобятся.</p><a class="link-arrow" href="baza-znaniy/pamyatki/v-morg/">Что взять в морг ↗</a></div>
+      </details>
+      <details id="talk" open>
+        <summary>О чём спросить агента при первом звонке?</summary>
+        <div><p>Начните с трёх вопросов. Что нужно сделать сегодня? Когда можно встретиться? Какие расходы уже можно посчитать? Запишите имя агента и время следующего звонка.</p><p>Если встреча нужна дома, назовите район и удобное время. Уточните у агента условия выезда и стоимость до встречи.</p><a class="link-arrow" href="uslugi/agent/">Подробнее о встрече ↗</a></div>
+      </details>
+      <details id="budget">
+        <summary>Как проверить смету на похороны?</summary>
+        <div><p>Попросите расписать стоимость по позициям. Отдельно проверьте транспорт и время ожидания, услуги бригады, аренду зала, стоимость гроба и цветов.</p><p>Уточните, что оплачивается напрямую кладбищу или крематорию. Сверьте итоговую сумму с договором до оплаты.</p><a class="link-arrow" href="smeta/">Сверить расходы ↗</a></div>
+      </details>
+      <details id="allowance">
+        <summary>Где узнать о пособии на погребение?</summary>
+        <div><p>На сайте Социального фонда России можно проверить, кому положена выплата, куда обращаться и как подать заявление. Порядок зависит от обстоятельств семьи.</p><a class="link-arrow" href="https://sfr.gov.ru/grazhdanam/socialnaya_podderzhka/Novyj_mekhanizm_naznacheniya_i_vyplaty_socialnogo_posobiya_na_pogrebenie/">Открыть памятку СФР <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+      </details>
+      <details id="away">
+        <summary>Можно ли организовать прощание из другого города?</summary>
+        <div><p>Да, начните с телефонного разговора. Сообщите, где сейчас находится умерший и в каком городе планируется прощание. Вместе с агентом определите, кто сможет встретить транспорт и какие вопросы потребуют личного участия.</p><a class="link-arrow" href="uslugi/mezhgorod/">Перевозка в другой город ↗</a></div>
+      </details>
+
+      </div>
+    </div>
+  </section>
+
 </main>
 
 <footer id="contacts">
   <div class="wrap">
     <img width="50" height="52" src="assets/mark.svg" alt="">
-    <h2 class="kicker">На связи круглосуточно</h2>
+    <h2 class="kicker">Телефон агентства · Круглосуточно</h2>
     <a class="number" href="tel:+74951577629" data-reveal>+7 (495) 157-76-29</a>
     <a href="https://yandex.ru/maps/org/tsentr_dostoynogo_proshchaniya/50511127882/" class="link-arrow"><svg aria-hidden="true"><use href="#pin"/></svg>Мытищи, ул. Матросова, 13 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    <p class="office-hours">Перед поездкой в офис согласуйте время встречи.</p>
+    <div class="office-links"><a href="kontakty/">Контакты офиса ↗</a><a href="geografiya/">Москва и вся область ↗</a><a href="https://yandex.ru/maps/org/tsentr_dostoynogo_proshchaniya/50511127882/">Как добраться ↗</a></div>
     <div class="location">Место выезда <button data-city-open aria-haspopup="dialog"><span data-city-name>Москва</span><svg aria-hidden="true"><use href="#chevron"/></svg></button></div>
     <!-- footer-links -->
     <div class="end">© Центр Достойного Прощания<a href="#top">Наверх <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>

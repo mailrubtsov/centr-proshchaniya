@@ -20,12 +20,12 @@
   <link rel="stylesheet" href="chapters.css?v=6">
   <link rel="stylesheet" href="header.css?v=6">
   <link rel="stylesheet" href="motion.css?v=6">
-  <link rel="stylesheet" href="assets/shared.css?v=6">
+  <link rel="stylesheet" href="assets/shared.css?v=8">
   <script defer src="assets/shared.js?v=6"></script>
   <script defer src="motion.js?v=6"></script>
   <script defer src="flame.js?v=7"></script>
   <script defer src="city.js?v=6"></script>
-  <script defer src="main.js?v=6"></script>
+  <script defer src="main.js?v=8"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -43,13 +43,27 @@
       "addressCountry": "RU"
     },
     "geo": {"@type": "GeoCoordinates", "latitude": 55.911557, "longitude": 37.731488},
-    "openingHoursSpecification": {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-      "opens": "00:00", "closes": "23:59"
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "telephone": "+74951577629",
+      "contactType": "Консультация агентства",
+      "hoursAvailable": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+        "opens": "00:00", "closes": "23:59"
+      }
     }
   }
   </script>
+  <link rel="stylesheet" href="assets/home-offer.css?v=8">
+  <link rel="stylesheet" href="assets/home-atlas.css?v=8">
+  <link rel="stylesheet" href="assets/home-family.css?v=8">
+  <link rel="stylesheet" href="assets/home-care.css?v=8">
+  <script defer src="assets/matching.js?v=8"></script>
+  <script defer src="assets/home-offer.js?v=8"></script>
+  <script defer src="assets/home-atlas.js?v=8"></script>
+  <script defer src="assets/home-family.js?v=8"></script>
+  <script defer src="assets/home-care.js?v=8"></script>
 </head>
 <body id="top">
 <div class="intro-mark" aria-hidden="true"><img width="50" height="52" src="assets/mark.svg" alt=""></div>
@@ -96,7 +110,7 @@
   <div class="mega" id="nav-services" hidden>
     <div><p class="kicker">Организация</p><a href="uslugi/pohorony/">Похороны</a><a href="uslugi/kremaciya/">Кремация</a><a href="uslugi/perevozka/">Перевозка</a><a href="uslugi/agent/">Выезд агента</a></div><div><p class="kicker">Стоимость</p><a href="ceny/">Как узнать цену</a><a href="smeta/">Составить смету</a><a href="uslugi/dokumenty/">Помощь с документами</a><a href="uslugi/">Все услуги</a></div>
     <a class="mega-photo" href="uslugi/"><img width="380" height="158" src="assets/service-0.webp" loading="lazy" alt=""><span>Услуги <svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
-  </div></div>
+  </div></div><a href="#cost">Цены</a>
 <div class="nav-group">
   <button class="nav-trigger" aria-expanded="false" aria-controls="nav-goods">Товары<svg aria-hidden="true"><use href="#chevron"/></svg></button>
   <div class="mega" id="nav-goods" hidden>
@@ -106,7 +120,7 @@
 <div class="nav-group">
   <button class="nav-trigger" aria-expanded="false" aria-controls="nav-map">Адреса и карта<svg aria-hidden="true"><use href="#chevron"/></svg></button>
   <div class="mega" id="nav-map" hidden>
-    <div><p class="kicker">Где найти</p><a href="baza-znaniy/adresa/morgi/">Морги</a><a href="baza-znaniy/adresa/krematorii/">Крематории</a><a href="baza-znaniy/adresa/kladbishcha/">Кладбища</a><a href="baza-znaniy/adresa/hramy/">Храмы</a></div><div><p class="kicker">Перед поездкой</p><a href="baza-znaniy/adresa/zaly/">Залы прощания</a><a href="baza-znaniy/adresa/kolumbarii/">Колумбарии</a><a href="baza-znaniy/adresa/">Все адреса на карте</a><a href="baza-znaniy/pamyatki/v-morg/">Что взять в морг</a></div>
+    <div><p class="kicker">Где найти</p><a href="baza-znaniy/adresa/morgi/">Морги</a><a href="baza-znaniy/adresa/krematorii/">Крематории</a><a href="baza-znaniy/adresa/kladbishcha/">Кладбища</a><a href="baza-znaniy/adresa/hramy/">Храмы</a></div><div><p class="kicker">Перед поездкой</p><a href="baza-znaniy/adresa/zaly/">Залы прощания</a><a href="baza-znaniy/adresa/kolumbarii/">Колумбарии</a><a href="baza-znaniy/adresa/?view=map">Все адреса на карте</a><a href="baza-znaniy/pamyatki/v-morg/">Что взять в морг</a></div>
     <a class="mega-photo" href="baza-znaniy/adresa/"><img width="380" height="158" src="assets/hall.webp" loading="lazy" alt=""><span>Адреса и карта <svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
   </div></div>
 <div class="nav-group">
@@ -141,13 +155,16 @@
       <p class="kicker region">Ритуальные услуги <span>в Москве и Московской области</span></p>
       <h1 id="title"><span data-intro="1">Достойное</span> <em data-intro="2">прощание</em></h1>
       <div class="assist">
-        <p data-intro="3">Похороны и кремация.<br>Выезд агента на дом.</p>
+        <p data-intro="3">Поможем организовать прощание.<br>Можно начать с одного вопроса.</p>
         <a class="btn" href="tel:+74951577629"><svg aria-hidden="true"><use href="#phone"/></svg>Позвонить агенту</a>
       </div>
+      <div class="hero-options">
       <a class="guide" href="#first">
         <span><small>Если умер близкий</small>С чего начать?</span>
         <span class="circle"><svg aria-hidden="true"><use href="#arrow"/></svg></span>
       </a>
+      <a class="quick-cost" href="#cost">Узнать стоимость</a>
+      </div>
       <button class="pause-fire" aria-label="Приостановить движение" aria-pressed="false" hidden><span aria-hidden="true">Ⅱ</span></button>
       <a class="down circle" href="#services" aria-label="Перейти к услугам и ценам"><svg aria-hidden="true"><use href="#arrow"/></svg></a>
     </div>
@@ -158,210 +175,208 @@
       <p class="kicker" data-reveal>Первые шаги</p>
       <h2 id="first-title" data-reveal>Если умер <em>близкий человек</em></h2>
       <p class="urgent">Если человек не реагирует, сразу звоните <a href="tel:112">112</a>. Следуйте указаниям диспетчера.</p>
-      <div class="choices" role="group" aria-label="Где это произошло">
-        <button aria-pressed="true" aria-controls="steps-home">Дома</button>
-        <button aria-pressed="false" aria-controls="steps-hospital">В больнице</button>
-        <button aria-pressed="false" aria-controls="steps-other">В другом городе</button>
+      <div class="choices" role="group" aria-label="Где это произошло" hidden>
+        <button aria-pressed="true" aria-controls="steps-home">Дома</button><button aria-pressed="false" aria-controls="steps-hospital">В больнице</button><button aria-pressed="false" aria-controls="steps-other">В другом городе</button><button aria-pressed="false" aria-controls="steps-public">В общественном месте</button>
       </div>
+      <div class="family-fallback"><a href="pervye-shagi/doma/">Дома</a><a href="pervye-shagi/v-bolnice/">В больнице</a><a href="pervye-shagi/v-drugom-gorode/">В другом городе</a><a href="pervye-shagi/v-obshchestvennom-meste/">В общественном месте</a></div>
       <div class="timeline" aria-live="polite">
         <i data-reveal="line" aria-hidden="true"></i>
-        <ol id="steps-home" aria-label="Дома">
-          <li data-reveal style="--order:0">
-            <img src="assets/step-call.svg" alt="" width="96" height="96">
-            <div><h3>Наберите <a href="tel:112">112</a></h3><p>Сообщите, что произошло, и назовите точный адрес. Попросите направить скорую и полицию.</p></div>
-          </li>
-          <li data-reveal style="--order:1">
-            <img src="assets/step-notes.svg" alt="" width="96" height="96">
-            <div><h3>Запишите адрес</h3><p>После того как врач подтвердит смерть, уточните, куда перевезут близкого и как связаться с моргом.</p></div>
-          </li>
-          <li data-reveal style="--order:2">
-            <img src="assets/step-docs.svg" alt="" width="96" height="96">
-            <div><h3>Соберите документы</h3><p>Подготовьте свой паспорт, паспорт и полис умершего, если они у вас есть. Уточните, где получить медицинское свидетельство о смерти.</p></div>
-          </li>
-          <li data-reveal style="--order:3">
-            <img src="assets/step-care.svg" alt="" width="96" height="96">
-            <div><h3>Обсудите прощание</h3><p>Решите с семьёй, где провести церемонию. Агент поможет согласовать дату и рассчитать расходы.</p></div>
-          </li>
-        </ol>
-        <ol id="steps-hospital" aria-label="В больнице" hidden>
-          <li data-reveal style="--order:0">
-            <img src="assets/step-call.svg" alt="" width="96" height="96">
-            <div><h3>Уточните контакты</h3><p>Спросите имя сотрудника, название отделения и номер, по которому можно перезвонить.</p></div>
-          </li>
-          <li data-reveal style="--order:1">
-            <img src="assets/step-notes.svg" alt="" width="96" height="96">
-            <div><h3>Запишите адрес</h3><p>Узнайте, в какой морг перевезут близкого, в какое время можно приехать и где забрать личные вещи.</p></div>
-          </li>
-          <li data-reveal style="--order:2">
-            <img src="assets/step-docs.svg" alt="" width="96" height="96">
-            <div><h3>Уточните, что взять</h3><p>Спросите, где получить медицинское свидетельство о смерти и какие документы понадобятся.</p></div>
-          </li>
-          <li data-reveal style="--order:3">
-            <img src="assets/step-care.svg" alt="" width="96" height="96">
-            <div><h3>Выберите время</h3><p>Обсудите с близкими место и день прощания. Агент поможет согласовать время с залом и транспортом.</p></div>
-          </li>
-        </ol>
-        <ol id="steps-other" aria-label="В другом городе" hidden>
-          <li data-reveal style="--order:0">
-            <img src="assets/step-call.svg" alt="" width="96" height="96">
-            <div><h3>Уточните, кто на месте</h3><p>Если вы рядом и врача ещё нет, звоните <a href="tel:112">112</a>. Если вам сообщили о смерти, уточните контакты медицинской организации.</p></div>
-          </li>
-          <li data-reveal style="--order:1">
-            <img src="assets/step-notes.svg" alt="" width="96" height="96">
-            <div><h3>Запишите маршрут</h3><p>Узнайте адрес морга и часы работы. Решите, в каком городе будет прощание.</p></div>
-          </li>
-          <li data-reveal style="--order:2">
-            <img src="assets/step-docs.svg" alt="" width="96" height="96">
-            <div><h3>Уточните документы</h3><p>Спросите, кто сможет получить медицинское свидетельство о смерти и какие документы нужны для перевозки.</p></div>
-          </li>
-          <li data-reveal style="--order:3">
-            <img src="assets/step-care.svg" alt="" width="96" height="96">
-            <div><h3>Согласуйте перевозку</h3><p>Назовите агенту оба города. Уточните стоимость, время в пути и кто встретит машину на месте.</p></div>
-          </li>
-        </ol>
+        <div id="steps-home" data-situation>
+          <ol aria-label="Дома"><li data-reveal style="--order:0"><img src="assets/step-call.svg" alt="" width="96" height="96" loading="lazy"><div><h3>Позвоните <a href="tel:112">112</a></h3><p>Назовите адрес, подъезд и этаж. Расскажите, что произошло, реагирует ли человек и как он дышит.</p></div></li><li data-reveal style="--order:1"><img src="assets/step-notes.svg" alt="" width="96" height="96" loading="lazy"><div><h3>Оставайтесь на связи</h3><p>Включите громкую связь и следуйте указаниям диспетчера. Попросите кого-нибудь встретить бригаду.</p></div></li><li data-reveal style="--order:2"><img src="assets/step-docs.svg" alt="" width="96" height="96" loading="lazy"><div><h3>Подготовьте документы</h3><p>Когда врач подтвердит смерть, найдите паспорт и полис близкого, если они под рукой.</p></div></li><li data-reveal style="--order:3"><img src="assets/step-care.svg" alt="" width="96" height="96" loading="lazy"><div><h3>Узнайте адрес морга</h3><p>Спросите, куда перевезут близкого и когда можно получить медицинское свидетельство.</p></div></li></ol>
+          <div class="family-later"><p><strong>Что можно отложить</strong> Выбрать зал, цветы и транспорт для гостей можно позже.</p>
+            <a class="link-arrow" href="pervye-shagi/doma/">Открыть памятку <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          </div>
+        </div><div id="steps-hospital" data-situation hidden>
+          <ol aria-label="В больнице"><li data-reveal style="--order:0"><img src="assets/step-call.svg" alt="" width="96" height="96" loading="lazy"><div><h3>Проверьте звонок</h3><p>Если номер незнакомый, перезвоните в справочную по номеру с сайта больницы.</p></div></li><li data-reveal style="--order:1"><img src="assets/step-notes.svg" alt="" width="96" height="96" loading="lazy"><div><h3>Запишите контакты</h3><p>Уточните имя сотрудника, название отделения и телефон морга.</p></div></li><li data-reveal style="--order:2"><img src="assets/step-docs.svg" alt="" width="96" height="96" loading="lazy"><div><h3>Спросите о вещах</h3><p>Узнайте, где забрать документы и личные вещи близкого и что взять с собой.</p></div></li><li data-reveal style="--order:3"><img src="assets/step-care.svg" alt="" width="96" height="96" loading="lazy"><div><h3>Позвоните в морг</h3><p>Спросите, кто и когда может получить медицинское свидетельство и привезти одежду.</p></div></li></ol>
+          <div class="family-later"><p><strong>Что можно отложить</strong> Время прощания можно сообщить семье, когда согласуете дату выдачи и место встречи.</p>
+            <a class="link-arrow" href="pervye-shagi/v-bolnice/">Открыть памятку <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          </div>
+        </div><div id="steps-other" data-situation hidden>
+          <ol aria-label="В другом городе"><li data-reveal style="--order:0"><img src="assets/step-call.svg" alt="" width="96" height="96" loading="lazy"><div><h3>Уточните сведения</h3><p>Перезвоните по официальному номеру больницы или отдела полиции. Узнайте, где сейчас близкий.</p></div></li><li data-reveal style="--order:1"><img src="assets/step-notes.svg" alt="" width="96" height="96" loading="lazy"><div><h3>Спросите о поездке</h3><p>Уточните, нужно ли приехать лично и что может сделать родственник на месте.</p></div></li><li data-reveal style="--order:2"><img src="assets/step-docs.svg" alt="" width="96" height="96" loading="lazy"><div><h3>Узнайте о документах</h3><p>Спросите, кто получит медицинское свидетельство и подано ли заявление о смерти.</p></div></li><li data-reveal style="--order:3"><img src="assets/step-care.svg" alt="" width="96" height="96" loading="lazy"><div><h3>Обсудите маршрут</h3><p>Решите с семьёй, где собраться. При перевозке согласуйте выдачу и приём в обоих городах.</p></div></li></ol>
+          <div class="family-later"><p><strong>Что можно отложить</strong> Билеты лучше купить, когда будут известны время выдачи и маршрут.</p>
+            <a class="link-arrow" href="pervye-shagi/v-drugom-gorode/">Открыть памятку <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          </div>
+        </div><div id="steps-public" data-situation hidden>
+          <ol aria-label="В общественном месте"><li data-reveal style="--order:0"><img src="assets/step-call.svg" alt="" width="96" height="96" loading="lazy"><div><h3>Если вы рядом</h3><p>Позвоните <a href="tel:112">112</a>. Назовите адрес или ориентир, опишите состояние человека и его дыхание.</p></div></li><li data-reveal style="--order:1"><img src="assets/step-notes.svg" alt="" width="96" height="96" loading="lazy"><div><h3>Помогите бригаде</h3><p>Следуйте указаниям диспетчера. Попросите кого-нибудь встретить бригаду и показать дорогу.</p></div></li><li data-reveal style="--order:2"><img src="assets/step-docs.svg" alt="" width="96" height="96" loading="lazy"><div><h3>Если вам сообщили</h3><p>Уточните, кто с вами связался. Перезвоните по официальному номеру учреждения.</p></div></li><li data-reveal style="--order:3"><img src="assets/step-care.svg" alt="" width="96" height="96" loading="lazy"><div><h3>Перед поездкой</h3><p>Спросите, нужно ли приехать, какие документы взять и кто вас встретит.</p></div></li></ol>
+          <div class="family-later"><p><strong>Что можно отложить</strong> Организационные вопросы можно обсудить позже. Если вам нужно ехать, попросите близкого человека быть рядом.</p>
+            <a class="link-arrow" href="pervye-shagi/v-obshchestvennom-meste/">Открыть памятку <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          </div>
+        </div>
       </div>
       <div class="guide-foot">
-        <a class="link-arrow" href="tel:+74951577629"><svg aria-hidden="true"><use href="#phone"/></svg> Позвонить агенту</a>
-        <a href="pervye-shagi/">Все четыре ситуации <svg aria-hidden="true"><use href="#arrow"/></svg></a>
-        <a href="https://50.mchs.gov.ru/deyatelnost/press-centr/novosti/5715315">Рекомендации МЧС <svg aria-hidden="true"><use href="#arrow"/></svg></a>
-        <button id="print-guide"><svg aria-hidden="true"><use href="#print"/></svg> Распечатать</button>
+        <a href="baza-znaniy/adresa/"><svg aria-hidden="true"><use href="#pin"/></svg> Найти учреждение</a>
+        <button data-save-steps hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Сохранить шаги</button>
+        <button data-share-steps hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M6 10H4v11h16V10h-2"/></svg>Поделиться</button>
+        <button id="print-guide" hidden><svg aria-hidden="true"><use href="#print"/></svg> Распечатать</button>
       </div>
-      <p class="on-paper">Центр Достойного Прощания · +7 (495) 157-76-29 · Круглосуточно</p>
+      <p class="family-status" role="status"></p>
+      <p class="on-paper">Ритуальное агентство «Центр Достойного Прощания» · +7 (495) 157-76-29 · Круглосуточно</p>
     </div>
   </section>
+  <section class="chapter services" id="services" aria-labelledby="offers-title">
+ <div class="wrap service-grid">
+  <div class="service-menu">
+   <p class="kicker">Услуги агентства</p><h2 id="offers-title" data-reveal>Как мы <em>поможем</em></h2>
+   <div class="rows"><a class="row is-current" data-service="0" href="uslugi/pohorony/">
+     <img width="80" height="80" alt="" loading="lazy" src="assets/service-0.webp">
+     <span class="name">Организация похорон</span><span class="service-result">Место, время, транспорт и проведение прощания.</span><span class="price">Этапы и расходы</span><svg aria-hidden="true"><use href="#arrow"/></svg></a><a class="row" data-service="1" href="uslugi/kremaciya/">
+     <img width="80" height="80" alt="" loading="lazy" src="assets/service-1.webp">
+     <span class="name">Кремация</span><span class="service-result">Зал, церемония и получение урны.</span><span class="price">Выбор зала и урны</span><svg aria-hidden="true"><use href="#arrow"/></svg></a><a class="row" data-service="2" href="uslugi/perevozka/">
+     <img width="80" height="80" alt="" loading="lazy" src="assets/service-2.webp">
+     <span class="name">Перевозка</span><span class="service-result">Машина, остановки и время ожидания.</span><span class="price">Маршрут и цена</span><svg aria-hidden="true"><use href="#arrow"/></svg></a><a class="row" data-service="3" href="uslugi/dokumenty/">
+     <img width="80" height="80" alt="" loading="lazy" src="assets/memory.webp">
+     <span class="name">Документы</span><span class="service-result">Список документов и адреса для обращения.</span><span class="price">Что подготовить</span><svg aria-hidden="true"><use href="#arrow"/></svg></a><a class="row" data-service="4" href="uslugi/agent/">
+     <img width="80" height="80" alt="" loading="lazy" src="assets/agency.webp">
+     <span class="name">Выезд агента</span><span class="service-result">Обсуждение пожеланий и подготовка сметы.</span><span class="price">Как проходит встреча</span><svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+   <a class="link-arrow" href="uslugi/">Все услуги <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+  </div>
+  <div class="illustrations" data-reveal="photo">
+   <figure data-illustration="0" class="is-current" aria-hidden="false">
+    <img alt="" src="assets/service-0.webp" width="860" height="484" loading="lazy">
+    <figcaption><span>01</span>Поможем выбрать место прощания, согласовать время и транспорт. Скажите, что вы уже решили вместе с близкими.</figcaption></figure><figure data-illustration="1" class="" aria-hidden="true">
+    <img alt="" src="assets/service-1.webp" width="860" height="484" loading="lazy">
+    <figcaption><span>02</span>Обсудим церемонию, порядок получения урны и расходы крематория. Можно начать с выбора даты.</figcaption></figure><figure data-illustration="2" class="" aria-hidden="true">
+    <img alt="" src="assets/service-2.webp" width="860" height="484" loading="lazy">
+    <figcaption><span>03</span>Согласуем подачу машины и остановки. Если известен только город отправления, начните с него.</figcaption></figure><figure data-illustration="3" class="" aria-hidden="true">
+    <img alt="" src="assets/memory.webp" width="860" height="484" loading="lazy">
+    <figcaption><span>04</span>Разберёмся, какие документы уже на руках и куда обратиться за остальными. Уточним, где потребуется ваше присутствие.</figcaption></figure><figure data-illustration="4" class="" aria-hidden="true">
+    <img alt="" src="assets/agency.webp" width="860" height="484" loading="lazy">
+    <figcaption><span>05</span>Обсудим ваши пожелания и составим перечень расходов. Заранее уточните стоимость выезда и удобное время.</figcaption></figure>
+  </div>
+ </div>
+</section>
+  <section id="cost" class="chapter paper" aria-labelledby="cost-title">
+ <div class="wrap offer-grid">
+ <div><p class="kicker">Расходы семьи</p><h2 id="cost-title" data-reveal>Из чего складывается <em>стоимость</em></h2>
+ <div class="choices" role="group" aria-label="Выберите услугу для разбора цены" hidden><button aria-pressed="true" aria-controls="price-pohorony">Похороны</button><button aria-pressed="false" aria-controls="price-kremaciya">Кремация</button><button aria-pressed="false" aria-controls="price-perevozka">Перевозка</button></div>
+ <a class="link-arrow all-costs" href="ceny/">Посмотреть все цены <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+ <div class="expense" aria-live="polite"><article id="price-pohorony">
+  <h3>Организация похорон</h3>
+  <p class="sum-ref">35 000 ₽</p>
+  <p class="ref-source">Ориентир из <a href="https://yandex.ru/maps/org/tsentr_dostoynogo_proshchaniya/50511127882/" target="_blank" rel="noopener">карточки на Яндекс Картах</a> · проверено 12.12.2026. Состав и итоговую сумму уточните у агента.</p>
+  <details open><summary>Что обсудить с агентом</summary><p>Организация церемонии, гроб, принадлежности, перевозка и работа бригады. Уточните, какие позиции входят в предложение.</p></details><details><summary>Платежи учреждениям</summary><p>Узнайте в морге и на кладбище, что оплачивается отдельно. Спросите о подготовке места и времени выдачи.</p></details><details><summary>По желанию семьи</summary><p>Цветы, зал прощания, автобус для гостей и поминальная встреча.</p></details>
+  <div class="cost-links"><a class="btn" href="smeta/?type=pohorony">Сверить смету <svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="tel:+74951577629" data-action="agent">Обсудить с агентом</a></div>
+ </article><article id="price-kremaciya">
+  <h3>Кремация</h3>
+  <p class="sum-ref">25 000 ₽</p>
+  <p class="ref-source">Ориентир из <a href="https://yandex.ru/maps/org/tsentr_dostoynogo_proshchaniya/50511127882/" target="_blank" rel="noopener">карточки на Яндекс Картах</a> · проверено 12.12.2026. Состав и итоговую сумму уточните у агента.</p>
+  <details open><summary>Что обсудить с агентом</summary><p>Согласование времени, перевозка, гроб и урна. Уточните комплектацию и кто занимается документами.</p></details><details><summary>Платежи учреждениям</summary><p>Сверьте тариф крематория. Отдельно уточните стоимость хранения и размещения урны.</p></details><details><summary>По желанию семьи</summary><p>Прощание в зале, музыкальное сопровождение, цветы и транспорт для гостей.</p></details>
+  <div class="cost-links"><a class="btn" href="smeta/?type=kremaciya">Сверить смету <svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="tel:+74951577629" data-action="agent">Обсудить с агентом</a></div>
+ </article><article id="price-perevozka">
+  <h3>Междугородняя перевозка «Груз 200»</h3>
+  <p class="sum-ref">20 000 ₽</p>
+  <p class="ref-source">Ориентир из <a href="https://yandex.ru/maps/org/tsentr_dostoynogo_proshchaniya/50511127882/" target="_blank" rel="noopener">карточки на Яндекс Картах</a> · проверено 12.12.2026. Состав и итоговую сумму уточните у агента.</p>
+  <details open><summary>Основной маршрут</summary><p>Этот ориентир относится к <a href="uslugi/mezhgorod/">перевозке между городами</a>. Для поездки по городу запросите отдельный расчёт.</p></details><details><summary>Возможные доплаты</summary><p>Уточните, есть ли платежи по месту отправления и прибытия. Узнайте, как считают ожидание, обратный путь и платные дороги.</p></details><details><summary>По желанию семьи</summary><p>Дополнительные остановки по маршруту и транспорт для близких.</p></details>
+  <div class="cost-links"><a class="btn" href="smeta/?type=perevozka">Сверить смету <svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="tel:+74951577629" data-action="agent">Обсудить с агентом</a></div>
+ </article></div></div></section>
 
-  <section id="services" class="chapter services">
-    <div class="wrap service-grid">
-      <div class="service-menu">
-        <p class="kicker" data-reveal>Услуги и цены</p>
-        <h2 data-reveal>Как мы <em>поможем</em></h2>
-        <div class="rows" data-reveal>
-          <a href="uslugi/pohorony/" class="row is-current" data-service="0">
-            <img width="860" height="484" alt="" loading="lazy" src="assets/service-0.webp">
-            <span class="name">Организация похорон</span><span class="price">Подробнее</span><svg aria-hidden="true"><use href="#arrow"/></svg>
-          </a>
-          <a href="uslugi/kremaciya/" class="row" data-service="1">
-            <img width="860" height="484" alt="" loading="lazy" src="assets/service-1.webp">
-            <span class="name">Кремация</span><span class="price">Подробнее</span><svg aria-hidden="true"><use href="#arrow"/></svg>
-          </a>
-          <a href="uslugi/perevozka/" class="row" data-service="2">
-            <img width="860" height="484" alt="" loading="lazy" src="assets/service-2.webp">
-            <span class="name">Перевозка умершего</span><span class="price">Подробнее</span><svg aria-hidden="true"><use href="#arrow"/></svg>
-          </a>
-        </div>
-        <p class="note"><a href="ceny/">Ориентиры стоимости</a> помогут подготовиться к звонку. Итог зависит от места прощания, маршрута и выбранных принадлежностей.</p>
-        <a class="link-arrow" href="smeta/">Составить смету расходов <svg aria-hidden="true"><use href="#arrow"/></svg></a>
-      </div>
-      <div class="illustrations" data-reveal="photo">
-        <figure data-illustration="0" class="is-current" aria-hidden="false">
-          <img alt="" src="assets/service-0.webp" width="860" height="484" loading="lazy">
-          <figcaption><span>01</span>Подберём зал, организуем перевозку и поможем провести церемонию с учётом традиций семьи.</figcaption>
-        </figure>
-        <figure data-illustration="1" aria-hidden="true">
-          <img alt="" src="assets/service-1.webp" width="860" height="484" loading="lazy">
-          <figcaption><span>02</span>Согласуем дату кремации, подготовим документы и поможем выбрать урну.</figcaption>
-        </figure>
-        <figure data-illustration="2" aria-hidden="true">
-          <img alt="" src="assets/service-2.webp" width="860" height="484" loading="lazy">
-          <figcaption><span>03</span>Организуем перевозку между городами. Для расчёта сообщите, откуда и куда нужно ехать.</figcaption>
-        </figure>
+<section class="care-agent" id="about" aria-labelledby="care-talk">
+  <div class="wrap">
+    <figure data-reveal="photo">
+      <img src="assets/agency.webp" loading="lazy" decoding="async" alt="Сотрудники агентства с венком из белых цветов" width="900" height="1200">
+    </figure>
+    <div>
+      <p class="kicker">Персональный агент · 24/7</p>
+      <h2 id="care-talk" data-reveal>С чего начать <em>разговор?</em></h2>
+      <blockquote>«Я пока не знаю, что делать дальше. Подскажите, пожалуйста, с чего начать?»</blockquote>
+      <p>Этих слов достаточно. Агент задаст несколько вопросов и объяснит, что важно сделать сейчас. Если понадобится помощь, можно договориться о встрече в офисе или у вас дома.</p>
+      <div class="care-actions">
+        <a class="btn" href="tel:+74951577629" data-action="agent"><svg aria-hidden="true"><use href="#phone"/></svg> Позвонить агенту</a>
+        <a class="link-arrow" href="#care-trust">Офис и отзывы <svg aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
     </div>
-  </section>
-
-  <section id="directory-home" class="chapter">
-    <div class="wrap atlas-teaser">
-      <div>
-        <p class="kicker">Справочник Москвы и области</p>
-        <h2>Адреса <em>и телефоны</em></h2>
-        <p>Уточните время приёма в учреждении и сохраните маршрут для близких.</p>
-        <a class="btn" href="baza-znaniy/adresa/">Открыть карту <svg aria-hidden="true"><use href="#arrow"/></svg></a>
-      </div>
-      <div class="atlas-preview" data-reveal="photo">
-        <a href="baza-znaniy/adresa/morgi/"><small>01</small>Морги <span>39</span><svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="baza-znaniy/adresa/krematorii/"><small>02</small>Крематории <span>3</span><svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="baza-znaniy/adresa/kladbishcha/"><small>03</small>Кладбища <span>52</span><svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="baza-znaniy/adresa/hramy/"><small>04</small>Храмы <span>23</span><svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="baza-znaniy/adresa/zaly/"><small>05</small>Залы прощания <span>3</span><svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="baza-znaniy/adresa/kolumbarii/"><small>06</small>Колумбарии <span>26</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
-      </div>
+  </div>
+</section>
+<div class="paper care-guide">
+  <section class="wrap" aria-labelledby="care-process">
+    <p class="kicker">Организация прощания</p>
+    <h2 id="care-process" data-reveal>От звонка <em>до прощания</em></h2>
+    <div class="care-tabs" role="tablist" aria-label="Этапы организации прощания" hidden>
+      <button type="button" role="tab" id="care-tab-0" aria-controls="care-panel-0"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M15 5 7 9C3 20 26 45 38 41l5-8-11-7-5 5Q20 27 16 20l5-5Z M29 6q12 1 13 13 M29 13q5 1 6 6"/></svg>Звонок</button><button type="button" role="tab" id="care-tab-1" aria-controls="care-panel-1"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 23 24 6l20 17M9 19v22h30V19M19 41V26h10v15M24 13v5"/></svg>Встреча</button><button type="button" role="tab" id="care-tab-2" aria-controls="care-panel-2"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 5h28v38l-7-4-7 4-7-4-7 4ZM16 14h10m5 0h1M16 21h10m5 0h1M16 29h16"/></svg>Смета</button><button type="button" role="tab" id="care-tab-3" aria-controls="care-panel-3"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 5h17l8 8v24H14ZM31 5v8h8M9 11v32h25M20 20h12M20 26h8"/></svg>Документы</button><button type="button" role="tab" id="care-tab-4" aria-controls="care-panel-4"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 10h36v31H6ZM6 19h36M15 5v10M33 5v10M17 29l5 5 10-10"/></svg>Подготовка</button><button type="button" role="tab" id="care-tab-5" aria-controls="care-panel-5"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 18C16 16 20 10 25 3c-1 6 9 10-1 15ZM24 18v5M16 23h16v18H16ZM16 28q4-3 8 0t8 0M9 41h30"/></svg>Прощание</button>
+    </div>
+    <div class="care-panel" id="care-panel-0">
+      <h3><span>01</span> Что важно сегодня</h3>
+      <div><p>Скажите, где вы сейчас и что уже удалось сделать. Агент объяснит ближайший шаг и подскажет, с какими решениями можно подождать.</p><a class="link-arrow" href="pervye-shagi/">Первые действия <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+    </div><div class="care-panel" id="care-panel-1">
+      <h3><span>02</span> Что поручить агенту</h3>
+      <div><p>На встрече дома или в офисе обсудите, как вы хотели бы проститься. Выберите, что организуете сами и в чём нужна помощь.</p><a class="link-arrow" href="uslugi/agent/">Задачи агента <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+    </div><div class="care-panel" id="care-panel-2">
+      <h3><span>03</span> Из чего сложится сумма</h3>
+      <div><p>Сверьте с агентом стоимость каждой услуги и выбранных принадлежностей. Уточните, что вы будете оплачивать отдельно на месте.</p><a class="link-arrow" href="smeta/">Подготовить смету <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+    </div><div class="care-panel" id="care-panel-3">
+      <h3><span>04</span> Кто получит документы</h3>
+      <div><p>Вместе с агентом составьте список документов. Уточните, где понадобятся оригиналы, куда нужно приехать лично и что можно поручить агенту.</p><a class="link-arrow" href="uslugi/dokumenty/">Помощь с документами <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+    </div><div class="care-panel" id="care-panel-4">
+      <h3><span>05</span> Время и место встречи</h3>
+      <div><p>После подтверждения времени прощания проверьте маршрут и количество мест в транспорте. Передайте близким адрес, время и ориентир у входа.</p><a class="link-arrow" href="baza-znaniy/pamyatki/transport-gostey/">Транспорт для гостей <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+    </div><div class="care-panel" id="care-panel-5">
+      <h3><span>06</span> Как пройдёт церемония</h3>
+      <div><p>Обсудите с ведущим или родными порядок прощания. Если хочется сказать несколько слов, можно вспомнить один момент, который вам особенно дорог.</p><a class="link-arrow" href="baza-znaniy/pamyatki/slova-proshchaniya/">Как подобрать слова <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
     </div>
   </section>
-  <section class="paper chapter" id="help">
-    <div class="wrap help-layout">
-      <div class="guide-title">
-        <p class="kicker" data-reveal>Памятки для семьи</p>
-        <h2 data-reveal>Полезная<br><em>информация</em></h2>
-        <a class="link-arrow" href="baza-znaniy/pamyatki/">Все памятки для семьи <svg aria-hidden="true"><use href="#arrow"/></svg></a>
-        <img loading="lazy" src="assets/calla.webp" width="800" height="800" alt="" data-reveal>
-      </div>
-      <div class="answers">
-      <details id="documents" open>
-        <summary>Какие документы подготовить?</summary>
-        <div><p>Уточните в медицинской организации, кто и где выдаёт медицинское свидетельство о смерти. Подготовьте свой паспорт и паспорт умершего, если он у вас есть.</p><p>Для захоронения в семейную могилу заранее спросите в администрации кладбища, какие документы о родстве и месте захоронения понадобятся.</p></div>
-      </details>
-      <details id="talk">
-        <summary>О чём спросить агента при первом звонке?</summary>
-        <div><p>Начните с трёх вопросов. Что нужно сделать сегодня? Когда можно встретиться? Какие расходы уже можно посчитать? Запишите имя агента и время следующего звонка.</p><p>Если встреча нужна дома, назовите район и удобное время. Уточните у агента условия выезда и стоимость до встречи.</p></div>
-      </details>
-      <details id="budget">
-        <summary>Как проверить смету на похороны?</summary>
-        <div><p>Попросите расписать стоимость по позициям. Отдельно проверьте транспорт и время ожидания, услуги бригады, аренду зала, стоимость гроба и цветов.</p><p>Уточните, что оплачивается напрямую кладбищу или крематорию. Сверьте итоговую сумму с договором до оплаты.</p></div>
-      </details>
-      <details id="allowance">
-        <summary>Где узнать о пособии на погребение?</summary>
-        <div><p>На сайте Социального фонда России можно проверить, кому положена выплата, куда обращаться и как подать заявление. Порядок зависит от обстоятельств семьи.</p><a class="link-arrow" href="https://sfr.gov.ru/grazhdanam/socialnaya_podderzhka/Novyj_mekhanizm_naznacheniya_i_vyplaty_socialnogo_posobiya_na_pogrebenie/">Открыть памятку СФР <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
-      </details>
-      <details id="away">
-        <summary>Можно ли организовать прощание из другого города?</summary>
-        <div><p>Да, начните с телефонного разговора. Сообщите, где сейчас находится умерший и в каком городе планируется прощание. Вместе с агентом определите, кто сможет встретить транспорт и какие вопросы потребуют личного участия.</p></div>
-      </details>
-
-      </div>
-    </div>
+  <section class="wrap care-trust" aria-labelledby="care-trust">
+    <h2 id="care-trust" data-reveal>Почему нам <em>доверяют</em></h2>
+    <div><div>
+      <h3>Мытищи, ул. Матросова, 13</h3><p>Время встречи в офисе можно согласовать по телефону.</p>
+      <a class="link-arrow" href="kontakty/">Как добраться <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div><div>
+      <h3>Смета по пунктам</h3><p>До встречи можно отметить нужные услуги и распечатать список расходов.</p>
+      <a class="link-arrow" href="smeta/">Составить список <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div><div>
+      <h3>Отзывы о центре</h3><p>Посмотрите фотографии и прочитайте, что пишут о центре на Яндекс Картах.</p>
+      <a class="link-arrow" href="https://yandex.ru/maps/org/tsentr_dostoynogo_proshchaniya/50511127882/" target="_blank" rel="noopener">Открыть Яндекс Карты <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div></div>
   </section>
-
-  <section class="chapter about" id="about">
-    <div class="wrap team">
-      <div class="photos">
-        <figure data-reveal="photo"><img src="assets/agency.webp" loading="lazy" alt="Сотрудники агентства с венком из белых цветов" width="900" height="1200"></figure>
-        <figure data-reveal="photo" style="--order:2"><img src="assets/hall.webp" loading="lazy" alt="Зал прощания с панорамным окном" width="900" height="1200"></figure>
-      </div>
-      <div class="copy">
-        <p class="kicker" data-reveal>Об агентстве</p>
-        <h2 data-reveal>Центр Достойного<br><em>Прощания</em></h2>
-        <p data-reveal>В первые часы бывает трудно понять, за что браться. Расскажите нам, что произошло. Агент объяснит, что важно сделать сегодня и что можно решить позже.</p>
-        <p data-reveal>Работаем по Москве и всей Московской области. Встретимся в офисе в Мытищах или приедем к вам. Обсудим, как вы хотите проститься с близким человеком, выберем место и составим смету с учётом вашего бюджета.</p>
-        <a href="https://yandex.ru/maps/org/tsentr_dostoynogo_proshchaniya/50511127882/" class="link-arrow">Фото и отзывы на Яндекс Картах <svg aria-hidden="true"><use href="#arrow"/></svg></a>
-      </div>
-    </div>
-  </section>
-
-  <section class="memory" id="memory" aria-labelledby="memory-title">
-    <div class="wrap">
-      <div class="story">
-        <p class="kicker" data-reveal>Детали церемонии</p>
-        <h2 id="memory-title" data-reveal>Что важно <br><em>вашей семье?</em></h2>
-        <div class="choices" role="group" aria-label="Детали прощания">
-          <button aria-pressed="true" aria-controls="detail-0">Фотография</button>
-          <button aria-pressed="false" aria-controls="detail-1">Музыка</button>
-          <button aria-pressed="false" aria-controls="detail-2">Цветы</button>
-        </div>
-        <div class="hints" aria-live="polite">
-          <p id="detail-0">Выберите снимок, на котором вы узнаёте близкого с первого взгляда. Для печати лучше взять исходный файл или фотографию из семейного альбома.</p>
-          <p id="detail-1" hidden>Вспомните любимую песню близкого. Заранее обсудите с залом, когда её включить, и передайте запись организатору.</p>
-          <p id="detail-2" hidden>Любимые цветы или ветка сирени, как в семейном саду, могут напомнить о доме. Спросите у флориста, что будет в сезоне в день прощания.</p>
-        </div>
-      </div>
-      <div class="memory-photo" data-reveal="photo">
-        <img src="assets/memory.webp" width="1368" height="912" alt="Фотография летней веранды в деревянной рамке, пластинка и ветка белой сирени" loading="lazy">
-        <button aria-label="Фотография" aria-pressed="true" aria-controls="detail-0" style="left:28%;top:40%"></button>
-        <button aria-label="Музыка" aria-pressed="false" aria-controls="detail-1" style="left:80%;top:80%"></button>
-        <button aria-label="Цветы" aria-pressed="false" aria-controls="detail-2" style="left:72%;top:29%"></button>
-      </div>
-    </div>
-  </section>
-
+</div>
+  <section class="chapter ceremony" id="ceremony" aria-labelledby="gallery-title">
+ <div class="wrap">
+  <p class="kicker">Идеи для семьи</p>
+  <div class="show-title"><h2 id="gallery-title" data-reveal>Оформление <em>церемонии</em></h2>
+   <div class="scene-controls" hidden>
+    <button class="circle" aria-label="Предыдущий вариант"><svg aria-hidden="true"><use href="#arrow"/></svg></button><span>01 / 05</span>
+    <button class="circle" aria-label="Следующий вариант"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+   </div>
+  </div>
+  <div class="scene-stage" aria-live="polite">
+   <article class="scene" id="scene-0">
+    <div class="scene-image"><img width="1536" height="1024" loading="lazy" decoding="async" src="assets/ceremony-light.webp" alt="Светлое дерево, белые каллы и свечи у большого окна">
+    <button style="left:34%;top:48%" aria-label="Белые каллы" aria-pressed="true" aria-controls="spot-0-0"></button><button style="left:83%;top:56%" aria-label="Свечи" aria-pressed="false" aria-controls="spot-0-1"></button></div>
+    <div class="scene-note"><p class="kicker">Визуализация</p><h3>Светлая классика</h3>
+    <div id="spot-0-0"><strong>Белые каллы</strong><p>Одна невысокая композиция оставляет место для цветов, которые принесут близкие.</p></div><div id="spot-0-1"><strong>Свечи</strong><p>Уточните правила зала. Если открытый огонь запрещён, подойдут электрические свечи.</p></div>
+    <a class="link-arrow" href="uslugi/zal/">Как выбрать зал <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+   </article><article class="scene" id="scene-1">
+    <div class="scene-image"><img width="1536" height="1024" loading="lazy" decoding="async" src="assets/ceremony-flowers.webp" alt="Розы и дельфиниумы на фоне деревянной стены">
+    <button style="left:19%;top:60%" aria-label="Цветочная группа" aria-pressed="true" aria-controls="spot-1-0"></button><button style="left:37%;top:36%" aria-label="Личный снимок" aria-pressed="false" aria-controls="spot-1-1"></button></div>
+    <div class="scene-note"><p class="kicker">Визуализация</p><h3>Живые цветы</h3>
+    <div id="spot-1-0"><strong>Цветочная группа</strong><p>Сочетайте один знакомый семье цветок с зеленью. Заранее обсудите с флористом сезонную замену.</p></div><div id="spot-1-1"><strong>Личный снимок</strong><p>Рядом с цветами можно поставить фотографию места, куда близкий человек любил возвращаться.</p></div>
+    <a class="link-arrow" href="uslugi/oformlenie/">Подобрать цветы <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+   </article><article class="scene" id="scene-2">
+    <div class="scene-image"><img width="1536" height="1024" loading="lazy" decoding="async" src="assets/slide-1.webp" alt="Тёмная урна и светлые лилии">
+    <button style="left:64%;top:44%" aria-label="Урна" aria-pressed="true" aria-controls="spot-2-0"></button><button style="left:75%;top:75%" aria-label="Светлый акцент" aria-pressed="false" aria-controls="spot-2-1"></button></div>
+    <div class="scene-note"><p class="kicker">Пример композиции</p><h3>Сдержанное оформление</h3>
+    <div id="spot-2-0"><strong>Урна</strong><p>При выборе уточните требования места захоронения и размеры ниши.</p></div><div id="spot-2-1"><strong>Светлый акцент</strong><p>Небольшой букет рядом с урной помогает оформить камерное прощание.</p></div>
+    <a class="link-arrow" href="katalog/urny/">Как выбрать урну <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+   </article><article class="scene" id="scene-3">
+    <div class="scene-image"><img width="1536" height="1024" loading="lazy" decoding="async" src="assets/hall.webp" alt="Зал с иконами и белыми цветами">
+    <button style="left:28%;top:22%" aria-label="Обряд" aria-pressed="true" aria-controls="spot-3-0"></button><button style="left:69%;top:53%" aria-label="Место у окна" aria-pressed="false" aria-controls="spot-3-1"></button></div>
+    <div class="scene-note"><p class="kicker">Фото из карточки центра</p><h3>С учётом традиций</h3>
+    <div id="spot-3-0"><strong>Обряд</strong><p>Уточните в приходе возможность отпевания и договоритесь о времени службы.</p></div><div id="spot-3-1"><strong>Место у окна</strong><p>Низкие композиции по краю зала оставляют свободным путь для гостей.</p></div>
+    <a class="link-arrow" href="uslugi/otpevanie/">Об отпевании <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+   </article><article class="scene" id="scene-4">
+    <div class="scene-image"><img width="1536" height="1024" loading="lazy" decoding="async" src="assets/memory.webp" alt="Сирень, пластинка и снимок веранды">
+    <button style="left:28%;top:38%" aria-label="Памятное место" aria-pressed="true" aria-controls="spot-4-0"></button><button style="left:76%;top:72%" aria-label="Музыка" aria-pressed="false" aria-controls="spot-4-1"></button></div>
+    <div class="scene-note"><p class="kicker">Визуализация</p><h3>Семейные воспоминания</h3>
+    <div id="spot-4-0"><strong>Памятное место</strong><p>Можно выбрать семейный снимок или пейзаж, который напомнит о совместных поездках.</p></div><div id="spot-4-1"><strong>Музыка</strong><p>Соберите несколько любимых мелодий и спросите, как передать запись в зал.</p></div>
+    <a class="link-arrow" href="#memory">Выбрать детали <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+   </article>
+  </div>
+  <div class="scene-links" role="group" aria-label="Варианты оформления"><a href="#scene-0">Светлая классика</a><a href="#scene-1">Живые цветы</a><a href="#scene-2">Сдержанное оформление</a><a href="#scene-3">С учётом традиций</a><a href="#scene-4">Семейные воспоминания</a></div>
+ </div></section>
   <section class="goods chapter" id="goods">
     <div class="wrap">
       <div class="goods-head">
         <h2 data-reveal>Ритуальные <em>товары</em></h2>
-        <p>Подберём всё для церемонии.<br>Наличие и цены уточняйте <a href="tel:+74951577629">по телефону</a>.</p>
+        <p>Подскажем, как выбрать принадлежности.<br>Наличие и цены уточняйте <a href="tel:+74951577629">по телефону</a>.</p>
       </div>
       <div class="products">
         <a href="katalog/groby/" data-reveal style="--order:0">
@@ -381,16 +396,161 @@
           <span class="name">Кресты<svg aria-hidden="true"><use href="#arrow"/></svg></span>
         </a>
       </div>
+      <div class="goods-more"><a href="katalog/urny/">Урны ↗</a><a href="katalog/prinadlezhnosti/">Текстиль и одежда ↗</a><a class="link-arrow" href="katalog/">Все категории <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
     </div>
   </section>
+  <section class="memory" id="memory" aria-labelledby="memory-title">
+    <div class="wrap">
+      <div class="story">
+        <p class="kicker" data-reveal>Детали церемонии</p>
+        <h2 id="memory-title" data-reveal>Что важно <br><em>вашей семье?</em></h2>
+        <div class="choices" role="group" aria-label="Детали прощания">
+          <button aria-pressed="true" aria-controls="detail-0">Фотография</button>
+          <button aria-pressed="false" aria-controls="detail-1">Музыка</button>
+          <button aria-pressed="false" aria-controls="detail-2">Цветы</button>
+        </div>
+        <div class="hints" aria-live="polite">
+          <p id="detail-0">Выберите снимок, на котором вы узнаёте близкого с первого взгляда. Для печати лучше взять исходный файл или фотографию из семейного альбома.<a class="link-arrow" href="baza-znaniy/pamyatki/muzyka-i-foto/">Как выбрать фотографию ↗</a></p>
+          <p id="detail-1" hidden>Вспомните любимую песню близкого. Заранее обсудите с залом, когда её включить, и передайте запись организатору.<a class="link-arrow" href="baza-znaniy/pamyatki/muzyka-i-foto/">Как подготовить музыку ↗</a></p>
+          <p id="detail-2" hidden>Любимые цветы или ветка сирени, как в семейном саду, могут напомнить о доме. Спросите у флориста, что будет в сезоне в день прощания.<a class="link-arrow" href="baza-znaniy/pamyatki/cvety/">Как выбрать цветы ↗</a></p>
+        </div>
+        <div class="personal-links"><a href="baza-znaniy/pamyatki/slova-proshchaniya/">Слова прощания ↗</a><a href="baza-znaniy/pamyatki/v-morg/">Личные вещи ↗</a></div>
+      </div>
+      <div class="memory-photo" data-reveal="photo">
+        <img src="assets/memory.webp" width="1368" height="912" alt="Фотография летней веранды в деревянной рамке, пластинка и ветка белой сирени" loading="lazy">
+        <button aria-label="Фотография" aria-pressed="true" aria-controls="detail-0" style="left:28%;top:40%"></button>
+        <button aria-label="Музыка" aria-pressed="false" aria-controls="detail-1" style="left:80%;top:80%"></button>
+        <button aria-label="Цветы" aria-pressed="false" aria-controls="detail-2" style="left:72%;top:29%"></button>
+      </div>
+    </div>
+  </section>
+
+  <section id="directory-home" class="chapter" aria-labelledby="ha-title">
+    <div class="wrap ha-layout">
+      <div>
+        <p class="kicker">Справочник Москвы и области</p>
+        <h2 id="ha-title">Адреса <em>и телефоны</em></h2>
+        <p class="ha-copy">Найдите учреждение, чтобы позвонить в справочную или построить маршрут. Перед поездкой уточните часы приёма.</p>
+        <div class="ha-controls" role="search" aria-label="Поиск учреждений" hidden>
+          <div class="ha-areas" role="group" aria-label="Регион">
+            <button type="button" data-area="" aria-pressed="true">Все</button>
+            <button type="button" data-area="msk" aria-pressed="false">Москва</button>
+            <button type="button" data-area="mo" aria-pressed="false">Подмосковье</button>
+          </div>
+          <label class="ha-field">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+            <input type="search" aria-label="Название учреждения, город или адрес" placeholder="Название, город или адрес" autocomplete="off" aria-controls="ha-matches">
+          </label>
+          <p class="ha-status" role="status"></p>
+          <div id="ha-matches" hidden></div>
+        </div>
+        <div class="ha-cats"><a href="baza-znaniy/adresa/morgi/" data-kind="morgi">Морги<span>39</span><svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="baza-znaniy/adresa/krematorii/" data-kind="krematorii">Крематории<span>3</span><svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="baza-znaniy/adresa/kladbishcha/" data-kind="kladbishcha">Кладбища<span>52</span><svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="baza-znaniy/adresa/hramy/" data-kind="hramy">Храмы<span>23</span><svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="baza-znaniy/adresa/zaly/" data-kind="zaly">Залы прощания<span>3</span><svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="baza-znaniy/adresa/kolumbarii/" data-kind="kolumbarii">Колумбарии<span>26</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+      </div>
+      <div class="ha-preview">
+        <div data-reveal="photo"><svg aria-hidden="true" class="ha-orbit" viewBox="-280 -215 560 430">
+    <g class="ha-rings">
+      <path d="M-272 0H272M0-212V212M-148-148 148 148M-148 148 148-148" stroke-dasharray="2 7"/>
+      <circle r="48"/><circle r="100"/><circle r="154"/><circle r="208"/>
+      <circle r="201" stroke-dasharray="1 9" stroke-width="5"/>
+    </g>
+    <g class="ha-dots"><circle cx="-7.3" cy="-4.8" r="3"/><circle cx="14.3" cy="-30.9" r="3"/><circle cx="-17.2" cy="28.0" r="3"/><circle cx="-7.1" cy="-2.5" r="3"/><circle cx="23.7" cy="-50.5" r="3"/><circle cx="-29.0" cy="-22.3" r="3"/><circle cx="14.2" cy="20.4" r="3"/><circle cx="29.9" cy="2.5" r="3"/><circle cx="-6.5" cy="5.8" r="3"/><circle cx="-7.4" cy="61.3" r="3"/><circle cx="-36.6" cy="15.4" r="3"/><circle cx="31.1" cy="-42.4" r="3"/><circle cx="2.4" cy="-3.6" r="3"/><circle cx="9.9" cy="-2.6" r="3"/><circle cx="-18.4" cy="18.4" r="3"/><circle cx="-12.3" cy="-16.2" r="3"/><circle cx="-0.6" cy="9.7" r="3"/><circle cx="-11.2" cy="-30.8" r="3"/><circle cx="30.2" cy="56.3" r="3"/><circle cx="-1.3" cy="8.2" r="3"/><circle cx="20.0" cy="10.0" r="3"/><circle cx="-21.2" cy="9.1" r="3"/><circle cx="18.1" cy="14.0" r="3"/><circle cx="-28.8" cy="-23.3" r="3"/><circle cx="30.4" cy="2.7" r="3"/><circle cx="-24.5" cy="-48.0" r="3"/><circle cx="4.8" cy="-22.4" r="3"/><circle cx="-21.8" cy="11.0" r="3"/><circle cx="-25.4" cy="-30.6" r="3"/><circle cx="0.4" cy="47.0" r="3"/><circle cx="-18.4" cy="18.4" r="3"/><circle cx="-0.6" cy="9.7" r="3"/><circle cx="-7.1" cy="-2.5" r="3"/><circle cx="-11.2" cy="-30.8" r="3"/><circle cx="30.4" cy="2.7" r="3"/><circle cx="-6.6" cy="-2.6" r="3"/><circle cx="-0.6" cy="9.8" r="3"/><circle cx="-21.9" cy="9.9" r="3"/><circle cx="11.0" cy="-6.9" r="3"/><circle cx="2.6" cy="-8.6" r="3"/><circle cx="7.9" cy="4.2" r="3"/><circle cx="9.4" cy="2.8" r="3"/><circle cx="-51.1" cy="-49.6" r="3"/><circle cx="3.2" cy="-12.0" r="3"/><circle cx="-2.2" cy="-29.0" r="3"/><circle cx="12.9" cy="23.0" r="3"/><circle cx="-2.5" cy="-17.2" r="3"/><circle cx="-38.5" cy="-43.6" r="3"/><circle cx="8.2" cy="4.4" r="3"/><circle cx="-3.6" cy="35.1" r="3"/><circle cx="2.5" cy="25.8" r="3"/><circle cx="-1.8" cy="-7.4" r="3"/><circle cx="-0.2" cy="-11.7" r="3"/><circle cx="24.0" cy="2.5" r="3"/><circle cx="1.9" cy="30.5" r="3"/><circle cx="11.4" cy="-6.7" r="3"/><circle cx="2.9" cy="-8.6" r="3"/><circle cx="9.4" cy="2.4" r="3"/><circle cx="-23.2" cy="-7.0" r="3"/><circle cx="-6.7" cy="29.4" r="3"/><circle cx="-12.8" cy="-25.4" r="3"/><circle cx="-31.4" cy="48.7" r="3"/><circle cx="19.7" cy="6.0" r="3"/><circle cx="-2.0" cy="49.5" r="3"/><circle cx="-37.8" cy="24.7" r="3"/><circle cx="-22.4" cy="36.7" r="3"/><circle cx="-18.6" cy="27.9" r="3"/><circle cx="8.6" cy="28.2" r="3"/><circle cx="-25.4" cy="23.5" r="3"/><circle cx="-29.1" cy="18.8" r="3"/><circle cx="-25.6" cy="32.1" r="3"/><circle cx="-17.5" cy="37.2" r="3"/><circle cx="1.0" cy="27.0" r="3"/><circle cx="-28.6" cy="37.2" r="3"/><circle cx="-92.8" cy="15.9" r="3"/><circle cx="-6.5" cy="5.8" r="3"/><circle cx="30.2" cy="56.3" r="3"/><circle cx="-1.3" cy="8.2" r="3"/><circle cx="-21.2" cy="9.1" r="3"/><circle cx="18.1" cy="14.0" r="3"/><circle cx="-24.5" cy="-48.0" r="3"/><circle cx="4.8" cy="-22.4" r="3"/><circle cx="-21.8" cy="11.0" r="3"/><circle cx="-25.4" cy="-30.6" r="3"/><circle cx="0.4" cy="47.0" r="3"/><circle cx="-51.1" cy="-49.6" r="3"/><circle cx="3.2" cy="-12.0" r="3"/><circle cx="-2.5" cy="-17.2" r="3"/><circle cx="8.2" cy="4.4" r="3"/><circle cx="2.5" cy="25.8" r="3"/><circle cx="-0.2" cy="-11.7" r="3"/><circle cx="1.9" cy="30.5" r="3"/><circle cx="11.4" cy="-6.7" r="3"/><circle cx="2.9" cy="-8.6" r="3"/><circle cx="9.4" cy="2.4" r="3"/><circle cx="-6.7" cy="29.4" r="3"/><circle cx="-6.5" cy="-10.7" r="3"/><circle cx="-7.3" cy="-4.9" r="3"/><circle cx="2.2" cy="-3.5" r="3"/><circle cx="-2.3" cy="7.5" r="3"/><circle cx="-13.3" cy="-8.2" r="3"/><circle cx="-3.2" cy="-1.9" r="3"/><circle cx="-17.0" cy="-4.0" r="3"/><circle cx="16.8" cy="17.6" r="3"/><circle cx="-8.9" cy="-24.9" r="3"/><circle cx="0.8" cy="2.2" r="3"/><circle cx="2.7" cy="0.4" r="3"/><circle cx="-0.6" cy="0.2" r="3"/><circle cx="16.8" cy="-13.6" r="3"/><circle cx="33.6" cy="-7.0" r="3"/><circle cx="12.3" cy="38.4" r="3"/><circle cx="-179.5" cy="-52.3" r="3"/><circle cx="-8.8" cy="-112.5" r="3"/><circle cx="24.5" cy="65.2" r="3"/><circle cx="150.4" cy="73.1" r="3"/><circle cx="55.1" cy="30.1" r="3"/><circle cx="-80.4" cy="-33.7" r="3"/><circle cx="61.3" cy="173.6" r="3"/><circle cx="-92.7" cy="-107.4" r="3"/><circle cx="124.6" cy="126.6" r="3"/><circle cx="22.8" cy="-31.4" r="3"/><circle cx="-33.1" cy="-36.3" r="3"/><circle cx="-16.5" cy="-49.3" r="3"/><circle cx="62.4" cy="-22.6" r="3"/><circle cx="152.3" cy="153.8" r="3"/><circle cx="31.0" cy="17.0" r="3"/><circle cx="-170.6" cy="48.2" r="3"/><circle cx="-96.3" cy="69.6" r="3"/><circle cx="-37.3" cy="13.4" r="3"/><circle cx="148.5" cy="-8.8" r="3"/><circle cx="111.4" cy="-6.1" r="3"/><circle cx="-8.2" cy="73.5" r="3"/><circle cx="23.8" cy="-50.5" r="3"/><circle cx="64.5" cy="34.5" r="3"/><circle cx="-124.3" cy="28.6" r="3"/><circle cx="53.1" cy="-105.2" r="3"/><circle cx="50.0" cy="166.2" r="3"/><circle cx="-21.7" cy="-24.3" r="3"/><circle cx="-19.9" cy="112.9" r="3"/><circle cx="47.2" cy="-38.6" r="3"/><circle cx="88.1" cy="-7.2" r="3"/><circle cx="136.6" cy="190.0" r="3"/><circle cx="-16.1" cy="36.0" r="3"/><circle cx="-17.2" cy="28.0" r="3"/><circle cx="-29.0" cy="-22.3" r="3"/><circle cx="29.9" cy="2.5" r="3"/></g>
+    <path d="M23 -19 78 -74H153" stroke-width=".8"/>
+    <text x="86" y="-86">Москва</text>
+  </svg></div>
+        <div class="ha-actions">
+          <a class="btn" href="baza-znaniy/adresa/?view=map"><svg aria-hidden="true"><use href="#pin"/></svg><span>Открыть карту</span></a>
+          <a class="link-arrow" href="baza-znaniy/adresa/">Весь список <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+      </div>
+    </div>
+    <script type="application/json" id="ha-data">[["morgi","botkinskaya","Морг Боткинской больницы","Москва, 2-й Боткинский проезд, 5, корп. 33","Москва","msk","Морги Морг Москва"],["hramy","rozhdestva-hristova","Храм Рождества Христова","Мытищи, Новомытищинский проспект, 6","Мытищи","mo","Храмы Храм Московская область"],["krematorii","khovanskiy","Хованский крематорий","Москва, ул. Адмирала Корнилова, 21-й км Киевского шоссе","Москва","msk","Крематории Крематорий Москва"],["kladbishcha","vagankovskoe","Ваганьковское кладбище","Москва, ул. Сергея Макеева, вл. 15","Москва","msk","Кладбища Кладбище Москва"],["morgi","pushkino","Патологоанатомическое отделение в Пушкино","Пушкино, ул. Авиационная, 35, корп. 7","Пушкино","mo","Морги Морг Московская область"],["krematorii","mitinskiy","Митинский крематорий","Московская область, пос. Митино, 6-й км Пятницкого шоссе","Митино","mo","Крематории Крематорий Московская область"],["hramy","utoli-moya-pechali","Храм «Утоли моя печали» в Марьине","Москва, Марьинский бульвар, 2","Москва","msk","Храмы Храм Москва"],["krematorii","nikolo-arkhangelskiy","Николо-Архангельский крематорий","Московская область, Балашиха, мкр. Салтыковка, ул. Окольная, вл. 4","Балашиха","mo","Крематории Крематорий Московская область"],["kladbishcha","novodeviche","Новодевичье кладбище","Москва, Лужнецкий проезд, вл. 2","Москва","msk","Кладбища Кладбище Москва"],["hramy","troitskiy-sobor-podolsk","Троицкий кафедральный собор","Подольск, Соборная площадь, 3А","Подольск","mo","Храмы Храм Московская область"],["hramy","georgievskiy-sobor-odintsovo","Георгиевский собор","Одинцово, Можайское шоссе, 57","Одинцово","mo","Храмы Храм Московская область"],["morgi","ivanteevka","Патологоанатомическое отделение в Ивантеевке","Ивантеевка, ул. Первомайская, стационар № 2, лабораторный корпус","Ивантеевка","mo","Морги Морг Московская область"],["morgi","sklifosovskogo","Морг НИИ скорой помощи им. Н. В. Склифосовского","Москва, 1-й Коптельский пер., 5, корпус 16","Москва","msk","Морги Морг Москва"],["kladbishcha","vvedenskoe","Введенское кладбище","Москва, ул. Наличная, вл. 1","Москва","msk","Кладбища Кладбище Москва"],["kladbishcha","vostryakovskoe","Востряковское (Центральное) кладбище","Москва, ул. Озёрная, вл. 47, корп. 3–8","Москва","msk","Кладбища Кладбище Москва"],["kladbishcha","golovinskoe","Головинское кладбище","Москва, Головинское ш., вл. 13","Москва","msk","Кладбища Кладбище Москва"],["kladbishcha","danilovskoe","Даниловское (Центральное) кладбище","Москва, 4-й Рощинский проезд, вл. 30","Москва","msk","Кладбища Кладбище Москва"],["kladbishcha","dolgoprudnenskoe","Долгопрудненское (Центральное) кладбище","Московская область, г. Долгопрудный, Лихачевский проезд","Долгопрудный","mo","Кладбища Кладбище Московская область"],["kladbishcha","domodedovskoe","Домодедовское кладбище","Московская область, г. Домодедово, вблизи д. Истомиха","Домодедово","mo","Кладбища Кладбище Московская область"],["kladbishcha","donskoe","Донское кладбище","Москва, Донская площадь, вл. 1","Москва","msk","Кладбища Кладбище Москва"],["kladbishcha","kuzminskoe","Кузьминское кладбище","Москва, ул. Академика Скрябина, вл. 19, корп. 4а","Москва","msk","Кладбища Кладбище Москва"],["kladbishcha","kuntsevskoe","Кунцевское кладбище","Москва, ул. Рябиновая, вл. 20","Москва","msk","Кладбища Кладбище Москва"],["kladbishcha","lyublinskoe","Люблинское кладбище","Москва, ул. Ставропольская, вл. 74а","Москва","msk","Кладбища Кладбище Москва"],["kladbishcha","mitinskoe","Митинское кладбище","Московская область, Пятницкое ш., 6 км","Митино","mo","Кладбища Кладбище Московская область"],["kladbishcha","nikolo-arkhangelskoe","Николо-Архангельское кладбище","Московская область, Балашиха, Никольско-Архангельское","Балашиха","mo","Кладбища Кладбище Московская область"],["kladbishcha","perepechinskoe","Перепечинское кладбище","Московская область, деревня Перепечино","Перепечино","mo","Кладбища Кладбище Московская область"],["kladbishcha","raevskoe","Раевское кладбище","Москва, Олонецкий проезд, вл. 2","Москва","msk","Кладбища Кладбище Москва"],["kladbishcha","troekurovskoe","Троекуровское кладбище","Москва, ул. Рябиновая, вл. 24","Москва","msk","Кладбища Кладбище Москва"],["kladbishcha","khimkinskoe","Химкинское кладбище","Московская область, Новосходненское шоссе, вл. 1","Химки","mo","Кладбища Кладбище Московская область"],["kladbishcha","shcherbinskoe","Щербинское кладбище","Московская область, 29-й км автодороги М-2 «Крым», Щербинский проезд","Подольск","mo","Кладбища Кладбище Московская область"],["kolumbarii","kolumbariy-vostryakovskoe","Колумбарий на Востряковском кладбище","Москва, ул. Озёрная, вл. 47, корп. 3–8","Москва","msk","Колумбарии Колумбарий Москва"],["kolumbarii","kolumbariy-danilovskoe","Колумбарий на Даниловском кладбище","Москва, 4-й Рощинский проезд, вл. 30","Москва","msk","Колумбарии Колумбарий Москва"],["kolumbarii","kolumbariy-vagankovskoe","Колумбарий на Ваганьковском кладбище","Москва, ул. Сергея Макеева, вл. 15","Москва","msk","Колумбарии Колумбарий Москва"],["kolumbarii","kolumbariy-dolgoprudnenskoe","Колумбарий на Долгопрудненском кладбище","Московская область, г. Долгопрудный, Лихачевский проезд","Долгопрудный","mo","Колумбарии Колумбарий Московская область"],["kolumbarii","kolumbariy-nikolo-arkhangelskoe","Колумбарий на Николо-Архангельском кладбище","Московская область, Балашиха, Никольско-Архангельское","Балашиха","mo","Колумбарии Колумбарий Московская область"],["hramy","vagankovo","Храм Воскресения Словущего на Ваганьковском кладбище","Москва, ул. Сергея Макеева, д. 15, стр. 1","Москва","msk","Храмы Храм Москва"],["hramy","danilovskiy","Храм Сошествия Святого Духа на Даниловском кладбище","Москва, 4-й Рощинский пр-д, д. 30","Москва","msk","Храмы Храм Москва"],["hramy","troekurovo","Храм святителя Николая Мирликийского в Троекурове","Москва, ул. Рябиновая, д. 24а","Москва","msk","Храмы Храм Москва"],["hramy","preobrazhenskiy","Храм святителя Николая Мирликийского на Преображенском кладбище","Москва, Преображенский вал, д. 25","Москва","msk","Храмы Храм Москва"],["hramy","pyatnitskiy","Храм Живоначальной Троицы на Пятницком кладбище","Москва, Дроболитейный пер., д. 5, стр. 1","Москва","msk","Храмы Храм Москва"],["hramy","kalitnikovskiy","Храм иконы Божией Матери «Всех скорбящих Радость» на Калитниковском кладбище","Москва, Большой Калитниковский проезд, д. 11, стр. 7","Москва","msk","Храмы Храм Москва"],["hramy","rogozhskiy","Храм святителя Николая Мирликийского на Рогожском кладбище","Москва, ул. Рогожский пос., д. 1а/29, стр. 1","Москва","msk","Храмы Храм Москва"],["kladbishcha","alabushevskoe","Алабушевское кладбище","Москва, Зеленоград, промзона «Алабушево»","Зеленоград","msk","Кладбища Кладбище Москва"],["kladbishcha","alekseevskoe","Алексеевское кладбище","Москва, Проспект Мира, влад. 132","Москва","msk","Кладбища Кладбище Москва"],["kladbishcha","altufevskoe","Алтуфьевское кладбище","Москва, 85-й км МКАД","Москва","msk","Кладбища Кладбище Москва"],["kladbishcha","borisovskoe","Борисовское кладбище","Москва, ул. Борисовские пруды, вл. 4","Москва","msk","Кладбища Кладбище Москва"],["kladbishcha","vladykinskoe","Владыкинское кладбище","Москва, ул. Станционная, вл. 8а","Москва","msk","Кладбища Кладбище Москва"],["kladbishcha","zelenogradskoe-tsentralnoe","Зеленоградское (Центральное) кладбище","Москва, Зеленоград, проезд 4921, д. 3, стр. 1–2","Зеленоград","msk","Кладбища Кладбище Москва"],["kladbishcha","kalitnikovskoe","Калитниковское кладбище","Москва, Большой Калитниковский проезд, д. 11","Москва","msk","Кладбища Кладбище Москва"],["kladbishcha","kachalovskoe","Качаловское кладбище","Москва, Северное Бутово, МКР-5, ул. Старокачаловская, вл. 8а","Москва","msk","Кладбища Кладбище Москва"],["kladbishcha","kotlyakovskoe","Котляковское кладбище","Москва, ул. Деловая, вл. 21","Москва","msk","Кладбища Кладбище Москва"],["kladbishcha","miusskoe","Миусское кладбище","Москва, ул. Сущёвский Вал, вл. 19","Москва","msk","Кладбища Кладбище Москва"],["kladbishcha","ostankinskoe","Останкинское кладбище","Москва, Прудовый пр., вл. 11","Москва","msk","Кладбища Кладбище Москва"],["kladbishcha","perovskoe","Перовское кладбище","Москва, ул. Кетчерская, вл. 20","Москва","msk","Кладбища Кладбище Москва"],["kladbishcha","pokrovskoe","Покровское кладбище","Москва, ул. Подольских курсантов, вл. 24","Москва","msk","Кладбища Кладбище Москва"],["kladbishcha","preobrazhenskoe","Преображенское кладбище","Москва, Преображенский Вал, вл. 17А","Москва","msk","Кладбища Кладбище Москва"],["kladbishcha","pyatnitskoe","Пятницкое кладбище","Москва, Дроболитейный пер., вл. 3, стр. 5, 9","Москва","msk","Кладбища Кладбище Москва"],["kladbishcha","rogozhskoe","Рогожское кладбище","Москва, ул. Старообрядческая, вл. 31А","Москва","msk","Кладбища Кладбище Москва"],["kladbishcha","troitse-lykovskoe","Троице-Лыковское кладбище","Москва, ул. Твардовского, вл. 12","Москва","msk","Кладбища Кладбище Москва"],["kladbishcha","yasenevskoe","Ясеневское кладбище","Москва, Новоясеневский проспект, вл. 42","Москва","msk","Кладбища Кладбище Москва"],["kladbishcha","businovskoe","Бусиновское кладбище","Москва, ул. Краснополянская, вл. 18","Москва","msk","Кладбища Кладбище Москва"],["kladbishcha","vatutinskoe","Ватутинское кладбище","Москва, поселение Десеновское, д. Ватутинки","Москва","msk","Кладбища Кладбище Москва"],["kladbishcha","veshnyakovskoe","Вешняковское кладбище","Москва, ул. Юности, д. 17","Москва","msk","Кладбища Кладбище Москва"],["kladbishcha","zakharinskoe","Захарьинское кладбище","Москва, д. Захарьино, ул. Николая Сироткина, стр.1","Москва","msk","Кладбища Кладбище Москва"],["kladbishcha","izvarinskoe","Изваринское кладбище","Москва, поселение Внуковское, дер. Изварино","Москва","msk","Кладбища Кладбище Москва"],["kladbishcha","letovskoe","Летовское кладбище","Москва, поселение Сосенское, дер. Летово","Москва","msk","Кладбища Кладбище Москва"],["kladbishcha","nikolo-khovanskoe","Николо-Хованское кладбище","Москва, поселение Сосенское, в районе Николо-Хованского кл., уч.27","Москва","msk","Кладбища Кладбище Москва"],["kladbishcha","orekhovskoe","Ореховское кладбище","Москва, Шипиловский проезд, вл. 20","Москва","msk","Кладбища Кладбище Москва"],["kladbishcha","orlovskoe","Орловское кладбище","Москва, ул. Староорловская","Москва","msk","Кладбища Кладбище Москва"],["kladbishcha","peredelkinskoe","Переделкинское кладбище","Москва, поселение Внуковское, ДСК \"Мичуринец\"","Москва","msk","Кладбища Кладбище Москва"],["kladbishcha","peredeltsevskoe","Передельцевское кладбище","Москва, поселение Московский, г. Московский","Москва","msk","Кладбища Кладбище Москва"],["kladbishcha","sosenskoe","Сосенское кладбище","Москва, поселение Сосенское, д. Сосенки","Москва","msk","Кладбища Кладбище Москва"],["kladbishcha","staro-pokrovskoe","Старо-Покровское кладбище","Москва, 1-й Дорожный проезд, вл. 10","Москва","msk","Кладбища Кладбище Москва"],["kladbishcha","filimonkovskoe","Филимонковское кладбище","Москва, поселение Филимонковское, п. Филимонки","Москва","msk","Кладбища Кладбище Москва"],["kladbishcha","yastrebkovskoe","Ястребковское кладбище","Московская область, Одинцовский район, рядом с дер. Ястребки","Ястребки","mo","Кладбища Кладбище Московская область"],["kolumbarii","kolumbariy-novodeviche","Колумбарий на Новодевичьем кладбище","Москва, Лужнецкий проезд, вл. 2","Москва","msk","Колумбарии Колумбарий Москва"],["kolumbarii","kolumbariy-domodedovskoe","Колумбарий на Домодедовском кладбище","Московская область, г. Домодедово, вблизи д. Истомиха","Домодедово","mo","Колумбарии Колумбарий Московская область"],["kolumbarii","kolumbariy-donskoe","Колумбарий на Донском кладбище","Москва, Донская площадь, вл. 1","Москва","msk","Колумбарии Колумбарий Москва"],["kolumbarii","kolumbariy-kuntsevskoe","Колумбарий на Кунцевском кладбище","Москва, ул. Рябиновая, вл. 20","Москва","msk","Колумбарии Колумбарий Москва"],["kolumbarii","kolumbariy-lyublinskoe","Колумбарий на Люблинском кладбище","Москва, ул. Ставропольская, вл. 74а","Москва","msk","Колумбарии Колумбарий Москва"],["kolumbarii","kolumbariy-perepechinskoe","Колумбарий на Перепечинском кладбище","Московская область, деревня Перепечино","Перепечино","mo","Колумбарии Колумбарий Московская область"],["kolumbarii","kolumbariy-raevskoe","Колумбарий на Раевском кладбище","Москва, Олонецкий проезд, вл. 2","Москва","msk","Колумбарии Колумбарий Москва"],["kolumbarii","kolumbariy-troekurovskoe","Колумбарий на Троекуровском кладбище","Москва, ул. Рябиновая, вл. 24","Москва","msk","Колумбарии Колумбарий Москва"],["kolumbarii","kolumbariy-khimkinskoe","Колумбарий на Химкинском кладбище","Московская область, Новосходненское шоссе, вл. 1","Химки","mo","Колумбарии Колумбарий Московская область"],["kolumbarii","kolumbariy-shcherbinskoe","Колумбарий на Щербинском кладбище","Московская область, 29-й км автодороги М-2 «Крым», Щербинский проезд","Подольск","mo","Колумбарии Колумбарий Московская область"],["kolumbarii","kolumbariy-alabushevskoe","Колумбарий на Алабушевском кладбище","Москва, Зеленоград, промзона «Алабушево»","Зеленоград","msk","Колумбарии Колумбарий Москва"],["kolumbarii","kolumbariy-alekseevskoe","Колумбарий на Алексеевском кладбище","Москва, Проспект Мира, влад. 132","Москва","msk","Колумбарии Колумбарий Москва"],["kolumbarii","kolumbariy-vladykinskoe","Колумбарий на Владыкинском кладбище","Москва, ул. Станционная, вл. 8а","Москва","msk","Колумбарии Колумбарий Москва"],["kolumbarii","kolumbariy-kalitnikovskoe","Колумбарий на Калитниковском кладбище","Москва, Большой Калитниковский проезд, д. 11","Москва","msk","Колумбарии Колумбарий Москва"],["kolumbarii","kolumbariy-kotlyakovskoe","Колумбарий на Котляковском кладбище","Москва, ул. Деловая, вл. 21","Москва","msk","Колумбарии Колумбарий Москва"],["kolumbarii","kolumbariy-ostankinskoe","Колумбарий на Останкинском кладбище","Москва, Прудовый пр., вл. 11","Москва","msk","Колумбарии Колумбарий Москва"],["kolumbarii","kolumbariy-pokrovskoe","Колумбарий на Покровском кладбище","Москва, ул. Подольских курсантов, вл. 24","Москва","msk","Колумбарии Колумбарий Москва"],["kolumbarii","kolumbariy-preobrazhenskoe","Колумбарий на Преображенском кладбище","Москва, Преображенский Вал, вл. 17А","Москва","msk","Колумбарии Колумбарий Москва"],["kolumbarii","kolumbariy-pyatnitskoe","Колумбарий на Пятницком кладбище","Москва, Дроболитейный пер., вл. 3, стр. 5, 9","Москва","msk","Колумбарии Колумбарий Москва"],["kolumbarii","kolumbariy-rogozhskoe","Колумбарий на Рогожском кладбище","Москва, ул. Старообрядческая, вл. 31А","Москва","msk","Колумбарии Колумбарий Москва"],["kolumbarii","kolumbariy-yasenevskoe","Колумбарий на Ясеневском кладбище","Москва, Новоясеневский проспект, вл. 42","Москва","msk","Колумбарии Колумбарий Москва"],["morgi","veresaeva","Патологоанатомическое отделение ГКБ им. В. В. Вересаева","Москва, ул. Вучетича, 21, корпус 12","Москва","msk","Морги Морг Москва"],["hramy","hram-1319","Храм иконы Божией Матери «Отрада и Утешение» на Ходынском поле","Москва, ул. Поликарпова, д. 16","Москва","msk","Храмы Храм Москва"],["hramy","hram-410","Храм Живоначальной Троицы при НИИ им. Н. В. Склифосовского","Москва, Б. Сухаревская пл., д. 3, корп. 1","Москва","msk","Храмы Храм Москва"],["hramy","hram-1388","Храмы при больнице святителя Алексия","Москва, Ленинский пр-т, д. 27","Москва","msk","Храмы Храм Москва"],["hramy","hram-969","Храм иконы Божией Матери «Скоропослушница» на Ходынском поле","Москва, ул. Маршала Рыбалко, д. 8, корп. 2","Москва","msk","Храмы Храм Москва"],["hramy","hram-349","Храм мучениц Софии и Татианы при Филатовской больнице","Москва, ул. Садовая-Кудринская, д. 15, стр. 9","Москва","msk","Храмы Храм Москва"],["hramy","hram-942","Храм Живоначальной Троицы в Хорошеве","Москва, Карамышевская наб., вл. 15","Москва","msk","Храмы Храм Москва"],["hramy","hram-1200","Храм святых Жен-мироносиц в Марьине, Патриаршее подворье","Москва, ул. Белореченская, вл. 41","Москва","msk","Храмы Храм Москва"],["hramy","hram-1309","Храм блаженной Матроны Московской в Дмитровском","Москва, ул. Софьи Ковалевской, вл. 14а","Москва","msk","Храмы Храм Москва"],["hramy","hram-474","Храм Воскресения Христова в Кадашах","Москва, 2-й Кадашевский пер., д. 7","Москва","msk","Храмы Храм Москва"],["hramy","hram-464","Храм Рождества Пресвятой Богородицы на Кулишках, Патриаршее подворье — Аланское (осетинское) подворье","Москва, ул. Солянка, д. 5/2","Москва","msk","Храмы Храм Москва"],["hramy","hram-329","Храм иконы Божией Матери «Знамение» на Шереметевом дворе, Патриаршее подворье","Москва, Романов пер., д. 2, стр.8","Москва","msk","Храмы Храм Москва"],["hramy","hram-1350","Храм Андрея Первозванного при госпитале ФТС России","Москва, Открытое ш., д. 32","Москва","msk","Храмы Храм Москва"],["morgi","sme-25","Балашихинское судебно-медицинское отделение","Балашиха, ш. Энтузиастов, д. 22","Балашиха","mo","Морги Морг Московская область судебно-медицинское отделение смэ"],["morgi","sme-29","Видновское судебно-медицинское отделение","Видное, ул. Заводская, д. 15","Видное","mo","Морги Морг Московская область судебно-медицинское отделение смэ"],["morgi","sme-31","Волоколамское судебно-медицинское отделение","Волоколамск, Рижское шоссе, д. 41","Волоколамск","mo","Морги Морг Московская область судебно-медицинское отделение смэ"],["morgi","sme-32","Дмитровское судебно-медицинское отделение","Дмитров, ул. Больничная, д. 7","Дмитров","mo","Морги Морг Московская область судебно-медицинское отделение смэ"],["morgi","sme-33","Домодедовское судебно-медицинское отделение","Домодедово, ул. Ильюшина, д. 13–19","Домодедово","mo","Морги Морг Московская область судебно-медицинское отделение смэ"],["morgi","sme-34","Егорьевское судебно-медицинское отделение","Егорьевск, ул. Жукова Гора, д. 19","Егорьевск","mo","Морги Морг Московская область судебно-медицинское отделение смэ"],["morgi","sme-36","Жуковское судебно-медицинское отделение","Жуковский, ул. Фрунзе, д. 1, корп. 5","Жуковский","mo","Морги Морг Московская область судебно-медицинское отделение смэ"],["morgi","sme-38","Истринское судебно-медицинское отделение","Истра, ул. Урицкого, д. 83","Истра","mo","Морги Морг Московская область судебно-медицинское отделение смэ"],["morgi","sme-39","Каширское судебно-медицинское отделение","Кашира, ул. 1-я Дзержинская, д. 48, корп. 3","Кашира","mo","Морги Морг Московская область судебно-медицинское отделение смэ"],["morgi","sme-41","Клинское судебно-медицинское отделение","Клин, ул. Победы, вл. 2, корп. 10","Клин","mo","Морги Морг Московская область судебно-медицинское отделение смэ"],["morgi","sme-42","Коломенское судебно-медицинское отделение","Коломна, ул. Октябрьской Революции, д. 318, корп. 6","Коломна","mo","Морги Морг Московская область судебно-медицинское отделение смэ"],["morgi","sme-43","Королёвское судебно-медицинское отделение","Королёв, ул. Циолковского, д. 24","Королёв","mo","Морги Морг Московская область судебно-медицинское отделение смэ"],["morgi","sme-45","Красногорское судебно-медицинское отделение","Химки, мкр. Сходня, Юбилейный пр-д, стр. 16А","Химки","mo","Морги Морг Московская область судебно-медицинское отделение смэ"],["morgi","sme-46","Лобненское судебно-медицинское отделение","Лобня, ул. Заречная, д. 5","Лобня","mo","Морги Морг Московская область судебно-медицинское отделение смэ"],["morgi","sme-47","Лосино-Петровское судебно-медицинское отделение","Лосино-Петровский, ул. Ленина, д. 10","Лосино-Петровский","mo","Морги Морг Московская область судебно-медицинское отделение смэ"],["morgi","sme-48","Луховицкое судебно-медицинское отделение","Луховицы, ул. Мира, д. 39/5, корп. 11","Луховицы","mo","Морги Морг Московская область судебно-медицинское отделение смэ"],["morgi","sme-49","Люберецкое судебно-медицинское отделение","Люберцы, Октябрьский пр-т, д. 338","Люберцы","mo","Морги Морг Московская область судебно-медицинское отделение смэ"],["morgi","sme-51","Можайское судебно-медицинское отделение","Можайск, ул. Амбулаторная, д. 3, стр. 7","Можайск","mo","Морги Морг Московская область судебно-медицинское отделение смэ"],["morgi","sme-52","Наро-Фоминское судебно-медицинское отделение","Наро-Фоминск, ул. Калинина, д. 13А","Наро-Фоминск","mo","Морги Морг Московская область судебно-медицинское отделение смэ"],["morgi","sme-53","Одинцовское судебно-медицинское отделение","Одинцово, ул. Маршала Бирюзова, д. 9","Одинцово","mo","Морги Морг Московская область судебно-медицинское отделение смэ"],["morgi","sme-55","Орехово-Зуевское судебно-медицинское отделение","Орехово-Зуево, ул. Барышникова, д. 13","Орехово-Зуево","mo","Морги Морг Московская область судебно-медицинское отделение смэ"],["morgi","sme-56","Павлово-Посадское судебно-медицинское отделение","Павловский Посад, 2-й проезд Максима Горького, д. 4","Павловский Посад","mo","Морги Морг Московская область судебно-медицинское отделение смэ"],["morgi","sme-57","Подольское судебно-медицинское отделение","Климовск, Проспект 50 лет Октября, д. 21","Климовск","mo","Морги Морг Московская область судебно-медицинское отделение смэ"],["morgi","sme-58","Пушкинское судебно-медицинское отделение","Пушкино, ул. Авиационная, д. 35","Пушкино","mo","Морги Морг Московская область судебно-медицинское отделение смэ"],["morgi","sme-59","Раменское судебно-медицинское отделение","Раменское, ул. Махова, д. 14","Раменское","mo","Морги Морг Московская область судебно-медицинское отделение смэ"],["morgi","sme-60","Рузское судебно-медицинское отделение","Тучково, ул. Парковая, д. 25","Тучково","mo","Морги Морг Московская область судебно-медицинское отделение смэ"],["morgi","sme-61","Сергиево-Посадское судебно-медицинское отделение","Сергиев Посад, ул. Кирова, д. 89","Сергиев Посад","mo","Морги Морг Московская область судебно-медицинское отделение смэ"],["morgi","sme-64","Ступинское судебно-медицинское отделение","Ступино, ул. Чайковского, влад. 7, корпус 11","Ступино","mo","Морги Морг Московская область судебно-медицинское отделение смэ"],["morgi","sme-65","Химкинское судебно-медицинское отделение","Химки, Куркинское шоссе, д. 11, стр. 6","Химки","mo","Морги Морг Московская область судебно-медицинское отделение смэ"],["morgi","sme-67","Чеховское судебно-медицинское отделение","Чехов, ул. Гагарина, д. 37","Чехов","mo","Морги Морг Московская область судебно-медицинское отделение смэ"],["morgi","sme-69","Щёлковское судебно-медицинское отделение","Фрязино, ул. Московская, д. 7, стр. 9","Фрязино","mo","Морги Морг Московская область судебно-медицинское отделение смэ"],["morgi","sme-71","Электростальское судебно-медицинское отделение","Электросталь, ул. Пушкина, д. 3","Электросталь","mo","Морги Морг Московская область судебно-медицинское отделение смэ"],["morgi","sme-37","Зарайское судебно-медицинское отделение","Зарайск, ул. Октябрьская, д. 13","Зарайск","mo","Морги Морг Московская область судебно-медицинское отделение смэ"],["morgi","kommunarka","Патологоанатомический корпус ММКЦ «Коммунарка»","Москва, Коммунарка, ул. Сосенский Стан, 8, стр. 8","Москва","msk","Морги Морг Москва"],["zaly","zaly-khovanskiy","Залы прощания Хованского крематория","Москва, ул. Адмирала Корнилова, 21-й км Киевского шоссе","Москва","msk","Залы прощания Зал прощания Москва"],["zaly","zaly-mitinskiy","Залы прощания Митинского крематория","Московская область, пос. Митино, 6-й км Пятницкого шоссе","Митино","mo","Залы прощания Зал прощания Московская область"],["zaly","zaly-nikolo-arkhangelskiy","Залы прощания Николо-Архангельского крематория","Московская область, Балашиха, мкр. Салтыковка, ул. Окольная, вл. 4","Балашиха","mo","Залы прощания Зал прощания Московская область"]]</script>
+  </section>
+  <section id="family-library" class="paper chapter" aria-labelledby="family-heading">
+    <div class="wrap">
+      <div class="family-heading">
+        <div><p class="kicker">База знаний</p><h2 id="family-heading" data-reveal>Памятки <em>для семьи</em></h2></div>
+        <a class="link-arrow" href="baza-znaniy/pamyatki/">Все материалы · 30 памяток <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+      <div class="family-topics">
+        <a href="baza-znaniy/pamyatki/registraciya/" data-reveal style="--order:0">
+          <img src="assets/step-docs.svg" alt="" width="96" height="96" loading="lazy">
+          <span><strong>Документы</strong>Как зарегистрировать смерть</span><svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="baza-znaniy/pamyatki/v-morg/" data-reveal style="--order:1">
+          <svg class="family-art" aria-hidden="true" viewBox="0 0 96 96"><path d="M12 39 34 31 62 39 84 31V77L62 85 34 77 12 85ZM34 31V77M62 63V85M50 28A18 18 0 1 1 86 28Q86 40 68 59Q50 40 50 28ZM61 28a7 7 0 1 0 14 0 7 7 0 0 0-14 0M18 45l10-4m-10 9 10-4m-10 9 10-4M19 72Q24 62 38 65T57 61M69 73l9-4m-9 9 9-4"/></svg>
+          <span><strong>Поездка в морг</strong>Что взять с собой и о чём спросить</span><svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="baza-znaniy/pamyatki/vybor/" data-reveal style="--order:2">
+          <img src="assets/step-notes.svg" alt="" width="96" height="96" loading="lazy">
+          <span><strong>Способ погребения</strong>Захоронение или кремация</span><svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="baza-znaniy/pamyatki/zal/" data-reveal style="--order:0">
+          <svg class="family-art" aria-hidden="true" viewBox="0 0 96 96"><path d="M8 80H88M13 75H83M18 70H78M22 70V34A26 26 0 0 1 74 34V70M27 70V34A21 21 0 0 1 69 34V70M22 35H74M48 13V35M33 20L48 35 63 20M38 68V55H58V68M38 59H58M48 55V44M48 51Q36 51 35 43Q47 43 48 51ZM48 48Q57 48 59 40Q51 40 48 48ZM17 36H31M65 36H79M18 39H30M66 39H78"/></svg>
+          <span><strong>Место прощания</strong>Как выбрать зал для церемонии</span><svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="baza-znaniy/pamyatki/cvety/" data-reveal style="--order:1">
+          <svg class="family-art" aria-hidden="true" viewBox="0 0 96 96"><path d="M45 87Q57 58 47 40M47 40C32 45 9 12 21 18Q41 22 47 40ZM47 40C60 43 74 18 68 14Q46 20 47 40ZM29 20Q30 8 40 17Q48 1 53 17Q63 10 62 16M38 22Q46 32 47 40M56 23Q50 30 47 40M49 73Q83 64 83 32Q53 49 49 73ZM49 73Q65 57 77 41M50 81Q24 80 13 44Q39 50 50 81ZM20 52Q43 69 50 81M38 40Q42 47 54 41"/></svg>
+          <span><strong>Цветы</strong>Что принести на прощание</span><svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="baza-znaniy/pamyatki/podderzhka/" data-reveal style="--order:2">
+          <img src="assets/step-care.svg" alt="" width="96" height="96" loading="lazy">
+          <span><strong>Поддержка близких</strong>Что сказать и чем помочь</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+      <div class="family-support">
+        <div><p class="kicker">Государственная поддержка</p><h3>Помощь <em>на погребение</em></h3>
+          <a class="link-arrow" href="baza-znaniy/pamyatki/lgoty/">Как проверить право на помощь <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+        <div>
+          <a href="https://ritual.mos.ru/lgoty-i-posobiya"><span><strong>Москва</strong>Льготы и гарантированные услуги · ГБУ «Ритуал»</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a href="https://mosreg.ru/sobytiya/novosti/news-submoscow/v-podmoskove-umnyi-servis-pomogaet-bez-oshibok-oformit-onlain-vyplatu-na-pogrebenie/amp"><span><strong>Московская область</strong>Материальная помощь с учётом дохода · Правительство области</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a href="https://sfr.gov.ru/grazhdanam/socialnaya_podderzhka/Novyj_mekhanizm_naznacheniya_i_vyplaty_socialnogo_posobiya_na_pogrebenie/"><span><strong>Федеральное пособие</strong>Условия и подача заявления · Социальный фонд России</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="chapter family-reviews" id="reviews">
+ <div class="wrap offer-grid">
+ <div><p class="kicker">О центре</p><h2 data-reveal>Что отмечают <em>семьи</em></h2>
+ <p class="rating-ref">4,8 <span>из 5 · 17 оценок на Яндекс Картах<br>По данным на 12 декабря 2026 года</span></p></div>
+ <div><p class="kicker">По материалам отзывов</p>
+ <p class="family-quote">Близкие пишут, что агент оставался на связи, объяснял порядок действий и помогал уложиться в семейный бюджет.</p>
+ <a class="link-arrow" href="https://yandex.ru/maps/org/tsentr_dostoynogo_proshchaniya/50511127882/reviews/" target="_blank" rel="noopener">Читать отзывы на Яндекс Картах <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+ <a class="link-arrow" href="o-centre/">Об агентстве <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+ </div></section>
+  <section class="paper chapter" id="help">
+    <div class="wrap help-layout">
+      <div class="guide-title">
+        <p class="kicker" data-reveal>Перед обращением</p>
+        <h2 data-reveal>Частые<br><em>вопросы</em></h2>
+        <a class="link-arrow" href="baza-znaniy/pamyatki/">Все памятки для семьи <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <img loading="lazy" src="assets/calla.webp" width="800" height="800" alt="" data-reveal>
+      </div>
+      <div class="answers">
+      <details id="documents">
+        <summary>Какие документы подготовить?</summary>
+        <div><p>Уточните в медицинской организации, кто и где выдаёт медицинское свидетельство о смерти. Подготовьте свой паспорт и паспорт умершего, если он у вас есть.</p><p>Для захоронения в семейную могилу заранее спросите в администрации кладбища, какие документы о родстве и месте захоронения понадобятся.</p><a class="link-arrow" href="baza-znaniy/pamyatki/v-morg/">Что взять в морг ↗</a></div>
+      </details>
+      <details id="talk" open>
+        <summary>О чём спросить агента при первом звонке?</summary>
+        <div><p>Начните с трёх вопросов. Что нужно сделать сегодня? Когда можно встретиться? Какие расходы уже можно посчитать? Запишите имя агента и время следующего звонка.</p><p>Если встреча нужна дома, назовите район и удобное время. Уточните у агента условия выезда и стоимость до встречи.</p><a class="link-arrow" href="uslugi/agent/">Подробнее о встрече ↗</a></div>
+      </details>
+      <details id="budget">
+        <summary>Как проверить смету на похороны?</summary>
+        <div><p>Попросите расписать стоимость по позициям. Отдельно проверьте транспорт и время ожидания, услуги бригады, аренду зала, стоимость гроба и цветов.</p><p>Уточните, что оплачивается напрямую кладбищу или крематорию. Сверьте итоговую сумму с договором до оплаты.</p><a class="link-arrow" href="smeta/">Сверить расходы ↗</a></div>
+      </details>
+      <details id="allowance">
+        <summary>Где узнать о пособии на погребение?</summary>
+        <div><p>На сайте Социального фонда России можно проверить, кому положена выплата, куда обращаться и как подать заявление. Порядок зависит от обстоятельств семьи.</p><a class="link-arrow" href="https://sfr.gov.ru/grazhdanam/socialnaya_podderzhka/Novyj_mekhanizm_naznacheniya_i_vyplaty_socialnogo_posobiya_na_pogrebenie/">Открыть памятку СФР <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+      </details>
+      <details id="away">
+        <summary>Можно ли организовать прощание из другого города?</summary>
+        <div><p>Да, начните с телефонного разговора. Сообщите, где сейчас находится умерший и в каком городе планируется прощание. Вместе с агентом определите, кто сможет встретить транспорт и какие вопросы потребуют личного участия.</p><a class="link-arrow" href="uslugi/mezhgorod/">Перевозка в другой город ↗</a></div>
+      </details>
+
+      </div>
+    </div>
+  </section>
+
 </main>
 
 <footer id="contacts">
   <div class="wrap">
     <img width="50" height="52" src="assets/mark.svg" alt="">
-    <h2 class="kicker">На связи круглосуточно</h2>
+    <h2 class="kicker">Телефон агентства · Круглосуточно</h2>
     <a class="number" href="tel:+74951577629" data-reveal>+7 (495) 157-76-29</a>
     <a href="https://yandex.ru/maps/org/tsentr_dostoynogo_proshchaniya/50511127882/" class="link-arrow"><svg aria-hidden="true"><use href="#pin"/></svg>Мытищи, ул. Матросова, 13 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    <p class="office-hours">Перед поездкой в офис согласуйте время встречи.</p>
+    <div class="office-links"><a href="kontakty/">Контакты офиса ↗</a><a href="geografiya/">Москва и вся область ↗</a><a href="https://yandex.ru/maps/org/tsentr_dostoynogo_proshchaniya/50511127882/">Как добраться ↗</a></div>
     <div class="location">Место выезда <button data-city-open aria-haspopup="dialog"><span data-city-name>Москва</span><svg aria-hidden="true"><use href="#chevron"/></svg></button></div>
     <nav class="footlinks wrap" aria-label="Разделы в подвале"><a href="pervye-shagi/">Первые шаги</a><a href="smeta/">Смета</a><a href="baza-znaniy/adresa/">Справочник</a><a href="baza-znaniy/pamyatki/">Памятки</a><a href="poisk/">Поиск</a><a href="karta-sayta/">Все разделы</a><a href="privacy/">Данные сайта</a></nav>
     <div class="end">© Центр Достойного Прощания<a href="#top">Наверх <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
